@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "days": 19,
+    "codes": 13,
+    "fee_pct": 0.112,
+    "gates": {
+      "c_gap": [
+        -3.0,
+        -1.25
+      ],
+      "b_gap": [
+        0.8,
+        2.5
+      ],
+      "b_confirm": -0.3,
+      "a_space": 0.5,
+      "idx_guard": -1.5
+    }
+  },
+  "schemes": [
+    {
+      "scheme": "L0 v2-A 基准",
+      "trades": 119,
+      "per_day": 6.26,
+      "win_pct": 68.1,
+      "mean_pct": 1.12,
+      "net_sum_pct": 119.5,
+      "per_stock_pct": 9.19,
+      "worst_trade_pct": -1.29
+    },
+    {
+      "scheme": "L1 +大盘暴跌次日不做",
+      "trades": 108,
+      "per_day": 5.68,
+      "win_pct": 72.2,
+      "mean_pct": 1.25,
+      "net_sum_pct": 122.86,
+      "per_stock_pct": 9.45,
+      "worst_trade_pct": -1.13
+    },
+    {
+      "scheme": "L2 +缺口宽度（C -3~-1.25 / B 0.8~2.5 且跌破 0.3%）",
+      "trades": 49,
+      "per_day": 2.58,
+      "win_pct": 85.7,
+      "mean_pct": 1.48,
+      "net_sum_pct": 66.92,
+      "per_stock_pct": 5.15,
+      "worst_trade_pct": -0.98
+    },
+    {
+      "scheme": "L3 = L2 去掉 B（只做深缺口C + 平开A）",
+      "trades": 31,
+      "per_day": 1.63,
+      "win_pct": 90.3,
+      "mean_pct": 1.89,
+      "net_sum_pct": 55.01,
+      "per_stock_pct": 4.23,
+      "worst_trade_pct": -0.89
+    },
+    {
+      "scheme": "L3 + 每日≤1（按信号强度取前 1）",
+      "trades": 8,
+      "per_day": 0.42,
+      "win_pct": 100.0,
+      "mean_pct": 2.08,
+      "net_sum_pct": 15.76,
+      "per_stock_pct": 1.21,
+      "worst_trade_pct": 0.8
+    },
+    {
+      "scheme": "L3 + 每日≤2（按信号强度取前 2）",
+      "trades": 13,
+      "per_day": 0.68,
+      "win_pct": 100.0,
+      "mean_pct": 2.08,
+      "net_sum_pct": 25.61,
+      "per_stock_pct": 1.97,
+      "worst_trade_pct": 0.2
+    },
+    {
+      "scheme": "L3 + 每日≤3（按信号强度取前 3）",
+      "trades": 18,
+      "per_day": 0.95,
+      "win_pct": 88.9,
+      "mean_pct": 1.72,
+      "net_sum_pct": 28.89,
+      "per_stock_pct": 2.22,
+      "worst_trade_pct": -0.81
+    }
+  ],
+  "wilson95": {
+    "L0 v2-A 基准": {
+      "low": 59.2,
+      "high": 75.8
+    },
+    "L1 +大盘暴跌次日不做": {
+      "low": 63.1,
+      "high": 79.8
+    },
+    "L2 +缺口宽度（C -3~-1.25 / B 0.8~2.5 且跌破 0.3%）": {
+      "low": 73.3,
+      "high": 92.9
+    },
+    "L3 = L2 去掉 B（只做深缺口C + 平开A）": {
+      "low": 75.1,
+      "high": 96.7
+    },
+    "L3 + 每日≤1（按信号强度取前 1）": {
+      "low": 67.6,
+      "high": 100.0
+    },
+    "L3 + 每日≤2（按信号强度取前 2）": {
+      "low": 77.2,
+      "high": 100.0
+    },
+    "L3 + 每日≤3（按信号强度取前 3）": {
+      "low": 67.2,
+      "high": 96.9
+    }
+  },
+  "gap_bins": [
+    {
+      "rule": "C低开",
+      "dim": "gap_pct",
+      "bin": "(-99.0, -3.0]",
+      "trades": 7,
+      "win_pct": 42.9,
+      "ci_low": 15.8,
+      "ci_high": 75.0,
+      "mean_pct": 1.5
+    },
+    {
+      "rule": "C低开",
+      "dim": "gap_pct",
+      "bin": "(-3.0, -2.0]",
+      "trades": 11,
+      "win_pct": 90.9,
+      "ci_low": 62.3,
+      "ci_high": 98.4,
+      "mean_pct": 1.66
+    },
+    {
+      "rule": "C低开",
+      "dim": "gap_pct",
+      "bin": "(-2.0, -1.25]",
+      "trades": 19,
+      "win_pct": 78.9,
+      "ci_low": 56.7,
+      "ci_high": 91.5,
+      "mean_pct": 1.69
+    },
+    {
+      "rule": "C低开",
+      "dim": "gap_pct",
+      "bin": "(-1.25, -0.75]",
+      "trades": 25,
+      "win_pct": 60.0,
+      "ci_low": 40.7,
+      "ci_high": 76.6,
+      "mean_pct": 1.19
+    },
+    {
+      "rule": "C低开",
+      "dim": "gap_pct",
+      "bin": "(-0.75, -0.5]",
+      "trades": 13,
+      "win_pct": 53.8,
+      "ci_low": 29.1,
+      "ci_high": 76.8,
+      "mean_pct": 0.58
+    },
+    {
+      "rule": "B反T",
+      "dim": "gap_pct",
+      "bin": "(0.5, 0.8]",
+      "trades": 10,
+      "win_pct": 50.0,
+      "ci_low": 23.7,
+      "ci_high": 76.3,
+      "mean_pct": 0.08
+    },
+    {
+      "rule": "B反T",
+      "dim": "gap_pct",
+      "bin": "(0.8, 1.2]",
+      "trades": 11,
+      "win_pct": 72.7,
+      "ci_low": 43.4,
+      "ci_high": 90.3,
+      "mean_pct": 0.48
+    },
+    {
+      "rule": "B反T",
+      "dim": "gap_pct",
+      "bin": "(1.2, 2.0]",
+      "trades": 7,
+      "win_pct": 71.4,
+      "ci_low": 35.9,
+      "ci_high": 91.8,
+      "mean_pct": 0.44
+    },
+    {
+      "rule": "B反T",
+      "dim": "gap_pct",
+      "bin": "(2.0, 2.5]",
+      "trades": 3,
+      "win_pct": 100.0,
+      "ci_low": 43.8,
+      "ci_high": 100.0,
+      "mean_pct": 1.84
+    },
+    {
+      "rule": "B反T",
+      "dim": "gap_pct",
+      "bin": "(2.5, 99.0]",
+      "trades": 8,
+      "win_pct": 62.5,
+      "ci_low": 30.6,
+      "ci_high": 86.3,
+      "mean_pct": 1.28
+    },
+    {
+      "rule": "B反T",
+      "dim": "c1000_vs_open",
+      "bin": "(-99.0, -2.0]",
+      "trades": 5,
+      "win_pct": 60.0,
+      "ci_low": 23.1,
+      "ci_high": 88.2,
+      "mean_pct": 1.34
+    },
+    {
+      "rule": "B反T",
+      "dim": "c1000_vs_open",
+      "bin": "(-2.0, -1.0]",
+      "trades": 11,
+      "win_pct": 63.6,
+      "ci_low": 35.4,
+      "ci_high": 84.8,
+      "mean_pct": 0.43
+    },
+    {
+      "rule": "B反T",
+      "dim": "c1000_vs_open",
+      "bin": "(-1.0, -0.5]",
+      "trades": 12,
+      "win_pct": 75.0,
+      "ci_low": 46.8,
+      "ci_high": 91.1,
+      "mean_pct": 0.99
+    },
+    {
+      "rule": "B反T",
+      "dim": "c1000_vs_open",
+      "bin": "(-0.5, -0.3]",
+      "trades": 3,
+      "win_pct": 100.0,
+      "ci_low": 43.8,
+      "ci_high": 100.0,
+      "mean_pct": 0.8
+    },
+    {
+      "rule": "B反T",
+      "dim": "c1000_vs_open",
+      "bin": "(-0.3, 0.0]",
+      "trades": 8,
+      "win_pct": 50.0,
+      "ci_low": 21.5,
+      "ci_high": 78.5,
+      "mean_pct": -0.09
+    }
+  ],
+  "per_stock": [
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "trades": 9,
+      "wins": 8,
+      "win_pct": 88.9,
+      "mean_pct": 0.95,
+      "loss": 1
+    },
+    {
+      "code": "600711",
+      "name": "盛屯矿业",
+      "trades": 8,
+      "wins": 7,
+      "win_pct": 87.5,
+      "mean_pct": 1.25,
+      "loss": 1
+    },
+    {
+      "code": "601233",
+      "name": "桐昆股份",
+      "trades": 7,
+      "wins": 6,
+      "win_pct": 85.7,
+      "mean_pct": 1.96,
+      "loss": 1
+    },
+    {
+      "code": "000960",
+      "name": "锡业股份",
+      "trades": 9,
+      "wins": 7,
+      "win_pct": 77.8,
+      "mean_pct": 1.0,
+      "loss": 2
+    },
+    {
+      "code": "600988",
+      "name": "赤峰黄金",
+      "trades": 8,
+      "wins": 6,
+      "win_pct": 75.0,
+      "mean_pct": 1.19,
+      "loss": 2
+    },
+    {
+      "code": "603799",
+      "name": "华友钴业",
+      "trades": 8,
+      "wins": 6,
+      "win_pct": 75.0,
+      "mean_pct": 0.66,
+      "loss": 2
+    },
+    {
+      "code": "002532",
+      "name": "天山铝业",
+      "trades": 9,
+      "wins": 6,
+      "win_pct": 66.7,
+      "mean_pct": 1.29,
+      "loss": 3
+    },
+    {
+      "code": "600563",
+      "name": "法拉电子",
+      "trades": 7,
+      "wins": 4,
+      "win_pct": 57.1,
+      "mean_pct": 0.93,
+      "loss": 3
+    },
+    {
+      "code": "002241",
+      "name": "歌尔股份",
+      "trades": 13,
+      "wins": 9,
+      "win_pct": 69.2,
+      "mean_pct": 1.34,
+      "loss": 4
+    },
+    {
+      "code": "002517",
+      "name": "恺英网络",
+      "trades": 10,
+      "wins": 6,
+      "win_pct": 60.0,
+      "mean_pct": 1.3,
+      "loss": 4
+    },
+    {
+      "code": "002558",
+      "name": "巨人网络",
+      "trades": 10,
+      "wins": 6,
+      "win_pct": 60.0,
+      "mean_pct": 0.8,
+      "loss": 4
+    },
+    {
+      "code": "002156",
+      "name": "通富微电",
+      "trades": 12,
+      "wins": 7,
+      "win_pct": 58.3,
+      "mean_pct": 1.45,
+      "loss": 5
+    },
+    {
+      "code": "000969",
+      "name": "安泰科技",
+      "trades": 9,
+      "wins": 3,
+      "win_pct": 33.3,
+      "mean_pct": 0.32,
+      "loss": 6
+    }
+  ]
+}
