@@ -164,6 +164,20 @@
   `fundamentals_snapshot.csv`、`results.json`、`figures/`（4 张）。
 - 示例：`experiments/2026-12-21_t0-playbook-v2-winrate/`（胜率 64.3%→69.7%/77.1% 的两档方案）。
 
+## 费用模型：fees.py
+
+所有实验的收益折算都用这一个模块，不要在各脚本里硬编码费率。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/fees.py    # 打印各场景的分项成本
+```
+
+- 构成：佣金万 3（买卖各一次，最低 5 元/笔）+ 印花税 0.05%（仅卖出）+ 过户费万 0.1（买卖各一次）。
+- 常量：`COST_BASE`（0.112%，单笔 ≥1.67 万、不计滑点）、`COST_SMALL`（0.152%，单笔 1 万触发最低佣金）、
+  `COST_BASE_SLIP`（0.152%，+双边 0.02% 滑点）、`COST_STRESS`（0.212%，万 5 佣金 + 0.03%/边滑点）。
+- 函数：`round_trip_cost_pct(notional, slippage_per_side=...)`、`breakdown(notional, ...)`（返回分项百分比）。
+- 改政策（如印花税调整）只改本文件一个常量，所有引用它的脚本与报告同步。
+
 ## 画图工具
 
 基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、

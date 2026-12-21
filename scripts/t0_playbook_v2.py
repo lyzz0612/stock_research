@@ -29,9 +29,10 @@ import numpy as np
 import pandas as pd
 
 import _common as common
+import fees
 import t0_intraday_review as tt
 
-FEE_PCT = 0.12          # 双边成本（元/笔，按成交额百分比）
+FEE_PCT = fees.COST_BASE  # 往返成本 0.112%（万3佣金+印花税0.05%+过户费），见 scripts/fees.py
 TARGET_ATR = 0.6
 STOP_ATR = 0.35
 GAP_UP, GAP_DOWN = 0.5, -0.5
@@ -348,6 +349,9 @@ def stats(ret: pd.Series, fill: pd.Series, date: pd.Series, days: int, stocks: i
         "sum_pct": round(float(ret.sum()), 2),
         "net_pct": round(float(ret.sum() - FEE_PCT * fill.sum()), 2),
         "per_stock_net_pct": round(float((ret.sum() - FEE_PCT * fill.sum()) / stocks), 2),
+        "net_small_pct": round(float(ret.sum() - fees.COST_SMALL * fill.sum()), 2),
+        "net_slip_pct": round(float(ret.sum() - fees.COST_BASE_SLIP * fill.sum()), 2),
+        "net_stress_pct": round(float(ret.sum() - fees.COST_STRESS * fill.sum()), 2),
         "worst_trade_pct": round(float(r.min()), 2) if len(r) else None,
         "worst_day_pct": round(float(daily.min()), 2),
         "best_day_pct": round(float(daily.max()), 2),
@@ -616,7 +620,11 @@ def main(argv=None) -> None:
         "meta": {"end": args.end, "days": n_days, "codes": n_codes, "trading_days": len(days_list),
                  "window": [days_list[0], days_list[-1]], "last5": last5,
                  "source": str(pb_dir / "all_days.csv"), "fee_pct": FEE_PCT,
-                 "target_atr": TARGET_ATR, "stop_atr": STOP_ATR},
+                 "target_atr": TARGET_ATR, "stop_atr": STOP_ATR,
+                 "fee_model": {"cost_base_pct": fees.COST_BASE, "cost_small_pct": fees.COST_SMALL,
+                               "cost_base_slip_pct": fees.COST_BASE_SLIP, "cost_stress_pct": fees.COST_STRESS,
+                               "breakdown": [fees.breakdown(50000.0), fees.breakdown(10000.0),
+                                             fees.breakdown(50000.0, slippage_per_side=0.0002)]}},
         "variants": var_df.to_dict(orient="records"), "variants_last5": rows5,
         "by_stock_v2": by_stock.to_dict(orient="records"),
         "by_day_type_v2": by_type.to_dict(orient="records"),
@@ -646,6 +654,13 @@ def main(argv=None) -> None:
             if spread >= 0.4:
                 print(f"   {feat:14s} " + "  ".join(
                     f"{r.bucket}:{r.trades}笔/{r.win_rate_pct}%/{r.mean_trade_pct:+.2f}" for r in g.itertuples()))
+    print(f"\n=== 费用敏感性（往返成本 基准 {fees.COST_BASE}% / 小仓位 {fees.COST_SMALL}%"
+          f" / 计滑点 {fees.COST_BASE_SLIP}% / 压力 {fees.COST_STRESS}%）===")
+    key_c = var_df[var_df["variant"].isin(["v1定稿(对照)", "区间空间>=0.5ATR",
+                                          "空间0.5+高开前日跌2%不做+低开池弱不做",
+                                          "PE<=15选股+v2规则"])]
+    print(key_c[["variant", "stocks", "trades", "sum_pct", "net_pct", "net_small_pct",
+                 "net_slip_pct", "net_stress_pct", "per_stock_net_pct"]].to_string(index=False))
     print("\n=== v2 候选（区间正T 目标空间≥0.5ATR 才做）分票 ===")
     print(by_stock.to_string(index=False))
     print("\n=== v2 候选分日型 ===")
