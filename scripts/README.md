@@ -108,10 +108,30 @@
 - 盘前使用请把 `--date` 指定为上一交易日；可选 `--lookback-days 400`、`--refresh`。
 - 示例：`experiments/2026-12-21_603799-preopen-plan/`（603799 2026-12-21 盘前技术预案与事后对照）。
 
+## 近 N 日分时 T0 复盘：t0_intraday_review.py
+
+把「盘前关键位 + 买卖执行」从单日扩展到多日：每个交易日只用前一交易日日线生成支撑/阻力，
+用 5 分钟分时检验四套可执行规则（区间正T / 高开反T / 低开修复 / VWAP 偏离）与「按缺口分流」的收益。
+
+```powershell
+.\.venv\Scripts\python.exe scripts\t0_intraday_review.py 603799 --end 2026-12-21 --days 5 --sample-days 21
+.\.venv\Scripts\python.exe scripts\t0_intraday_review.py 603799 --end 2026-12-21 --m5-csv experiments\xxx\603799_m5.csv --out-dir experiments\xxx
+```
+
+- 分时默认联网拉新浪 5 分钟线（约 1023 根，覆盖 ~21 个交易日）；`--m5-csv` 可复用实验目录里的快照。
+- 关键位：支撑池 = {前一日最低, 枢轴 S1, 20 日 23.6% 回撤, 下方整数关口}，阻力池 = {前一日最高, 枢轴 R1, 上方整数关口}，
+  取昨收上下最近一档；买/卖价再各让 0.03 元。
+- 规则（含止损、收盘平仓）：A 支撑买→阻力卖（止损 0.35ATR）；B 高开 ≥+0.5% 跌破开盘价后反T（止损 +1%）；
+  C 低开 ≤−0.5% 收回开盘价买（目标 昨收+0.5ATR）；D 跌破 VWAP−0.6% 买、回到 +0.6% 卖。
+- 输出：逐日表（缺口、振幅、日型、各规则收益、最优理论 T0）、`results.json`、`per_day.csv`、`focus_days.csv`；
+  另含「盘前区间覆盖率」（±0.5ATR / ±1ATR / S1~R1 / S2~R2）与缺口、极值时点统计，用于检验盘前方法本身。
+- 示例：`experiments/2026-12-21_603799-5d-t0-framework/`（603799 近 5 日 T0 复盘与日型分流方案）。
+
 ## 画图工具
 
 基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、
 `save_figure()`、`style_axes()`、`annotate_point()`；依赖 `matplotlib==3.10.9`（见 `../requirements.txt`）。
+中文字体自动选择：Windows 微软雅黑 / Linux Noto Sans CJK / 都缺失时回退 DejaVu Sans（中文会显示为方框）。
 后续分时图 / K 线图 / 收益曲线等脚本均可复用。
 
 ### plot_intraday.py：分时图 + T0 买卖点标记

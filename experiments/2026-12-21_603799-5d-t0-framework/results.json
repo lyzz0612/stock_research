@@ -1,0 +1,3082 @@
+{
+  "code": "sh603799",
+  "end": "2026-12-21",
+  "sample_days": 21,
+  "focus_days": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+  ],
+  "records": [
+    {
+      "date": "2026-11-23",
+      "prev_date": "2026-11-20",
+      "pre_open": {
+        "prev_close": 28.5,
+        "atr14": 1.234,
+        "pivot": {
+          "P": 28.653,
+          "R1": 29.027,
+          "R2": 29.553,
+          "S1": 28.127,
+          "S2": 27.753
+        },
+        "support_px": 28.5,
+        "resistance_px": 29.0,
+        "ma": {
+          "ma5": 29.88,
+          "ma10": 31.02,
+          "ma20": 31.18,
+          "ma30": 31.66,
+          "ma60": 34.44,
+          "ma120": 39.84
+        },
+        "rsi14": 30.57,
+        "kdj": {
+          "k": 14.6,
+          "d": 25.95,
+          "j": -8.1
+        },
+        "macd_hist": -0.3097,
+        "volume_vs_ma20": 0.99,
+        "atr_range": {
+          "close_minus_0.5atr": 27.88,
+          "close_plus_0.5atr": 29.12,
+          "close_minus_atr": 27.27,
+          "close_plus_atr": 29.73
+        },
+        "signals": [
+          "收盘低于 MA5/MA10，短期偏弱",
+          "收盘低于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 空头，柱体收缩",
+          "RSI14 30.6（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 0.99 倍",
+          "ATR14 1.23（约 4.3% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 29.07,
+        "high": 30.18,
+        "low": 28.7,
+        "close": 29.89,
+        "high_time": "14:15",
+        "low_time": "10:40",
+        "vwap": 29.427,
+        "amplitude_pct": 5.19,
+        "gap_pct": 2.0,
+        "close_vs_open_pct": 2.82,
+        "h30": 29.49,
+        "l30": 28.88,
+        "c30": 29.18,
+        "vwap30": 29.221,
+        "date": "2026-11-23",
+        "prev_date": "2026-11-20",
+        "prev_close": 28.5,
+        "day_type": "高开续涨"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 28.47,
+          "sell_px": 28.97,
+          "sup_px": 28.5,
+          "res_px": 29.0
+        },
+        "B_高开反T": {
+          "filled": true,
+          "entry": 29.01,
+          "ret_pct": -0.99,
+          "entry_time": "10:10",
+          "exit": {
+            "price": 29.3,
+            "time": "11:20",
+            "reason": "止损"
+          },
+          "cover_px": 28.52,
+          "stop": 29.3
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 29.04,
+          "ret_pct": 1.24,
+          "entry_time": "10:10",
+          "exit": {
+            "price": 29.4,
+            "time": "13:05",
+            "reason": "目标"
+          },
+          "entry_vwap": 29.22
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 4.87,
+          "buy": 28.74,
+          "buy_time": "10:40",
+          "sell": 30.14,
+          "sell_time": "14:10"
+        },
+        "short": {
+          "ret_pct": 2.09,
+          "sell": 29.34,
+          "sell_time": "09:55",
+          "buy": 28.74,
+          "buy_time": "10:40"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": -0.99
+    },
+    {
+      "date": "2026-11-24",
+      "prev_date": "2026-11-23",
+      "pre_open": {
+        "prev_close": 29.89,
+        "atr14": 1.266,
+        "pivot": {
+          "P": 29.59,
+          "R1": 30.48,
+          "R2": 31.07,
+          "S1": 29.0,
+          "S2": 28.11
+        },
+        "support_px": 29.5,
+        "resistance_px": 30.0,
+        "ma": {
+          "ma5": 29.82,
+          "ma10": 30.74,
+          "ma20": 31.1,
+          "ma30": 31.5,
+          "ma60": 34.26,
+          "ma120": 39.63
+        },
+        "rsi14": 40.33,
+        "kdj": {
+          "k": 21.22,
+          "d": 24.37,
+          "j": 14.93
+        },
+        "macd_hist": -0.2322,
+        "volume_vs_ma20": 1.31,
+        "atr_range": {
+          "close_minus_0.5atr": 29.26,
+          "close_plus_0.5atr": 30.52,
+          "close_minus_atr": 28.62,
+          "close_plus_atr": 31.16
+        },
+        "signals": [
+          "收盘位于 MA5/MA10 之间，短期方向不明",
+          "收盘低于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 空头，柱体放大",
+          "RSI14 40.3（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 1.31 倍",
+          "ATR14 1.27（约 4.2% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 31.66,
+        "high": 32.76,
+        "low": 31.09,
+        "close": 31.6,
+        "high_time": "10:40",
+        "low_time": "09:55",
+        "vwap": 31.825,
+        "amplitude_pct": 5.59,
+        "gap_pct": 5.92,
+        "close_vs_open_pct": -0.19,
+        "h30": 31.96,
+        "l30": 31.09,
+        "c30": 31.58,
+        "vwap30": 31.493,
+        "date": "2026-11-24",
+        "prev_date": "2026-11-23",
+        "prev_close": 29.89,
+        "day_type": "高开回落"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 29.47,
+          "sell_px": 29.97,
+          "sup_px": 29.5,
+          "res_px": 30.0
+        },
+        "B_高开反T": {
+          "filled": true,
+          "entry": 31.39,
+          "ret_pct": -0.98,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 31.7,
+            "time": "10:05",
+            "reason": "止损"
+          },
+          "cover_px": 29.52,
+          "stop": 31.7
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 31.44,
+          "ret_pct": 1.21,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 31.82,
+            "time": "10:10",
+            "reason": "目标"
+          },
+          "entry_vwap": 31.63
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 4.75,
+          "buy": 31.15,
+          "buy_time": "09:50",
+          "sell": 32.63,
+          "sell_time": "10:40"
+        },
+        "short": {
+          "ret_pct": 3.49,
+          "sell": 32.63,
+          "sell_time": "10:40",
+          "buy": 31.53,
+          "buy_time": "14:25"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": -0.98
+    },
+    {
+      "date": "2026-11-25",
+      "prev_date": "2026-11-24",
+      "pre_open": {
+        "prev_close": 31.6,
+        "atr14": 1.38,
+        "pivot": {
+          "P": 31.817,
+          "R1": 32.543,
+          "R2": 33.487,
+          "S1": 30.873,
+          "S2": 30.147
+        },
+        "support_px": 31.5,
+        "resistance_px": 32.0,
+        "ma": {
+          "ma5": 30.0,
+          "ma10": 30.63,
+          "ma20": 31.15,
+          "ma30": 31.42,
+          "ma60": 34.12,
+          "ma120": 39.43
+        },
+        "rsi14": 49.71,
+        "kdj": {
+          "k": 38.85,
+          "d": 29.2,
+          "j": 58.16
+        },
+        "macd_hist": 0.0631,
+        "volume_vs_ma20": 2.147,
+        "atr_range": {
+          "close_minus_0.5atr": 30.91,
+          "close_plus_0.5atr": 32.29,
+          "close_minus_atr": 30.22,
+          "close_plus_atr": 32.98
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体放大",
+          "RSI14 49.7（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 2.15 倍",
+          "ATR14 1.38（约 4.4% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 31.0,
+        "high": 31.6,
+        "low": 29.94,
+        "close": 30.09,
+        "high_time": "09:35",
+        "low_time": "14:10",
+        "vwap": 30.606,
+        "amplitude_pct": 5.25,
+        "gap_pct": -1.9,
+        "close_vs_open_pct": -2.94,
+        "h30": 31.6,
+        "l30": 30.65,
+        "c30": 30.66,
+        "vwap30": 31.095,
+        "date": "2026-11-25",
+        "prev_date": "2026-11-24",
+        "prev_close": 31.6,
+        "day_type": "低开续跌"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 31.0,
+          "ret_pct": -1.55,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 30.52,
+            "time": "10:40",
+            "reason": "止损"
+          },
+          "stop": 30.52,
+          "sell_px": 31.97,
+          "buy_px": 31.47,
+          "sup_px": 31.5,
+          "res_px": 32.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": true,
+          "entry": 31.0,
+          "ret_pct": -1.29,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 30.6,
+            "time": "10:40",
+            "reason": "止损"
+          },
+          "target": 32.29,
+          "stop": 30.6
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 31.08,
+          "ret_pct": -1.54,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 30.6,
+            "time": "10:40",
+            "reason": "止损"
+          },
+          "entry_vwap": 31.267
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 0.98,
+          "buy": 30.66,
+          "buy_time": "10:00",
+          "sell": 30.96,
+          "sell_time": "10:10"
+        },
+        "short": {
+          "ret_pct": 4.57,
+          "sell": 31.32,
+          "sell_time": "09:35",
+          "buy": 29.95,
+          "buy_time": "14:10"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": -1.29
+    },
+    {
+      "date": "2026-11-26",
+      "prev_date": "2026-11-25",
+      "pre_open": {
+        "prev_close": 30.09,
+        "atr14": 1.4,
+        "pivot": {
+          "P": 30.543,
+          "R1": 31.147,
+          "R2": 32.203,
+          "S1": 29.487,
+          "S2": 28.883
+        },
+        "support_px": 30.0,
+        "resistance_px": 30.5,
+        "ma": {
+          "ma5": 29.94,
+          "ma10": 30.37,
+          "ma20": 31.11,
+          "ma30": 31.31,
+          "ma60": 33.97,
+          "ma120": 39.24
+        },
+        "rsi14": 43.25,
+        "kdj": {
+          "k": 39.37,
+          "d": 32.59,
+          "j": 52.93
+        },
+        "macd_hist": 0.0682,
+        "volume_vs_ma20": 1.13,
+        "atr_range": {
+          "close_minus_0.5atr": 29.39,
+          "close_plus_0.5atr": 30.79,
+          "close_minus_atr": 28.69,
+          "close_plus_atr": 31.49
+        },
+        "signals": [
+          "收盘位于 MA5/MA10 之间，短期方向不明",
+          "收盘低于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体放大",
+          "RSI14 43.2（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.13 倍",
+          "ATR14 1.40（约 4.7% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 30.76,
+        "high": 31.65,
+        "low": 30.11,
+        "close": 30.4,
+        "high_time": "09:40",
+        "low_time": "14:20",
+        "vwap": 30.833,
+        "amplitude_pct": 5.12,
+        "gap_pct": 2.23,
+        "close_vs_open_pct": -1.17,
+        "h30": 31.65,
+        "l30": 30.75,
+        "c30": 31.08,
+        "vwap30": 31.134,
+        "date": "2026-11-26",
+        "prev_date": "2026-11-25",
+        "prev_close": 30.09,
+        "day_type": "高开回落"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 29.97,
+          "sell_px": 30.47,
+          "sup_px": 30.0,
+          "res_px": 30.5
+        },
+        "B_高开反T": {
+          "filled": true,
+          "entry": 30.7,
+          "ret_pct": 0.99,
+          "entry_time": "10:55",
+          "exit": {
+            "price": 30.4,
+            "time": "15:00",
+            "reason": "尾盘回补"
+          },
+          "cover_px": 30.02,
+          "stop": 31.01
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 31.0,
+          "ret_pct": -1.58,
+          "entry_time": "09:50",
+          "exit": {
+            "price": 30.51,
+            "time": "11:30",
+            "reason": "止损"
+          },
+          "entry_vwap": 31.186
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.07,
+          "buy": 30.77,
+          "buy_time": "10:05",
+          "sell": 31.1,
+          "sell_time": "10:35"
+        },
+        "short": {
+          "ret_pct": 3.55,
+          "sell": 31.24,
+          "sell_time": "09:40",
+          "buy": 30.17,
+          "buy_time": "14:05"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": 0.99
+    },
+    {
+      "date": "2026-11-27",
+      "prev_date": "2026-11-26",
+      "pre_open": {
+        "prev_close": 30.4,
+        "atr14": 1.412,
+        "pivot": {
+          "P": 30.72,
+          "R1": 31.33,
+          "R2": 32.26,
+          "S1": 29.79,
+          "S2": 29.18
+        },
+        "support_px": 30.11,
+        "resistance_px": 30.5,
+        "ma": {
+          "ma5": 30.1,
+          "ma10": 30.25,
+          "ma20": 31.13,
+          "ma30": 31.25,
+          "ma60": 33.81,
+          "ma120": 39.05
+        },
+        "rsi14": 44.83,
+        "kdj": {
+          "k": 42.02,
+          "d": 35.73,
+          "j": 54.59
+        },
+        "macd_hist": 0.1233,
+        "volume_vs_ma20": 1.183,
+        "atr_range": {
+          "close_minus_0.5atr": 29.69,
+          "close_plus_0.5atr": 31.11,
+          "close_minus_atr": 28.99,
+          "close_plus_atr": 31.81
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘低于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体放大",
+          "RSI14 44.8（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.18 倍",
+          "ATR14 1.41（约 4.6% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 30.5,
+        "high": 32.68,
+        "low": 29.96,
+        "close": 32.68,
+        "high_time": "15:00",
+        "low_time": "09:40",
+        "vwap": 31.686,
+        "amplitude_pct": 8.95,
+        "gap_pct": 0.33,
+        "close_vs_open_pct": 7.15,
+        "h30": 30.88,
+        "l30": 29.96,
+        "c30": 30.85,
+        "vwap30": 30.39,
+        "date": "2026-11-27",
+        "prev_date": "2026-11-26",
+        "prev_close": 30.4,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 30.08,
+          "ret_pct": 1.3,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 30.47,
+            "time": "09:45",
+            "reason": "目标"
+          },
+          "stop": 29.59,
+          "sell_px": 30.47,
+          "buy_px": 30.08,
+          "sup_px": 30.11,
+          "res_px": 30.5
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 30.25,
+          "ret_pct": 1.22,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 30.62,
+            "time": "09:55",
+            "reason": "目标"
+          },
+          "entry_vwap": 30.433
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 8.36,
+          "buy": 30.16,
+          "buy_time": "09:40",
+          "sell": 32.68,
+          "sell_time": "15:00"
+        },
+        "short": {
+          "ret_pct": 1.39,
+          "sell": 32.1,
+          "sell_time": "13:10",
+          "buy": 31.66,
+          "buy_time": "13:20"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": 1.3
+    },
+    {
+      "date": "2026-11-30",
+      "prev_date": "2026-11-27",
+      "pre_open": {
+        "prev_close": 32.68,
+        "atr14": 1.505,
+        "pivot": {
+          "P": 31.773,
+          "R1": 33.587,
+          "R2": 34.493,
+          "S1": 30.867,
+          "S2": 29.053
+        },
+        "support_px": 32.5,
+        "resistance_px": 32.68,
+        "ma": {
+          "ma5": 30.93,
+          "ma10": 30.41,
+          "ma20": 31.26,
+          "ma30": 31.27,
+          "ma60": 33.68,
+          "ma120": 38.87
+        },
+        "rsi14": 54.82,
+        "kdj": {
+          "k": 60.75,
+          "d": 44.07,
+          "j": 94.11
+        },
+        "macd_hist": 0.4581,
+        "volume_vs_ma20": 1.902,
+        "atr_range": {
+          "close_minus_0.5atr": 31.93,
+          "close_plus_0.5atr": 33.43,
+          "close_minus_atr": 31.17,
+          "close_plus_atr": 34.19
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体放大",
+          "RSI14 54.8（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.90 倍",
+          "ATR14 1.51（约 4.6% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 32.68,
+        "high": 33.2,
+        "low": 31.67,
+        "close": 33.14,
+        "high_time": "14:35",
+        "low_time": "09:45",
+        "vwap": 32.441,
+        "amplitude_pct": 4.68,
+        "gap_pct": 0.0,
+        "close_vs_open_pct": 1.41,
+        "h30": 32.68,
+        "l30": 31.67,
+        "c30": 32.14,
+        "vwap30": 32.108,
+        "date": "2026-11-30",
+        "prev_date": "2026-11-27",
+        "prev_close": 32.68,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 32.47,
+          "ret_pct": -1.63,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 31.94,
+            "time": "09:40",
+            "reason": "止损"
+          },
+          "stop": 31.94,
+          "sell_px": 32.65,
+          "buy_px": 32.47,
+          "sup_px": 32.5,
+          "res_px": 32.68
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 32.22,
+          "ret_pct": -1.64,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 31.69,
+            "time": "09:45",
+            "reason": "止损"
+          },
+          "entry_vwap": 32.417
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 4.25,
+          "buy": 31.8,
+          "buy_time": "10:45",
+          "sell": 33.15,
+          "sell_time": "14:25"
+        },
+        "short": {
+          "ret_pct": 1.82,
+          "sell": 32.38,
+          "sell_time": "09:35",
+          "buy": 31.8,
+          "buy_time": "10:45"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": -1.63
+    },
+    {
+      "date": "2026-12-01",
+      "prev_date": "2026-11-30",
+      "pre_open": {
+        "prev_close": 33.14,
+        "atr14": 1.507,
+        "pivot": {
+          "P": 32.67,
+          "R1": 33.67,
+          "R2": 34.2,
+          "S1": 32.14,
+          "S2": 31.14
+        },
+        "support_px": 33.0,
+        "resistance_px": 33.2,
+        "ma": {
+          "ma5": 31.58,
+          "ma10": 30.7,
+          "ma20": 31.4,
+          "ma30": 31.29,
+          "ma60": 33.57,
+          "ma120": 38.72
+        },
+        "rsi14": 56.54,
+        "kdj": {
+          "k": 73.43,
+          "d": 53.86,
+          "j": 112.57
+        },
+        "macd_hist": 0.7172,
+        "volume_vs_ma20": 1.814,
+        "atr_range": {
+          "close_minus_0.5atr": 32.39,
+          "close_plus_0.5atr": 33.89,
+          "close_minus_atr": 31.63,
+          "close_plus_atr": 34.65
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体放大",
+          "RSI14 56.5（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.81 倍",
+          "ATR14 1.51（约 4.5% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 32.64,
+        "high": 34.48,
+        "low": 32.56,
+        "close": 33.98,
+        "high_time": "14:35",
+        "low_time": "09:35",
+        "vwap": 33.68,
+        "amplitude_pct": 5.79,
+        "gap_pct": -1.51,
+        "close_vs_open_pct": 4.11,
+        "h30": 34.12,
+        "l30": 32.56,
+        "c30": 33.56,
+        "vwap30": 33.655,
+        "date": "2026-12-01",
+        "prev_date": "2026-11-30",
+        "prev_close": 33.14,
+        "day_type": "低开修复"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 32.64,
+          "ret_pct": 4.26,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 34.03,
+            "time": "09:40",
+            "reason": "目标"
+          },
+          "stop": 32.11,
+          "sell_px": 33.17,
+          "buy_px": 32.97,
+          "sup_px": 33.0,
+          "res_px": 33.2
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": true,
+          "entry": 32.64,
+          "ret_pct": 3.83,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 33.89,
+            "time": "09:40",
+            "reason": "目标"
+          },
+          "target": 33.89,
+          "stop": 32.51
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 33.5,
+          "ret_pct": 1.19,
+          "entry_time": "09:50",
+          "exit": {
+            "price": 33.9,
+            "time": "10:10",
+            "reason": "目标"
+          },
+          "entry_vwap": 33.7
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 4.26,
+          "buy": 32.86,
+          "buy_time": "13:25",
+          "sell": 34.26,
+          "sell_time": "14:30"
+        },
+        "short": {
+          "ret_pct": 3.56,
+          "sell": 34.03,
+          "sell_time": "09:35",
+          "buy": 32.86,
+          "buy_time": "13:20"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": 3.83
+    },
+    {
+      "date": "2026-12-02",
+      "prev_date": "2026-12-01",
+      "pre_open": {
+        "prev_close": 33.98,
+        "atr14": 1.536,
+        "pivot": {
+          "P": 33.673,
+          "R1": 34.787,
+          "R2": 35.593,
+          "S1": 32.867,
+          "S2": 31.753
+        },
+        "support_px": 33.5,
+        "resistance_px": 34.0,
+        "ma": {
+          "ma5": 32.06,
+          "ma10": 31.03,
+          "ma20": 31.55,
+          "ma30": 31.35,
+          "ma60": 33.47,
+          "ma120": 38.59
+        },
+        "rsi14": 59.55,
+        "kdj": {
+          "k": 79.6,
+          "d": 62.44,
+          "j": 113.92
+        },
+        "macd_hist": 0.9621,
+        "volume_vs_ma20": 1.994,
+        "atr_range": {
+          "close_minus_0.5atr": 33.21,
+          "close_plus_0.5atr": 34.75,
+          "close_minus_atr": 32.44,
+          "close_plus_atr": 35.52
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体放大",
+          "RSI14 59.5（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.99 倍",
+          "ATR14 1.54（约 4.5% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.45,
+        "high": 34.09,
+        "low": 33.18,
+        "close": 33.41,
+        "high_time": "09:50",
+        "low_time": "09:35",
+        "vwap": 33.538,
+        "amplitude_pct": 2.68,
+        "gap_pct": -1.56,
+        "close_vs_open_pct": -0.12,
+        "h30": 34.09,
+        "l30": 33.18,
+        "c30": 33.79,
+        "vwap30": 33.587,
+        "date": "2026-12-02",
+        "prev_date": "2026-12-01",
+        "prev_close": 33.98,
+        "day_type": "低开续跌"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.45,
+          "ret_pct": 1.55,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 33.97,
+            "time": "09:50",
+            "reason": "目标"
+          },
+          "stop": 32.91,
+          "sell_px": 33.97,
+          "buy_px": 33.47,
+          "sup_px": 33.5,
+          "res_px": 34.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": true,
+          "entry": 33.45,
+          "ret_pct": -0.12,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 33.41,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "target": 34.75,
+          "stop": 33.13
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 33.44,
+          "ret_pct": -0.09,
+          "entry_time": "10:40",
+          "exit": {
+            "price": 33.41,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "entry_vwap": 33.637
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 2.16,
+          "buy": 33.3,
+          "buy_time": "09:35",
+          "sell": 34.02,
+          "sell_time": "09:50"
+        },
+        "short": {
+          "ret_pct": 2.16,
+          "sell": 34.02,
+          "sell_time": "09:50",
+          "buy": 33.3,
+          "buy_time": "11:05"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": -0.12
+    },
+    {
+      "date": "2026-12-03",
+      "prev_date": "2026-12-02",
+      "pre_open": {
+        "prev_close": 33.41,
+        "atr14": 1.492,
+        "pivot": {
+          "P": 33.56,
+          "R1": 33.94,
+          "R2": 34.47,
+          "S1": 33.03,
+          "S2": 32.65
+        },
+        "support_px": 33.18,
+        "resistance_px": 33.5,
+        "ma": {
+          "ma5": 32.72,
+          "ma10": 31.33,
+          "ma20": 31.62,
+          "ma30": 31.4,
+          "ma60": 33.38,
+          "ma120": 38.48
+        },
+        "rsi14": 56.68,
+        "kdj": {
+          "k": 80.65,
+          "d": 68.51,
+          "j": 104.92
+        },
+        "macd_hist": 1.0033,
+        "volume_vs_ma20": 1.15,
+        "atr_range": {
+          "close_minus_0.5atr": 32.66,
+          "close_plus_0.5atr": 34.16,
+          "close_minus_atr": 31.92,
+          "close_plus_atr": 34.9
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体放大",
+          "RSI14 56.7（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.15 倍",
+          "ATR14 1.49（约 4.5% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.28,
+        "high": 34.6,
+        "low": 33.16,
+        "close": 33.99,
+        "high_time": "11:05",
+        "low_time": "09:35",
+        "vwap": 34.105,
+        "amplitude_pct": 4.31,
+        "gap_pct": -0.39,
+        "close_vs_open_pct": 2.13,
+        "h30": 34.44,
+        "l30": 33.16,
+        "c30": 33.98,
+        "vwap30": 34.012,
+        "date": "2026-12-03",
+        "prev_date": "2026-12-02",
+        "prev_close": 33.41,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 33.15,
+          "sell_px": 33.47,
+          "sup_px": 33.18,
+          "res_px": 33.5
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 33.92,
+          "ret_pct": 0.21,
+          "entry_time": "13:55",
+          "exit": {
+            "price": 33.99,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "entry_vwap": 34.127
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 2.95,
+          "buy": 33.6,
+          "buy_time": "09:35",
+          "sell": 34.59,
+          "sell_time": "11:05"
+        },
+        "short": {
+          "ret_pct": 2.01,
+          "sell": 34.59,
+          "sell_time": "11:05",
+          "buy": 33.91,
+          "buy_time": "13:55"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": 0.0
+    },
+    {
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "pre_open": {
+        "prev_close": 33.99,
+        "atr14": 1.488,
+        "pivot": {
+          "P": 33.917,
+          "R1": 34.673,
+          "R2": 35.357,
+          "S1": 33.233,
+          "S2": 32.477
+        },
+        "support_px": 33.5,
+        "resistance_px": 34.0,
+        "ma": {
+          "ma5": 33.44,
+          "ma10": 31.77,
+          "ma20": 31.62,
+          "ma30": 31.5,
+          "ma60": 33.31,
+          "ma120": 38.36
+        },
+        "rsi14": 58.85,
+        "kdj": {
+          "k": 83.65,
+          "d": 73.55,
+          "j": 103.84
+        },
+        "macd_hist": 1.059,
+        "volume_vs_ma20": 1.283,
+        "atr_range": {
+          "close_minus_0.5atr": 33.25,
+          "close_plus_0.5atr": 34.73,
+          "close_minus_atr": 32.5,
+          "close_plus_atr": 35.48
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体放大",
+          "RSI14 58.9（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.28 倍",
+          "ATR14 1.49（约 4.4% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 34.17,
+        "high": 34.17,
+        "low": 32.8,
+        "close": 32.9,
+        "high_time": "09:35",
+        "low_time": "11:20",
+        "vwap": 33.193,
+        "amplitude_pct": 4.03,
+        "gap_pct": 0.53,
+        "close_vs_open_pct": -3.72,
+        "h30": 34.17,
+        "l30": 33.22,
+        "c30": 33.63,
+        "vwap30": 33.507,
+        "date": "2026-12-04",
+        "prev_date": "2026-12-03",
+        "prev_close": 33.99,
+        "day_type": "高开回落"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.47,
+          "ret_pct": -1.55,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 32.95,
+            "time": "11:20",
+            "reason": "止损"
+          },
+          "stop": 32.95,
+          "sell_px": 33.97,
+          "buy_px": 33.47,
+          "sup_px": 33.5,
+          "res_px": 34.0
+        },
+        "B_高开反T": {
+          "filled": true,
+          "entry": 33.28,
+          "ret_pct": -0.03,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 33.29,
+            "time": "09:45",
+            "reason": "回补"
+          },
+          "cover_px": 33.52,
+          "stop": 33.61
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 33.36,
+          "ret_pct": 1.2,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 33.76,
+            "time": "09:55",
+            "reason": "目标"
+          },
+          "entry_vwap": 33.557
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.59,
+          "buy": 33.28,
+          "buy_time": "09:40",
+          "sell": 33.81,
+          "sell_time": "09:55"
+        },
+        "short": {
+          "ret_pct": 2.89,
+          "sell": 33.81,
+          "sell_time": "09:55",
+          "buy": 32.86,
+          "buy_time": "14:00"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": -0.03
+    },
+    {
+      "date": "2026-12-07",
+      "prev_date": "2026-12-04",
+      "pre_open": {
+        "prev_close": 32.9,
+        "atr14": 1.479,
+        "pivot": {
+          "P": 33.29,
+          "R1": 33.78,
+          "R2": 34.66,
+          "S1": 32.41,
+          "S2": 31.92
+        },
+        "support_px": 32.8,
+        "resistance_px": 33.0,
+        "ma": {
+          "ma5": 33.48,
+          "ma10": 32.21,
+          "ma20": 31.61,
+          "ma30": 31.53,
+          "ma60": 33.22,
+          "ma120": 38.24
+        },
+        "rsi14": 53.43,
+        "kdj": {
+          "k": 76.94,
+          "d": 74.68,
+          "j": 81.45
+        },
+        "macd_hist": 0.9053,
+        "volume_vs_ma20": 1.126,
+        "atr_range": {
+          "close_minus_0.5atr": 32.16,
+          "close_plus_0.5atr": 33.64,
+          "close_minus_atr": 31.42,
+          "close_plus_atr": 34.38
+        },
+        "signals": [
+          "收盘位于 MA5/MA10 之间，短期方向不明",
+          "收盘高于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体收缩",
+          "RSI14 53.4（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.13 倍",
+          "ATR14 1.48（约 4.5% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.02,
+        "high": 33.2,
+        "low": 31.95,
+        "close": 32.29,
+        "high_time": "09:35",
+        "low_time": "14:05",
+        "vwap": 32.444,
+        "amplitude_pct": 3.8,
+        "gap_pct": 0.36,
+        "close_vs_open_pct": -2.21,
+        "h30": 33.2,
+        "l30": 32.55,
+        "c30": 32.92,
+        "vwap30": 32.849,
+        "date": "2026-12-07",
+        "prev_date": "2026-12-04",
+        "prev_close": 32.9,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 32.77,
+          "ret_pct": 0.61,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 32.97,
+            "time": "10:00",
+            "reason": "目标"
+          },
+          "stop": 32.25,
+          "sell_px": 32.97,
+          "buy_px": 32.77,
+          "sup_px": 32.8,
+          "res_px": 33.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 32.8,
+          "ret_pct": -1.59,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 32.28,
+            "time": "13:05",
+            "reason": "止损"
+          },
+          "entry_vwap": 32.993
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.06,
+          "buy": 32.03,
+          "buy_time": "14:00",
+          "sell": 32.37,
+          "sell_time": "14:15"
+        },
+        "short": {
+          "ret_pct": 3.03,
+          "sell": 32.98,
+          "sell_time": "09:35",
+          "buy": 32.01,
+          "buy_time": "14:35"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": 0.61
+    },
+    {
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
+      "pre_open": {
+        "prev_close": 32.29,
+        "atr14": 1.463,
+        "pivot": {
+          "P": 32.48,
+          "R1": 33.01,
+          "R2": 33.73,
+          "S1": 31.76,
+          "S2": 31.23
+        },
+        "support_px": 32.0,
+        "resistance_px": 32.5,
+        "ma": {
+          "ma5": 33.31,
+          "ma10": 32.45,
+          "ma20": 31.59,
+          "ma30": 31.55,
+          "ma60": 33.12,
+          "ma120": 38.12
+        },
+        "rsi14": 50.61,
+        "kdj": {
+          "k": 68.1,
+          "d": 72.49,
+          "j": 59.33
+        },
+        "macd_hist": 0.6877,
+        "volume_vs_ma20": 0.618,
+        "atr_range": {
+          "close_minus_0.5atr": 31.56,
+          "close_plus_0.5atr": 33.02,
+          "close_minus_atr": 30.83,
+          "close_plus_atr": 33.75
+        },
+        "signals": [
+          "收盘低于 MA5/MA10，短期偏弱",
+          "收盘高于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体收缩",
+          "RSI14 50.6（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 0.62 倍",
+          "ATR14 1.46（约 4.5% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 32.33,
+        "high": 33.56,
+        "low": 32.04,
+        "close": 33.49,
+        "high_time": "14:45",
+        "low_time": "09:35",
+        "vwap": 33.089,
+        "amplitude_pct": 4.71,
+        "gap_pct": 0.12,
+        "close_vs_open_pct": 3.59,
+        "h30": 32.93,
+        "l30": 32.04,
+        "c30": 32.89,
+        "vwap30": 32.559,
+        "date": "2026-12-08",
+        "prev_date": "2026-12-07",
+        "prev_close": 32.29,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 31.97,
+          "sell_px": 32.47,
+          "sup_px": 32.0,
+          "res_px": 32.5
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 4.26,
+          "buy": 32.16,
+          "buy_time": "09:40",
+          "sell": 33.53,
+          "sell_time": "14:45"
+        },
+        "short": {
+          "ret_pct": 0.94,
+          "sell": 33.29,
+          "sell_time": "10:40",
+          "buy": 32.98,
+          "buy_time": "10:50"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "prev_date": "2026-12-08",
+      "pre_open": {
+        "prev_close": 33.49,
+        "atr14": 1.467,
+        "pivot": {
+          "P": 33.03,
+          "R1": 34.02,
+          "R2": 34.55,
+          "S1": 32.5,
+          "S2": 31.51
+        },
+        "support_px": 33.11,
+        "resistance_px": 33.5,
+        "ma": {
+          "ma5": 33.22,
+          "ma10": 32.64,
+          "ma20": 31.63,
+          "ma30": 31.64,
+          "ma60": 33.05,
+          "ma120": 37.98
+        },
+        "rsi14": 55.57,
+        "kdj": {
+          "k": 70.76,
+          "d": 71.91,
+          "j": 68.46
+        },
+        "macd_hist": 0.6709,
+        "volume_vs_ma20": 0.738,
+        "atr_range": {
+          "close_minus_0.5atr": 32.76,
+          "close_plus_0.5atr": 34.22,
+          "close_minus_atr": 32.02,
+          "close_plus_atr": 34.96
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 55.6（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 0.74 倍",
+          "ATR14 1.47（约 4.4% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.28,
+        "high": 33.37,
+        "low": 32.52,
+        "close": 32.9,
+        "high_time": "09:35",
+        "low_time": "13:10",
+        "vwap": 32.906,
+        "amplitude_pct": 2.54,
+        "gap_pct": -0.63,
+        "close_vs_open_pct": -1.14,
+        "h30": 33.37,
+        "l30": 32.92,
+        "c30": 33.24,
+        "vwap30": 33.071,
+        "date": "2026-12-09",
+        "prev_date": "2026-12-08",
+        "prev_close": 33.49,
+        "day_type": "低开续跌"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.08,
+          "ret_pct": -1.54,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 32.57,
+            "time": "11:30",
+            "reason": "止损"
+          },
+          "stop": 32.57,
+          "sell_px": 33.47,
+          "buy_px": 33.08,
+          "sup_px": 33.11,
+          "res_px": 33.5
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "entry": 33.28,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "target": 34.22,
+          "stop": 32.87
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 32.88,
+          "ret_pct": 0.06,
+          "entry_time": "10:35",
+          "exit": {
+            "price": 32.9,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "entry_vwap": 33.081
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 0.98,
+          "buy": 32.58,
+          "buy_time": "11:30",
+          "sell": 32.9,
+          "sell_time": "15:00"
+        },
+        "short": {
+          "ret_pct": 2.06,
+          "sell": 33.25,
+          "sell_time": "10:05",
+          "buy": 32.58,
+          "buy_time": "11:30"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": 0.0
+    },
+    {
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "pre_open": {
+        "prev_close": 32.9,
+        "atr14": 1.432,
+        "pivot": {
+          "P": 32.93,
+          "R1": 33.34,
+          "R2": 33.78,
+          "S1": 32.49,
+          "S2": 32.08
+        },
+        "support_px": 32.52,
+        "resistance_px": 33.0,
+        "ma": {
+          "ma5": 33.11,
+          "ma10": 32.92,
+          "ma20": 31.64,
+          "ma30": 31.71,
+          "ma60": 32.96,
+          "ma120": 37.82
+        },
+        "rsi14": 52.77,
+        "kdj": {
+          "k": 68.29,
+          "d": 70.71,
+          "j": 63.47
+        },
+        "macd_hist": 0.5507,
+        "volume_vs_ma20": 0.481,
+        "atr_range": {
+          "close_minus_0.5atr": 32.18,
+          "close_plus_0.5atr": 33.62,
+          "close_minus_atr": 31.47,
+          "close_plus_atr": 34.33
+        },
+        "signals": [
+          "收盘低于 MA5/MA10，短期偏弱",
+          "收盘高于 MA20",
+          "收盘低于 MA60（中期偏弱）",
+          "MACD 多头，柱体收缩",
+          "RSI14 52.8（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 0.48 倍",
+          "ATR14 1.43（约 4.4% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.2,
+        "high": 34.58,
+        "low": 32.92,
+        "close": 33.99,
+        "high_time": "13:25",
+        "low_time": "09:35",
+        "vwap": 33.974,
+        "amplitude_pct": 5.05,
+        "gap_pct": 0.91,
+        "close_vs_open_pct": 2.38,
+        "h30": 34.0,
+        "l30": 32.92,
+        "c30": 33.93,
+        "vwap30": 33.627,
+        "date": "2026-12-10",
+        "prev_date": "2026-12-09",
+        "prev_close": 32.9,
+        "day_type": "高开续涨"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 32.49,
+          "sell_px": 32.97,
+          "sup_px": 32.52,
+          "res_px": 33.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "cover_px": 32.54
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 2.99,
+          "buy": 33.46,
+          "buy_time": "09:35",
+          "sell": 34.46,
+          "sell_time": "13:25"
+        },
+        "short": {
+          "ret_pct": 1.38,
+          "sell": 34.46,
+          "sell_time": "13:25",
+          "buy": 33.99,
+          "buy_time": "15:00"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "pre_open": {
+        "prev_close": 33.99,
+        "atr14": 1.449,
+        "pivot": {
+          "P": 33.83,
+          "R1": 34.74,
+          "R2": 35.49,
+          "S1": 33.08,
+          "S2": 32.17
+        },
+        "support_px": 33.5,
+        "resistance_px": 34.0,
+        "ma": {
+          "ma5": 33.11,
+          "ma10": 33.28,
+          "ma20": 31.77,
+          "ma30": 31.84,
+          "ma60": 32.89,
+          "ma120": 37.66
+        },
+        "rsi14": 57.07,
+        "kdj": {
+          "k": 71.92,
+          "d": 71.11,
+          "j": 73.55
+        },
+        "macd_hist": 0.5853,
+        "volume_vs_ma20": 1.165,
+        "atr_range": {
+          "close_minus_0.5atr": 33.27,
+          "close_plus_0.5atr": 34.71,
+          "close_minus_atr": 32.54,
+          "close_plus_atr": 35.44
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体放大",
+          "RSI14 57.1（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 1.17 倍",
+          "ATR14 1.45（约 4.3% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.33,
+        "high": 33.57,
+        "low": 32.88,
+        "close": 33.52,
+        "high_time": "13:55",
+        "low_time": "10:10",
+        "vwap": 33.234,
+        "amplitude_pct": 2.03,
+        "gap_pct": -1.94,
+        "close_vs_open_pct": 0.57,
+        "h30": 33.48,
+        "l30": 33.0,
+        "c30": 33.11,
+        "vwap30": 33.146,
+        "date": "2026-12-11",
+        "prev_date": "2026-12-10",
+        "prev_close": 33.99,
+        "day_type": "低开修复"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.33,
+          "ret_pct": 0.57,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 33.52,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "stop": 32.82,
+          "sell_px": 33.97,
+          "buy_px": 33.47,
+          "sup_px": 33.5,
+          "res_px": 34.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": true,
+          "entry": 33.33,
+          "ret_pct": 0.57,
+          "entry_time": "11:20",
+          "exit": {
+            "price": 33.52,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "target": 34.71,
+          "stop": 32.95
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 32.95,
+          "ret_pct": 1.21,
+          "entry_time": "10:05",
+          "exit": {
+            "price": 33.35,
+            "time": "11:20",
+            "reason": "目标"
+          },
+          "entry_vwap": 33.146
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.82,
+          "buy": 32.92,
+          "buy_time": "10:05",
+          "sell": 33.52,
+          "sell_time": "15:00"
+        },
+        "short": {
+          "ret_pct": 0.67,
+          "sell": 33.14,
+          "sell_time": "09:45",
+          "buy": 32.92,
+          "buy_time": "10:05"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": 0.57
+    },
+    {
+      "date": "2026-12-14",
+      "prev_date": "2026-12-11",
+      "pre_open": {
+        "prev_close": 33.52,
+        "atr14": 1.425,
+        "pivot": {
+          "P": 33.323,
+          "R1": 33.767,
+          "R2": 34.013,
+          "S1": 33.077,
+          "S2": 32.633
+        },
+        "support_px": 33.5,
+        "resistance_px": 33.57,
+        "ma": {
+          "ma5": 33.24,
+          "ma10": 33.36,
+          "ma20": 31.88,
+          "ma30": 31.96,
+          "ma60": 32.83,
+          "ma120": 37.5
+        },
+        "rsi14": 54.75,
+        "kdj": {
+          "k": 67.7,
+          "d": 69.97,
+          "j": 63.14
+        },
+        "macd_hist": 0.5147,
+        "volume_vs_ma20": 0.637,
+        "atr_range": {
+          "close_minus_0.5atr": 32.81,
+          "close_plus_0.5atr": 34.23,
+          "close_minus_atr": 32.09,
+          "close_plus_atr": 34.95
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 54.8（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 0.64 倍",
+          "ATR14 1.43（约 4.3% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.65,
+        "high": 34.47,
+        "low": 33.64,
+        "close": 33.98,
+        "high_time": "10:20",
+        "low_time": "09:35",
+        "vwap": 34.012,
+        "amplitude_pct": 2.48,
+        "gap_pct": 0.39,
+        "close_vs_open_pct": 0.98,
+        "h30": 34.3,
+        "l30": 33.64,
+        "c30": 33.98,
+        "vwap30": 34.053,
+        "date": "2026-12-14",
+        "prev_date": "2026-12-11",
+        "prev_close": 33.52,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 33.47,
+          "sell_px": 33.54,
+          "sup_px": 33.5,
+          "res_px": 33.57
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 33.9,
+          "ret_pct": 0.24,
+          "entry_time": "11:25",
+          "exit": {
+            "price": 33.98,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "entry_vwap": 34.105
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.39,
+          "buy": 33.88,
+          "buy_time": "09:40",
+          "sell": 34.35,
+          "sell_time": "10:20"
+        },
+        "short": {
+          "ret_pct": 2.02,
+          "sell": 34.35,
+          "sell_time": "10:20",
+          "buy": 33.67,
+          "buy_time": "13:45"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "prev_date": "2026-12-14",
+      "pre_open": {
+        "prev_close": 33.98,
+        "atr14": 1.391,
+        "pivot": {
+          "P": 34.03,
+          "R1": 34.42,
+          "R2": 34.86,
+          "S1": 33.59,
+          "S2": 33.2
+        },
+        "support_px": 33.64,
+        "resistance_px": 34.0,
+        "ma": {
+          "ma5": 33.58,
+          "ma10": 33.45,
+          "ma20": 32.07,
+          "ma30": 32.08,
+          "ma60": 32.79,
+          "ma120": 37.35
+        },
+        "rsi14": 56.61,
+        "kdj": {
+          "k": 70.67,
+          "d": 70.2,
+          "j": 71.59
+        },
+        "macd_hist": 0.4993,
+        "volume_vs_ma20": 0.644,
+        "atr_range": {
+          "close_minus_0.5atr": 33.28,
+          "close_plus_0.5atr": 34.68,
+          "close_minus_atr": 32.59,
+          "close_plus_atr": 35.37
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 56.6（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 0.64 倍",
+          "ATR14 1.39（约 4.1% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.7,
+        "high": 34.07,
+        "low": 33.46,
+        "close": 33.84,
+        "high_time": "14:05",
+        "low_time": "09:40",
+        "vwap": 33.759,
+        "amplitude_pct": 1.8,
+        "gap_pct": -0.82,
+        "close_vs_open_pct": 0.42,
+        "h30": 33.79,
+        "l30": 33.46,
+        "c30": 33.7,
+        "vwap30": 33.606,
+        "date": "2026-12-15",
+        "prev_date": "2026-12-14",
+        "prev_close": 33.98,
+        "day_type": "低开修复"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.61,
+          "ret_pct": 1.07,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 33.97,
+            "time": "13:55",
+            "reason": "目标"
+          },
+          "stop": 33.12,
+          "sell_px": 33.97,
+          "buy_px": 33.61,
+          "sup_px": 33.64,
+          "res_px": 34.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": true,
+          "entry": 33.7,
+          "ret_pct": 0.42,
+          "entry_time": "10:00",
+          "exit": {
+            "price": 33.84,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "target": 34.68,
+          "stop": 33.41
+        },
+        "D_VWAP偏离": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.49,
+          "buy": 33.55,
+          "buy_time": "09:35",
+          "sell": 34.05,
+          "sell_time": "14:05"
+        },
+        "short": {
+          "ret_pct": 0.68,
+          "sell": 34.05,
+          "sell_time": "14:05",
+          "buy": 33.82,
+          "buy_time": "14:55"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": 0.42
+    },
+    {
+      "date": "2026-12-16",
+      "prev_date": "2026-12-15",
+      "pre_open": {
+        "prev_close": 33.84,
+        "atr14": 1.335,
+        "pivot": {
+          "P": 33.79,
+          "R1": 34.12,
+          "R2": 34.4,
+          "S1": 33.51,
+          "S2": 33.18
+        },
+        "support_px": 33.51,
+        "resistance_px": 34.0,
+        "ma": {
+          "ma5": 33.65,
+          "ma10": 33.43,
+          "ma20": 32.23,
+          "ma30": 32.18,
+          "ma60": 32.76,
+          "ma120": 37.17
+        },
+        "rsi14": 55.86,
+        "kdj": {
+          "k": 70.88,
+          "d": 70.43,
+          "j": 71.79
+        },
+        "macd_hist": 0.4416,
+        "volume_vs_ma20": 0.403,
+        "atr_range": {
+          "close_minus_0.5atr": 33.17,
+          "close_plus_0.5atr": 34.51,
+          "close_minus_atr": 32.5,
+          "close_plus_atr": 35.18
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 55.9（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 0.40 倍",
+          "ATR14 1.34（约 3.9% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.65,
+        "high": 34.68,
+        "low": 33.56,
+        "close": 34.32,
+        "high_time": "09:40",
+        "low_time": "09:35",
+        "vwap": 34.299,
+        "amplitude_pct": 3.31,
+        "gap_pct": -0.56,
+        "close_vs_open_pct": 1.99,
+        "h30": 34.68,
+        "l30": 33.56,
+        "c30": 34.49,
+        "vwap30": 34.364,
+        "date": "2026-12-16",
+        "prev_date": "2026-12-15",
+        "prev_close": 33.84,
+        "day_type": "低开修复"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null,
+          "buy_px": 33.48,
+          "sell_px": 33.97,
+          "sup_px": 33.51,
+          "res_px": 34.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": true,
+          "entry": 33.65,
+          "ret_pct": 2.56,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 34.51,
+            "time": "09:40",
+            "reason": "目标"
+          },
+          "target": 34.51,
+          "stop": 33.51
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 34.15,
+          "ret_pct": 0.5,
+          "entry_time": "10:15",
+          "exit": {
+            "price": 34.32,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "entry_vwap": 34.355
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.74,
+          "buy": 33.9,
+          "buy_time": "10:25",
+          "sell": 34.49,
+          "sell_time": "14:05"
+        },
+        "short": {
+          "ret_pct": 2.04,
+          "sell": 34.59,
+          "sell_time": "09:50",
+          "buy": 33.9,
+          "buy_time": "10:25"
+        }
+      },
+      "routed": "C_低开修复",
+      "routed_ret_pct": 2.56
+    },
+    {
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "pre_open": {
+        "prev_close": 34.32,
+        "atr14": 1.32,
+        "pivot": {
+          "P": 34.187,
+          "R1": 34.813,
+          "R2": 35.307,
+          "S1": 33.693,
+          "S2": 33.067
+        },
+        "support_px": 34.0,
+        "resistance_px": 34.5,
+        "ma": {
+          "ma5": 33.93,
+          "ma10": 33.52,
+          "ma20": 32.43,
+          "ma30": 32.25,
+          "ma60": 32.75,
+          "ma120": 37.03
+        },
+        "rsi14": 57.92,
+        "kdj": {
+          "k": 76.19,
+          "d": 72.35,
+          "j": 83.88
+        },
+        "macd_hist": 0.4386,
+        "volume_vs_ma20": 0.774,
+        "atr_range": {
+          "close_minus_0.5atr": 33.66,
+          "close_plus_0.5atr": 34.98,
+          "close_minus_atr": 33.0,
+          "close_plus_atr": 35.64
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 57.9（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 0.77 倍",
+          "ATR14 1.32（约 3.8% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 34.56,
+        "high": 34.88,
+        "low": 33.93,
+        "close": 34.27,
+        "high_time": "09:35",
+        "low_time": "10:55",
+        "vwap": 34.25,
+        "amplitude_pct": 2.77,
+        "gap_pct": 0.7,
+        "close_vs_open_pct": -0.84,
+        "h30": 34.88,
+        "l30": 34.16,
+        "c30": 34.35,
+        "vwap30": 34.444,
+        "date": "2026-12-17",
+        "prev_date": "2026-12-16",
+        "prev_close": 34.32,
+        "day_type": "高开回落"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.97,
+          "ret_pct": 0.88,
+          "entry_time": "10:55",
+          "exit": {
+            "price": 34.27,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "stop": 33.51,
+          "sell_px": 34.47,
+          "buy_px": 33.97,
+          "sup_px": 34.0,
+          "res_px": 34.5
+        },
+        "B_高开反T": {
+          "filled": true,
+          "entry": 34.47,
+          "ret_pct": 1.32,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 34.02,
+            "time": "10:50",
+            "reason": "回补"
+          },
+          "cover_px": 34.02,
+          "stop": 34.81
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 34.34,
+          "ret_pct": -0.2,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 34.27,
+            "time": "15:00",
+            "reason": "尾盘平"
+          },
+          "entry_vwap": 34.543
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 0.88,
+          "buy": 33.97,
+          "buy_time": "11:10",
+          "sell": 34.27,
+          "sell_time": "15:00"
+        },
+        "short": {
+          "ret_pct": 1.68,
+          "sell": 34.54,
+          "sell_time": "10:10",
+          "buy": 33.97,
+          "buy_time": "11:10"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": 1.32
+    },
+    {
+      "date": "2026-12-18",
+      "prev_date": "2026-12-17",
+      "pre_open": {
+        "prev_close": 34.27,
+        "atr14": 1.294,
+        "pivot": {
+          "P": 34.36,
+          "R1": 34.79,
+          "R2": 35.31,
+          "S1": 33.84,
+          "S2": 33.41
+        },
+        "support_px": 34.0,
+        "resistance_px": 34.5,
+        "ma": {
+          "ma5": 33.99,
+          "ma10": 33.55,
+          "ma20": 32.66,
+          "ma30": 32.26,
+          "ma60": 32.73,
+          "ma120": 36.88
+        },
+        "rsi14": 57.62,
+        "kdj": {
+          "k": 77.19,
+          "d": 73.96,
+          "j": 83.64
+        },
+        "macd_hist": 0.4013,
+        "volume_vs_ma20": 0.516,
+        "atr_range": {
+          "close_minus_0.5atr": 33.62,
+          "close_plus_0.5atr": 34.92,
+          "close_minus_atr": 32.98,
+          "close_plus_atr": 35.56
+        },
+        "signals": [
+          "收盘高于 MA5/MA10，短期偏强",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 57.6（中性）",
+          "KDJ K>D（短线偏强）",
+          "成交量/20日均量 0.52 倍",
+          "ATR14 1.29（约 3.8% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 34.62,
+        "high": 34.66,
+        "low": 33.35,
+        "close": 33.5,
+        "high_time": "09:35",
+        "low_time": "14:50",
+        "vwap": 33.886,
+        "amplitude_pct": 3.82,
+        "gap_pct": 1.02,
+        "close_vs_open_pct": -3.24,
+        "h30": 34.66,
+        "l30": 34.33,
+        "c30": 34.35,
+        "vwap30": 34.472,
+        "date": "2026-12-18",
+        "prev_date": "2026-12-17",
+        "prev_close": 34.27,
+        "day_type": "高开回落"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.97,
+          "ret_pct": -1.32,
+          "entry_time": "10:35",
+          "exit": {
+            "price": 33.52,
+            "time": "13:10",
+            "reason": "止损"
+          },
+          "stop": 33.52,
+          "sell_px": 34.47,
+          "buy_px": 33.97,
+          "sup_px": 34.0,
+          "res_px": 34.5
+        },
+        "B_高开反T": {
+          "filled": true,
+          "entry": 34.47,
+          "ret_pct": 1.32,
+          "entry_time": "09:40",
+          "exit": {
+            "price": 34.02,
+            "time": "10:35",
+            "reason": "回补"
+          },
+          "cover_px": 34.02,
+          "stop": 34.81
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": true,
+          "entry": 34.25,
+          "ret_pct": -1.31,
+          "entry_time": "10:10",
+          "exit": {
+            "price": 33.8,
+            "time": "11:15",
+            "reason": "止损"
+          },
+          "entry_vwap": 34.454
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 0.39,
+          "buy": 33.45,
+          "buy_time": "13:40",
+          "sell": 33.58,
+          "sell_time": "13:50"
+        },
+        "short": {
+          "ret_pct": 3.26,
+          "sell": 34.51,
+          "sell_time": "09:50",
+          "buy": 33.42,
+          "buy_time": "14:45"
+        }
+      },
+      "routed": "B_高开反T",
+      "routed_ret_pct": 1.32
+    },
+    {
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "pre_open": {
+        "prev_close": 33.5,
+        "atr14": 1.295,
+        "pivot": {
+          "P": 33.837,
+          "R1": 34.323,
+          "R2": 35.147,
+          "S1": 33.013,
+          "S2": 32.527
+        },
+        "support_px": 33.5,
+        "resistance_px": 34.0,
+        "ma": {
+          "ma5": 33.98,
+          "ma10": 33.61,
+          "ma20": 32.91,
+          "ma30": 32.28,
+          "ma60": 32.7,
+          "ma120": 36.74
+        },
+        "rsi14": 53.03,
+        "kdj": {
+          "k": 68.6,
+          "d": 72.18,
+          "j": 61.44
+        },
+        "macd_hist": 0.2517,
+        "volume_vs_ma20": 0.576,
+        "atr_range": {
+          "close_minus_0.5atr": 32.85,
+          "close_plus_0.5atr": 34.15,
+          "close_minus_atr": 32.21,
+          "close_plus_atr": 34.79
+        },
+        "signals": [
+          "收盘低于 MA5/MA10，短期偏弱",
+          "收盘高于 MA20",
+          "收盘高于 MA60",
+          "MACD 多头，柱体收缩",
+          "RSI14 53.0（中性）",
+          "KDJ K<D（短线偏弱）",
+          "成交量/20日均量 0.58 倍",
+          "ATR14 1.29（约 3.9% 收盘价）"
+        ]
+      },
+      "intraday": {
+        "open": 33.46,
+        "high": 34.12,
+        "low": 33.36,
+        "close": 33.84,
+        "high_time": "13:45",
+        "low_time": "09:35",
+        "vwap": 33.708,
+        "amplitude_pct": 2.27,
+        "gap_pct": -0.12,
+        "close_vs_open_pct": 1.14,
+        "h30": 33.64,
+        "l30": 33.36,
+        "c30": 33.61,
+        "vwap30": 33.534,
+        "date": "2026-12-21",
+        "prev_date": "2026-12-18",
+        "prev_close": 33.5,
+        "day_type": "平开宽幅"
+      },
+      "strategies": {
+        "A_区间正T": {
+          "filled": true,
+          "entry": 33.46,
+          "ret_pct": 1.52,
+          "entry_time": "09:35",
+          "exit": {
+            "price": 33.97,
+            "time": "13:35",
+            "reason": "目标"
+          },
+          "stop": 33.01,
+          "sell_px": 33.97,
+          "buy_px": 33.47,
+          "sup_px": 33.5,
+          "res_px": 34.0
+        },
+        "B_高开反T": {
+          "filled": false,
+          "reason": "未高开",
+          "ret_pct": 0.0
+        },
+        "C_低开修复": {
+          "filled": false,
+          "reason": "未低开",
+          "ret_pct": 0.0
+        },
+        "D_VWAP偏离": {
+          "filled": false,
+          "entry": null,
+          "ret_pct": 0.0,
+          "entry_time": null,
+          "exit": null
+        }
+      },
+      "best": {
+        "long": {
+          "ret_pct": 1.86,
+          "buy": 33.39,
+          "buy_time": "10:45",
+          "sell": 34.01,
+          "sell_time": "13:45"
+        },
+        "short": {
+          "ret_pct": 0.69,
+          "sell": 33.62,
+          "sell_time": "10:15",
+          "buy": 33.39,
+          "buy_time": "10:45"
+        }
+      },
+      "routed": "A_区间正T",
+      "routed_ret_pct": 1.52
+    }
+  ],
+  "summary": {
+    "sample": {
+      "trades": {
+        "A_区间正T": {
+          "days": 21,
+          "trades": 13,
+          "win_rate_pct": 61.5,
+          "mean_trade_pct": 0.32,
+          "sum_pct": 4.17,
+          "worst_pct": -1.63,
+          "best_pct": 4.26
+        },
+        "B_高开反T": {
+          "days": 21,
+          "trades": 6,
+          "win_rate_pct": 50.0,
+          "mean_trade_pct": 0.27,
+          "sum_pct": 1.63,
+          "worst_pct": -0.99,
+          "best_pct": 1.32
+        },
+        "C_低开修复": {
+          "days": 21,
+          "trades": 6,
+          "win_rate_pct": 66.7,
+          "mean_trade_pct": 0.99,
+          "sum_pct": 5.97,
+          "worst_pct": -1.29,
+          "best_pct": 3.83
+        },
+        "D_VWAP偏离": {
+          "days": 21,
+          "trades": 17,
+          "win_rate_pct": 58.8,
+          "mean_trade_pct": 0.02,
+          "sum_pct": 0.33,
+          "worst_pct": -1.64,
+          "best_pct": 1.24
+        }
+      },
+      "routed": {
+        "days": 21,
+        "trades": 16,
+        "win_rate_pct": 62.5,
+        "mean_trade_pct": 0.59,
+        "sum_pct": 9.4,
+        "worst_pct": -1.63,
+        "best_pct": 3.83
+      }
+    },
+    "focus": {
+      "trades": {
+        "A_区间正T": {
+          "days": 5,
+          "trades": 4,
+          "win_rate_pct": 75.0,
+          "mean_trade_pct": 0.54,
+          "sum_pct": 2.15,
+          "worst_pct": -1.32,
+          "best_pct": 1.52
+        },
+        "B_高开反T": {
+          "days": 5,
+          "trades": 2,
+          "win_rate_pct": 100.0,
+          "mean_trade_pct": 1.32,
+          "sum_pct": 2.64,
+          "worst_pct": 0.0,
+          "best_pct": 1.32
+        },
+        "C_低开修复": {
+          "days": 5,
+          "trades": 2,
+          "win_rate_pct": 100.0,
+          "mean_trade_pct": 1.49,
+          "sum_pct": 2.98,
+          "worst_pct": 0.0,
+          "best_pct": 2.56
+        },
+        "D_VWAP偏离": {
+          "days": 5,
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "mean_trade_pct": -0.34,
+          "sum_pct": -1.01,
+          "worst_pct": -1.31,
+          "best_pct": 0.5
+        }
+      },
+      "routed": {
+        "days": 5,
+        "trades": 5,
+        "win_rate_pct": 100.0,
+        "mean_trade_pct": 1.43,
+        "sum_pct": 7.14,
+        "worst_pct": 0.42,
+        "best_pct": 2.56
+      }
+    },
+    "by_day_type": {
+      "A_区间正T": {
+        "高开续涨": {
+          "days": 2,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        },
+        "高开回落": {
+          "days": 5,
+          "trades": 3,
+          "mean_trade_pct": -0.66,
+          "sum_pct": -1.99,
+          "positive": 1
+        },
+        "低开续跌": {
+          "days": 3,
+          "trades": 3,
+          "mean_trade_pct": -0.51,
+          "sum_pct": -1.54,
+          "positive": 1
+        },
+        "平开宽幅": {
+          "days": 7,
+          "trades": 4,
+          "mean_trade_pct": 0.45,
+          "sum_pct": 1.8,
+          "positive": 3
+        },
+        "低开修复": {
+          "days": 4,
+          "trades": 3,
+          "mean_trade_pct": 1.97,
+          "sum_pct": 5.9,
+          "positive": 3
+        }
+      },
+      "B_高开反T": {
+        "高开续涨": {
+          "days": 2,
+          "trades": 1,
+          "mean_trade_pct": -0.99,
+          "sum_pct": -0.99,
+          "positive": 0
+        },
+        "高开回落": {
+          "days": 5,
+          "trades": 5,
+          "mean_trade_pct": 0.52,
+          "sum_pct": 2.62,
+          "positive": 3
+        },
+        "低开续跌": {
+          "days": 3,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        },
+        "平开宽幅": {
+          "days": 7,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        },
+        "低开修复": {
+          "days": 4,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        }
+      },
+      "C_低开修复": {
+        "高开续涨": {
+          "days": 2,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        },
+        "高开回落": {
+          "days": 5,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        },
+        "低开续跌": {
+          "days": 3,
+          "trades": 2,
+          "mean_trade_pct": -0.71,
+          "sum_pct": -1.41,
+          "positive": 0
+        },
+        "平开宽幅": {
+          "days": 7,
+          "trades": 0,
+          "mean_trade_pct": null,
+          "sum_pct": 0.0,
+          "positive": 0
+        },
+        "低开修复": {
+          "days": 4,
+          "trades": 4,
+          "mean_trade_pct": 1.85,
+          "sum_pct": 7.38,
+          "positive": 4
+        }
+      },
+      "D_VWAP偏离": {
+        "高开续涨": {
+          "days": 2,
+          "trades": 1,
+          "mean_trade_pct": 1.24,
+          "sum_pct": 1.24,
+          "positive": 1
+        },
+        "高开回落": {
+          "days": 5,
+          "trades": 5,
+          "mean_trade_pct": -0.14,
+          "sum_pct": -0.68,
+          "positive": 2
+        },
+        "低开续跌": {
+          "days": 3,
+          "trades": 3,
+          "mean_trade_pct": -0.52,
+          "sum_pct": -1.57,
+          "positive": 1
+        },
+        "平开宽幅": {
+          "days": 7,
+          "trades": 5,
+          "mean_trade_pct": -0.31,
+          "sum_pct": -1.56,
+          "positive": 3
+        },
+        "低开修复": {
+          "days": 4,
+          "trades": 3,
+          "mean_trade_pct": 0.97,
+          "sum_pct": 2.9,
+          "positive": 3
+        }
+      },
+      "routed": {
+        "高开续涨": {
+          "days": 2,
+          "trades": 1,
+          "mean_trade_pct": -0.99,
+          "sum_pct": -0.99,
+          "positive": 0
+        },
+        "高开回落": {
+          "days": 5,
+          "trades": 5,
+          "mean_trade_pct": 0.52,
+          "sum_pct": 2.62,
+          "positive": 3
+        },
+        "低开续跌": {
+          "days": 3,
+          "trades": 2,
+          "mean_trade_pct": -0.71,
+          "sum_pct": -1.41,
+          "positive": 0
+        },
+        "平开宽幅": {
+          "days": 7,
+          "trades": 4,
+          "mean_trade_pct": 0.45,
+          "sum_pct": 1.8,
+          "positive": 3
+        },
+        "低开修复": {
+          "days": 4,
+          "trades": 4,
+          "mean_trade_pct": 1.85,
+          "sum_pct": 7.38,
+          "positive": 4
+        }
+      }
+    },
+    "range_stats": {
+      "sample": {
+        "days": 21,
+        "coverage": {
+          "within_0.5atr": {
+            "days": 3,
+            "pct": 14.3
+          },
+          "within_1atr": {
+            "days": 15,
+            "pct": 71.4
+          },
+          "within_s1r1": {
+            "days": 4,
+            "pct": 19.0
+          },
+          "within_s2r2": {
+            "days": 11,
+            "pct": 52.4
+          }
+        },
+        "amplitude_mean_pct": 4.1,
+        "atr_mean_pct": 4.31,
+        "low_before_1000": 12,
+        "high_before_1000": 9,
+        "high_after_1300": 9,
+        "gap_up_days": 7,
+        "gap_up_close_below_open": 5,
+        "gap_down_days": 7,
+        "gap_down_close_above_open": 4
+      },
+      "focus": {
+        "days": 5,
+        "coverage": {
+          "within_0.5atr": {
+            "days": 3,
+            "pct": 60.0
+          },
+          "within_1atr": {
+            "days": 5,
+            "pct": 100.0
+          },
+          "within_s1r1": {
+            "days": 1,
+            "pct": 20.0
+          },
+          "within_s2r2": {
+            "days": 3,
+            "pct": 60.0
+          }
+        },
+        "amplitude_mean_pct": 2.79,
+        "atr_mean_pct": 3.91,
+        "low_before_1000": 3,
+        "high_before_1000": 3,
+        "high_after_1300": 2,
+        "gap_up_days": 2,
+        "gap_up_close_below_open": 2,
+        "gap_down_days": 2,
+        "gap_down_close_above_open": 2
+      }
+    }
+  },
+  "params": {
+    "stop_atr": 0.35,
+    "vwap_k": 0.006,
+    "gap_up": 0.005,
+    "gap_down": -0.005,
+    "target_atr": 0.5,
+    "round_step": 0.5,
+    "tick": 0.01
+  }
+}

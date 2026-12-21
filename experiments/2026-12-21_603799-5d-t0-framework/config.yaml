@@ -1,0 +1,46 @@
+# 603799 近 5 日 T0 复盘：日型分流规则与执行参数
+# 运行（仓库根目录）：
+#   .venv/bin/python scripts/t0_intraday_review.py 603799 --end 2026-12-21 \
+#     --sample-days 21 --days 5 \
+#     --m5-csv experiments/2026-12-21_603799-5d-t0-framework/603799_m5_sina_2026-11-20_to_2026-12-21.csv \
+#     --out-dir experiments/2026-12-21_603799-5d-t0-framework
+
+code: "603799"
+name: 华友钴业
+market: 沪市主板
+end: "2026-12-21"
+focus_days: ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"]
+sample_days: 21
+
+data:
+  daily: data/a_sh603799_daily_qfq_2025-09-01_2026-12-21.csv
+  intraday_5m: experiments/2026-12-21_603799-5d-t0-framework/603799_m5_sina_2026-11-20_to_2026-12-21.csv
+  intraday_1m: experiments/2026-12-21_603799-5d-t0-framework/603799_m1_2026-12-15_to_2026-12-21.csv
+  adjust: qfq（日线）；分时用当日未复权成交价
+
+levels:
+  support_pool: [前一日最低, 枢轴 S1, 20 日波段 23.6% 回撤, 下方整数关口]
+  resistance_pool: [前一日最高, 枢轴 R1, 上方整数关口]
+  support_px: 取 prev_close 以下最近一档；resistance_px: 取 prev_close 以上最近一档
+  buy_px: support_px - 0.03
+  sell_px: resistance_px - 0.03
+
+params:
+  stop_atr: 0.35        # 止损 = 入场 - 0.35 * ATR14
+  target_atr: 0.50      # 低开修复目标 = 昨收 + 0.5 * ATR14
+  gap_up: 0.005         # 高开阈值 +0.5%
+  gap_down: -0.005      # 低开阈值 -0.5%
+  vwap_k: 0.006         # VWAP 偏离阈值 0.6%
+  round_step: 0.5       # 整数关口步长（元）
+  tick: 0.01
+  short_stop: 0.01      # 反T 止损：卖出后反弹 1%
+  time_exit: "15:00 收盘价（T0 不留隔夜）"
+
+rules:
+  A_区间正T: 支撑限价买 -> 阻力限价卖；止损 0.35ATR；尾盘平
+  B_高开反T: 高开 >= +0.5% 且 5 分钟收盘跌破开盘价后卖出 -> 回补到支撑+0.02/尾盘；止损 +1%
+  C_低开修复: 低开 <= -0.5% 且 5 分钟收盘收回开盘价 -> 开盘价买 -> 昨收+0.5ATR；止损 早盘低点-0.05
+  D_VWAP偏离: 跌破 VWAP*(1-0.6%) 买 -> 回到 VWAP*(1+0.6%) 卖；止损 0.35ATR
+  routed: 高开->B；低开->C；其余->A
+
+cost_note: 未计佣金/印花税/过户费/滑点；双边成本约 0.10%~0.13%，日收益低于 0.3% 视为噪音

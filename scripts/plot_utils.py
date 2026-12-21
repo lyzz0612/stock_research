@@ -37,9 +37,11 @@ COLORS = {
 _FONT_CANDIDATES = [
     "Microsoft YaHei",
     "Noto Sans SC",
+    "Noto Sans CJK SC",
     "Source Han Sans SC",
     "SimHei",
     "DengXian",
+    "Noto Sans CJK JP",
     "DejaVu Sans",
 ]
 
