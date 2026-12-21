@@ -209,7 +209,30 @@
 - 依赖 `data/` 日线缓存；缺数据会提示先跑 `scripts/fetch.py daily <code>`。
 - 频率取舍的实验见 `experiments/2026-12-21_t0-lowfreq-mode/`（每天 2 笔：胜率 70.6%、月 +25.7%）。
 
+## 消息面聚合：stock_news.py
+
+资讯 / 公告 / 股吧 / 商品期货四源聚合。脚本只取原始文本，**判断由 agent 读后给出**——这是相对量化的核心差异。
+
+```powershell
+.\.venv\Scripts\python.exe scripts\stock_news.py 601168 --pages 4 --days 120 --futures CU0,ZN0
+.\.venv\Scripts\python.exe scripts\stock_news.py 601168 --only notice,news --json
+```
+
+- 渠道：新浪个股资讯、新浪公司公告、东财股吧（页面内嵌 JSON，含阅读/评论数）、新浪内盘期货（沪铜回溯 2005）。
+- 不可用：雪球（验证码）、财联社/金十（404 或非 JSON）、巨潮/上交所（需登录）、东财 push2*。
+- `--futures` 会给商品 1/5/21/252 日涨跌与近 2 年分位，用于判断「商品周期位置」。
+- 案例（601168 的信息面增量与四条事件规则）见 `experiments/2026-12-21_601168-info-edge/`。
+
+## 环境恢复：bootstrap_env.sh
+
+仓库被重建或 `.venv` 丢失后执行，自动切回 `trae/agent-ueGNQL` 分支并用系统包重建 venv：
+
+```bash
+bash scripts/bootstrap_env.sh
+```
+
 ## 画图工具
+
 
 
 基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、
