@@ -1,0 +1,706 @@
+{
+  "experiment": "2026-12-21_t0-multistock-playbook",
+  "universe": "state/t0_focus_watchlist.csv 13 只主板重点股（顺序即优先级）",
+  "data": {
+    "daily": "data/a_<symbol>_daily_qfq_2025-09-01_2026-12-21.csv（13 份，前复权）",
+    "intraday_5m": "新浪 CN_MarketDataService.getKLineData，scale=5，约 21 个交易日；快照见 per_stock/<code>/m5.csv",
+    "sample": "2026-11-21 ~ 2026-12-21（21 个交易日 × 13 只 = 273 个股票日）",
+    "focus_window": "2026-12-15 ~ 2026-12-21（5 个交易日 × 13 只 = 65 个股票日）"
+  },
+  "params_final": {
+    "gap_up": 0.005,
+    "gap_down": -0.005,
+    "stop_atr": 0.35,
+    "target_atr_fix": 0.6,
+    "short_stop_pct": 0.01,
+    "short_entry": "10:00 收盘仍低于开盘价才卖（确认回落）",
+    "short_else": "10:00 仍在开盘价上方 -> 不反T，改挂区间正T（支撑买/阻力卖）",
+    "round_step": 0.5,
+    "tick": 0.01,
+    "fee_per_trade_pct": 0.12
+  },
+  "pooled_21d": {
+    "b1000A(高开未破改区间)": {
+      "days": 273,
+      "trades": 207,
+      "win_rate_pct": 64.3,
+      "mean_trade_pct": 0.71,
+      "sum_pct": 146.4,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    },
+    "routed(基准分流)": {
+      "days": 273,
+      "trades": 229,
+      "win_rate_pct": 57.2,
+      "mean_trade_pct": 0.56,
+      "sum_pct": 127.7,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    },
+    "A_区间正T": {
+      "days": 273,
+      "trades": 186,
+      "win_rate_pct": 62.4,
+      "mean_trade_pct": 0.45,
+      "sum_pct": 84.1,
+      "worst_pct": -2.87,
+      "best_pct": 8.38
+    },
+    "B_高开反T": {
+      "days": 273,
+      "trades": 75,
+      "win_rate_pct": 44.0,
+      "mean_trade_pct": 0.12,
+      "sum_pct": 8.9,
+      "worst_pct": -1.01,
+      "best_pct": 4.9
+    },
+    "C_低开修复": {
+      "days": 273,
+      "trades": 90,
+      "win_rate_pct": 62.2,
+      "mean_trade_pct": 1.14,
+      "sum_pct": 103.0,
+      "worst_pct": -1.55,
+      "best_pct": 8.89
+    },
+    "D_VWAP偏离": {
+      "days": 273,
+      "trades": 239,
+      "win_rate_pct": 61.5,
+      "mean_trade_pct": 0.16,
+      "sum_pct": 38.1,
+      "worst_pct": -2.61,
+      "best_pct": 1.28
+    }
+  },
+  "pooled_5d": {
+    "b1000A(高开未破改区间)": {
+      "days": 65,
+      "trades": 51,
+      "win_rate_pct": 70.6,
+      "mean_trade_pct": 0.64,
+      "sum_pct": 32.7,
+      "worst_pct": -1.87,
+      "best_pct": 3.74
+    },
+    "routed(基准分流)": {
+      "days": 65,
+      "trades": 54,
+      "win_rate_pct": 72.2,
+      "mean_trade_pct": 0.69,
+      "sum_pct": 37.1,
+      "worst_pct": -1.87,
+      "best_pct": 3.74
+    },
+    "A_区间正T": {
+      "days": 65,
+      "trades": 44,
+      "win_rate_pct": 63.6,
+      "mean_trade_pct": 0.38,
+      "sum_pct": 16.8,
+      "worst_pct": -1.87,
+      "best_pct": 2.5
+    },
+    "B_高开反T": {
+      "days": 65,
+      "trades": 15,
+      "win_rate_pct": 80.0,
+      "mean_trade_pct": 0.66,
+      "sum_pct": 9.9,
+      "worst_pct": -1.0,
+      "best_pct": 2.05
+    },
+    "C_低开修复": {
+      "days": 65,
+      "trades": 20,
+      "win_rate_pct": 70.0,
+      "mean_trade_pct": 0.91,
+      "sum_pct": 18.1,
+      "worst_pct": -0.81,
+      "best_pct": 3.74
+    },
+    "D_VWAP偏离": {
+      "days": 65,
+      "trades": 50,
+      "win_rate_pct": 52.0,
+      "mean_trade_pct": 0.12,
+      "sum_pct": 6.0,
+      "worst_pct": -1.97,
+      "best_pct": 1.22
+    }
+  },
+  "final_by_day_type": {
+    "低开修复": {
+      "days": 63,
+      "trades": 63,
+      "win_rate_pct": 87.3,
+      "mean_trade_pct": 1.83,
+      "sum_pct": 115.07,
+      "worst_pct": -1.55,
+      "best_pct": 8.89
+    },
+    "低开续跌": {
+      "days": 31,
+      "trades": 27,
+      "win_rate_pct": 3.7,
+      "mean_trade_pct": -0.45,
+      "sum_pct": -12.05,
+      "worst_pct": -1.29,
+      "best_pct": 3.64
+    },
+    "平开宽幅": {
+      "days": 94,
+      "trades": 63,
+      "win_rate_pct": 65.1,
+      "mean_trade_pct": 0.24,
+      "sum_pct": 14.88,
+      "worst_pct": -2.29,
+      "best_pct": 3.35
+    },
+    "窄幅震荡": {
+      "days": 3,
+      "trades": 1,
+      "win_rate_pct": 100.0,
+      "mean_trade_pct": 0.9,
+      "sum_pct": 0.9,
+      "worst_pct": 0.0,
+      "best_pct": 0.9
+    },
+    "高开回落": {
+      "days": 46,
+      "trades": 39,
+      "win_rate_pct": 69.2,
+      "mean_trade_pct": 0.66,
+      "sum_pct": 25.77,
+      "worst_pct": -1.0,
+      "best_pct": 4.32
+    },
+    "高开续涨": {
+      "days": 36,
+      "trades": 14,
+      "win_rate_pct": 57.1,
+      "mean_trade_pct": 0.13,
+      "sum_pct": 1.8,
+      "worst_pct": -1.0,
+      "best_pct": 1.35
+    }
+  },
+  "final_by_stock": {
+    "000960 锡业股份": {
+      "days": 21,
+      "trades": 15,
+      "win_rate_pct": 80.0,
+      "mean_trade_pct": 0.84,
+      "sum_pct": 12.67,
+      "worst_pct": -0.98,
+      "best_pct": 2.95
+    },
+    "000969 安泰科技": {
+      "days": 21,
+      "trades": 14,
+      "win_rate_pct": 42.9,
+      "mean_trade_pct": 0.08,
+      "sum_pct": 1.12,
+      "worst_pct": -1.45,
+      "best_pct": 3.64
+    },
+    "002156 通富微电": {
+      "days": 21,
+      "trades": 18,
+      "win_rate_pct": 66.7,
+      "mean_trade_pct": 1.25,
+      "sum_pct": 22.48,
+      "worst_pct": -1.0,
+      "best_pct": 8.89
+    },
+    "002241 歌尔股份": {
+      "days": 21,
+      "trades": 18,
+      "win_rate_pct": 61.1,
+      "mean_trade_pct": 1.07,
+      "sum_pct": 19.32,
+      "worst_pct": -2.0,
+      "best_pct": 4.5
+    },
+    "002517 恺英网络": {
+      "days": 21,
+      "trades": 16,
+      "win_rate_pct": 62.5,
+      "mean_trade_pct": 1.0,
+      "sum_pct": 16.07,
+      "worst_pct": -0.98,
+      "best_pct": 5.16
+    },
+    "002532 天山铝业": {
+      "days": 21,
+      "trades": 14,
+      "win_rate_pct": 64.3,
+      "mean_trade_pct": 0.83,
+      "sum_pct": 11.63,
+      "worst_pct": -1.3,
+      "best_pct": 3.23
+    },
+    "002558 巨人网络": {
+      "days": 21,
+      "trades": 16,
+      "win_rate_pct": 62.5,
+      "mean_trade_pct": 0.52,
+      "sum_pct": 8.33,
+      "worst_pct": -1.54,
+      "best_pct": 4.41
+    },
+    "600563 法拉电子": {
+      "days": 21,
+      "trades": 17,
+      "win_rate_pct": 76.5,
+      "mean_trade_pct": 0.59,
+      "sum_pct": 10.09,
+      "worst_pct": -1.46,
+      "best_pct": 3.25
+    },
+    "600711 盛屯矿业": {
+      "days": 21,
+      "trades": 13,
+      "win_rate_pct": 76.9,
+      "mean_trade_pct": 0.9,
+      "sum_pct": 11.69,
+      "worst_pct": -1.55,
+      "best_pct": 3.35
+    },
+    "600988 赤峰黄金": {
+      "days": 21,
+      "trades": 18,
+      "win_rate_pct": 55.6,
+      "mean_trade_pct": 0.44,
+      "sum_pct": 7.93,
+      "worst_pct": -2.29,
+      "best_pct": 2.52
+    },
+    "601168 西部矿业": {
+      "days": 21,
+      "trades": 15,
+      "win_rate_pct": 80.0,
+      "mean_trade_pct": 0.72,
+      "sum_pct": 10.75,
+      "worst_pct": -1.85,
+      "best_pct": 2.22
+    },
+    "601233 桐昆股份": {
+      "days": 21,
+      "trades": 19,
+      "win_rate_pct": 42.1,
+      "mean_trade_pct": 0.23,
+      "sum_pct": 4.41,
+      "worst_pct": -2.07,
+      "best_pct": 4.44
+    },
+    "603799 华友钴业": {
+      "days": 21,
+      "trades": 14,
+      "win_rate_pct": 71.4,
+      "mean_trade_pct": 0.71,
+      "sum_pct": 9.88,
+      "worst_pct": -1.63,
+      "best_pct": 4.29
+    }
+  },
+  "baseline_by_stock": {
+    "000960 锡业股份": {
+      "days": 21,
+      "trades": 19,
+      "win_rate_pct": 57.9,
+      "mean_trade_pct": 0.45,
+      "sum_pct": 8.56,
+      "worst_pct": -1.01,
+      "best_pct": 4.9
+    },
+    "000969 安泰科技": {
+      "days": 21,
+      "trades": 15,
+      "win_rate_pct": 46.7,
+      "mean_trade_pct": 0.27,
+      "sum_pct": 3.98,
+      "worst_pct": -1.45,
+      "best_pct": 3.64
+    },
+    "002156 通富微电": {
+      "days": 21,
+      "trades": 20,
+      "win_rate_pct": 50.0,
+      "mean_trade_pct": 0.67,
+      "sum_pct": 13.48,
+      "worst_pct": -1.0,
+      "best_pct": 8.89
+    },
+    "002241 歌尔股份": {
+      "days": 21,
+      "trades": 19,
+      "win_rate_pct": 68.4,
+      "mean_trade_pct": 1.01,
+      "sum_pct": 19.26,
+      "worst_pct": -2.0,
+      "best_pct": 4.5
+    },
+    "002517 恺英网络": {
+      "days": 21,
+      "trades": 17,
+      "win_rate_pct": 52.9,
+      "mean_trade_pct": 0.8,
+      "sum_pct": 13.62,
+      "worst_pct": -0.99,
+      "best_pct": 5.16
+    },
+    "002532 天山铝业": {
+      "days": 21,
+      "trades": 16,
+      "win_rate_pct": 62.5,
+      "mean_trade_pct": 0.9,
+      "sum_pct": 14.35,
+      "worst_pct": -1.3,
+      "best_pct": 4.15
+    },
+    "002558 巨人网络": {
+      "days": 21,
+      "trades": 18,
+      "win_rate_pct": 55.6,
+      "mean_trade_pct": 0.44,
+      "sum_pct": 7.88,
+      "worst_pct": -1.54,
+      "best_pct": 4.41
+    },
+    "600563 法拉电子": {
+      "days": 21,
+      "trades": 18,
+      "win_rate_pct": 72.2,
+      "mean_trade_pct": 0.41,
+      "sum_pct": 7.33,
+      "worst_pct": -1.46,
+      "best_pct": 3.25
+    },
+    "600711 盛屯矿业": {
+      "days": 21,
+      "trades": 15,
+      "win_rate_pct": 66.7,
+      "mean_trade_pct": 0.82,
+      "sum_pct": 12.37,
+      "worst_pct": -1.55,
+      "best_pct": 4.28
+    },
+    "600988 赤峰黄金": {
+      "days": 21,
+      "trades": 20,
+      "win_rate_pct": 40.0,
+      "mean_trade_pct": 0.21,
+      "sum_pct": 4.24,
+      "worst_pct": -2.29,
+      "best_pct": 2.52
+    },
+    "601168 西部矿业": {
+      "days": 21,
+      "trades": 17,
+      "win_rate_pct": 70.6,
+      "mean_trade_pct": 0.53,
+      "sum_pct": 8.97,
+      "worst_pct": -1.85,
+      "best_pct": 2.44
+    },
+    "601233 桐昆股份": {
+      "days": 21,
+      "trades": 19,
+      "win_rate_pct": 42.1,
+      "mean_trade_pct": 0.18,
+      "sum_pct": 3.4,
+      "worst_pct": -2.07,
+      "best_pct": 4.44
+    },
+    "603799 华友钴业": {
+      "days": 21,
+      "trades": 16,
+      "win_rate_pct": 62.5,
+      "mean_trade_pct": 0.64,
+      "sum_pct": 10.24,
+      "worst_pct": -1.63,
+      "best_pct": 4.29
+    }
+  },
+  "sensitivity": {
+    "final": {
+      "routed_sum_pct": 127.68,
+      "final_sum_pct": 146.37,
+      "final_win_rate_pct": 64.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "final",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.6
+      }
+    },
+    "target0.5(旧口径)": {
+      "routed_sum_pct": 123.88,
+      "final_sum_pct": 142.57,
+      "final_win_rate_pct": 64.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "target0.5(旧口径)",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.5
+      }
+    },
+    "gap0.3": {
+      "routed_sum_pct": 128.5,
+      "final_sum_pct": 146.37,
+      "final_win_rate_pct": 64.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "gap0.3",
+        "gap": 0.003,
+        "stop": 0.35,
+        "target": 0.6
+      }
+    },
+    "gap0.4": {
+      "routed_sum_pct": 126.73,
+      "final_sum_pct": 146.37,
+      "final_win_rate_pct": 64.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "gap0.4",
+        "gap": 0.004,
+        "stop": 0.35,
+        "target": 0.6
+      }
+    },
+    "gap0.8": {
+      "routed_sum_pct": 123.77,
+      "final_sum_pct": 131.81,
+      "final_win_rate_pct": 65.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "gap0.8",
+        "gap": 0.008,
+        "stop": 0.35,
+        "target": 0.6
+      }
+    },
+    "stop0.25": {
+      "routed_sum_pct": 127.3,
+      "final_sum_pct": 145.99,
+      "final_win_rate_pct": 62.3,
+      "final_worst_pct": -1.63,
+      "params": {
+        "tag": "stop0.25",
+        "gap": 0.005,
+        "stop": 0.25,
+        "target": 0.6
+      }
+    },
+    "stop0.30": {
+      "routed_sum_pct": 124.39,
+      "final_sum_pct": 143.08,
+      "final_win_rate_pct": 62.8,
+      "final_worst_pct": -1.97,
+      "params": {
+        "tag": "stop0.30",
+        "gap": 0.005,
+        "stop": 0.3,
+        "target": 0.6
+      }
+    },
+    "stop0.45": {
+      "routed_sum_pct": 128.56,
+      "final_sum_pct": 147.25,
+      "final_win_rate_pct": 65.2,
+      "final_worst_pct": -2.95,
+      "params": {
+        "tag": "stop0.45",
+        "gap": 0.005,
+        "stop": 0.45,
+        "target": 0.6
+      }
+    },
+    "stop0.50": {
+      "routed_sum_pct": 125.58,
+      "final_sum_pct": 144.27,
+      "final_win_rate_pct": 65.2,
+      "final_worst_pct": -3.29,
+      "params": {
+        "tag": "stop0.50",
+        "gap": 0.005,
+        "stop": 0.5,
+        "target": 0.6
+      }
+    },
+    "target0.4": {
+      "routed_sum_pct": 123.65,
+      "final_sum_pct": 142.34,
+      "final_win_rate_pct": 64.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "target0.4",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.4
+      }
+    },
+    "target0.7": {
+      "routed_sum_pct": 127.65,
+      "final_sum_pct": 146.34,
+      "final_win_rate_pct": 63.8,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "target0.7",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.7
+      }
+    },
+    "target0.8": {
+      "routed_sum_pct": 130.07,
+      "final_sum_pct": 148.76,
+      "final_win_rate_pct": 63.8,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "target0.8",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.8
+      }
+    },
+    "aspace0.4": {
+      "routed_sum_pct": 125.46,
+      "final_sum_pct": 147.98,
+      "final_win_rate_pct": 60.9,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "aspace0.4",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.6,
+        "aspace": 0.4
+      }
+    },
+    "bconf2": {
+      "routed_sum_pct": 135.28,
+      "final_sum_pct": 146.37,
+      "final_win_rate_pct": 64.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "bconf2",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.6,
+        "bconf": 2
+      }
+    },
+    "bstop0.5": {
+      "routed_sum_pct": 125.18,
+      "final_sum_pct": 144.47,
+      "final_win_rate_pct": 62.3,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "bstop0.5",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.6,
+        "bstop": 0.005
+      }
+    },
+    "bstop1.5": {
+      "routed_sum_pct": 133.61,
+      "final_sum_pct": 145.17,
+      "final_win_rate_pct": 64.7,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "bstop1.5",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.6,
+        "bstop": 0.015
+      }
+    },
+    "bstop2.0": {
+      "routed_sum_pct": 135.11,
+      "final_sum_pct": 147.23,
+      "final_win_rate_pct": 65.7,
+      "final_worst_pct": -2.29,
+      "params": {
+        "tag": "bstop2.0",
+        "gap": 0.005,
+        "stop": 0.35,
+        "target": 0.6,
+        "bstop": 0.02
+      }
+    }
+  },
+  "rejected_variants": {
+    "aspace(目标空间<0.4ATR顺延)": {
+      "days": 273,
+      "trades": 207,
+      "win_rate_pct": 60.9,
+      "mean_trade_pct": 0.71,
+      "sum_pct": 147.98,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    },
+    "cvwap(C需站上VWAP)": {
+      "days": 273,
+      "trades": 218,
+      "win_rate_pct": 58.3,
+      "mean_trade_pct": 0.53,
+      "sum_pct": 116.06,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    },
+    "dual(低开A/C双档)": {
+      "days": 273,
+      "trades": 233,
+      "win_rate_pct": 58.4,
+      "mean_trade_pct": 0.49,
+      "sum_pct": 113.09,
+      "worst_pct": -2.29,
+      "best_pct": 8.64
+    },
+    "strict(B+C双确认)": {
+      "days": 273,
+      "trades": 206,
+      "win_rate_pct": 59.7,
+      "mean_trade_pct": 0.56,
+      "sum_pct": 116.38,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    },
+    "bconf2(反T两根确认)": {
+      "days": 273,
+      "trades": 228,
+      "win_rate_pct": 57.5,
+      "mean_trade_pct": 0.59,
+      "sum_pct": 135.28,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    },
+    "bstop0.5(反T窄止损)": {
+      "days": 273,
+      "trades": 207,
+      "win_rate_pct": 62.3,
+      "mean_trade_pct": 0.7,
+      "sum_pct": 144.47,
+      "worst_pct": -2.29,
+      "best_pct": 8.89
+    }
+  },
+  "net_of_fee": {
+    "final": {
+      "trades": 207,
+      "net_sum_pct": 121.6
+    },
+    "baseline": {
+      "trades": 229,
+      "net_sum_pct": 100.2
+    }
+  },
+  "caveats": "限价单按“价格触及即成交”理想化处理；未计滑点与排队；反T 需底仓；21 日单窗口、13 只样本，累计为等量仓位单利相加，不是年化，也不是组合实盘收益。"
+}

@@ -13,7 +13,7 @@
 |---|---|
 | [README.md](README.md) | 仓库定位、目录结构、当前状态、快速开始 |
 | [AGENTS.md](AGENTS.md) | agent 工作约定（venv、取数缓存、目录归属、实验结构、主板规则） |
-| [scripts/README.md](scripts/README.md) | `fetch.py` 取数子命令、T0 选股工具（`t0_fetch.py` / `screen_t0.py` / `t0_rescreen.py`）、盘前技术快照（`tech_levels.py`）、画图工具（`plot_intraday.py` / `plot_utils.py`）用法 |
+| [scripts/README.md](scripts/README.md) | `fetch.py` 取数子命令、T0 选股工具（`t0_fetch.py` / `screen_t0.py` / `t0_rescreen.py`）、盘前技术快照（`tech_levels.py`）、分时 T0 复盘（`t0_intraday_review.py` / `t0_multi_review.py`）、画图工具（`plot_intraday.py` / `plot_utils.py`）用法 |
 | [data/README.md](data/README.md) | 行情缓存命名、`meta.json` 字段、全市场快照说明 |
 | [experiments/README.md](experiments/README.md) | 实验目录结构与文件要求 |
 | [docs/README.md](docs/README.md) | `docs/` 用途说明 |
@@ -39,6 +39,7 @@
 | 2026-12-21 | [603799 分时 T0 时机复盘](experiments/2026-12-21_603799-intraday-t0/report.md)（[spec](experiments/2026-12-21_603799-intraday-t0/spec.md)） | 2026-12-21（分时） | 已出报告；单日个案复盘 | 603799 当日最优 T0 为正T：10:44 低吸 33.37 → 13:41 高抛 34.09（收 34.06），极值 +2.16% / 收盘 +2.07%；10:49 站回均价确认买入仍 +1.49%；备选反T 09:49→10:44 +0.78%、13:41→14:49 +0.77%；需底仓、未计税费 |
 | 2026-12-21 | [603799 开盘前技术位与实盘捕捉预案](experiments/2026-12-21_603799-preopen-plan/report.md)（[spec](experiments/2026-12-21_603799-preopen-plan/spec.md)） | 2026-12-18（盘前）→ 2026-12-21（实际） | 已出报告；单日个案复盘 | 盘前（仅用 12-18 日线）偏弱缩量，支撑 33.32–33.42、第一阻力 34.05–34.10；12-21 实际最低 33.37、最高 34.09、收 33.84，命中支撑/阻力/枢轴 P 与 ±0.5ATR 区间（预案 A）；执行转成盘前限价区+确认：33.38 买→34.08 卖 +2.10%，右侧确认 33.56→34.08 +1.55%；无放量突破，仍属缩量修复 |
 | 2026-12-21 | [603799 近 5 日 T0 复盘与日型分流方案](experiments/2026-12-21_603799-5d-t0-framework/report.md)（[spec](experiments/2026-12-21_603799-5d-t0-framework/spec.md)） | 2026-12-15 → 2026-12-21（5 日，扩展样本 21 日） | 已出报告；规则复盘，未做参数敏感性与多票验证 | 近 5 日分属 3 类日型：单一「支撑买/阻力卖」+2.15%（4 笔），按缺口分流（高开反T/低开修复/平开区间）5 天全胜累计 +7.14%；21 日样本分流 16 笔、胜率 62.5%、累计 +9.40%，VWAP 偏离规则扣费后为负；盘前方法改为缺口情景树 + 阻力加整数关口 + 区间用 ±1ATR（±0.5ATR 仅覆盖 14% 交易日），并给出 603799 专属 T0 操作手册与 12-22 盘前模板 |
+| 2026-12-21 | [13 只重点股 T0 定稿策略（日型分流跨票验证）](experiments/2026-12-21_t0-multistock-playbook/report.md)（[spec](experiments/2026-12-21_t0-multistock-playbook/spec.md)） | 2026-11-21 → 2026-12-21（13 只 × 21 日 = 273 个股票日） | 已出报告；定稿规则 + 17 场景参数敏感性，未做样本外验证 | 日型分流跨票成立：低开修复 63 笔胜率 87.3%/均值 +1.83%，低开续跌 27 笔胜率 3.7%/均值 −0.45%（结构性成本）；新增两条规则（反T 改 10:00 收盘确认、10:00 未跌破则改挂区间正T）把累计从 +127.7% 提到 +146.4%（207 笔、胜率 64.3%、+0.71%/笔、最差单日 −2.29%），扣费后 +121.6%；低开修复目标由 0.5ATR 改 0.6ATR；否决 aspace/cvwap/dual/bconf2 等 8 个候选；13 只全部为正，弱票 000969、601233 出降级规则；附 12-22 盘前三档位模板 |
 
 ## 索引更新记录
 
@@ -51,3 +52,4 @@
 | 2026-12-21 | 新增画图基础工具 `scripts/plot_utils.py`、`scripts/plot_intraday.py` 与依赖 `matplotlib==3.10.9`；收录 603799 分时 T0 时机复盘实验报告 |
 | 2026-12-21 | 新增盘前技术快照工具 `scripts/tech_levels.py`；收录 603799 开盘前技术位与实盘捕捉预案实验报告；新增 603799 日线缓存（2025-11-13～2026-12-18） |
 | 2026-12-21 | 新增近 N 日分时 T0 复盘工具 `scripts/t0_intraday_review.py`；收录 603799 近 5 日 T0 复盘与日型分流方案实验报告（含 21 日扩展样本、`per_day.csv` / `focus_days.csv` / 5 日分时图）；日线缓存更新至 2026-12-21；`plot_utils.py` 中文字体补充 Linux Noto Sans CJK |
+| 2026-12-21 | 新增多股票 T0 汇总脚本 `scripts/t0_multi_review.py`（跨票汇总 + 规则变体 + 参数敏感性）；收录 13 只重点股 T0 定稿策略实验报告（含 `all_days.csv` / `scenario_summary.csv` / 4 张图 / 12-22 盘前三档位）；补齐 12 只重点股日线缓存（2025-09-01～2026-12-21） |

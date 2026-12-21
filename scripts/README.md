@@ -127,6 +127,21 @@
   另含「盘前区间覆盖率」（±0.5ATR / ±1ATR / S1~R1 / S2~R2）与缺口、极值时点统计，用于检验盘前方法本身。
 - 示例：`experiments/2026-12-21_603799-5d-t0-framework/`（603799 近 5 日 T0 复盘与日型分流方案）。
 
+## 多股票 T0 汇总与规则修正：t0_multi_review.py
+
+把上一支脚本跑遍 `state/t0_focus_watchlist.csv` 的重点股，做跨票汇总、规则变体对照与参数敏感性。
+5 分钟线首次运行时从新浪拉取并落盘到 `<out-dir>/per_stock/<code>/m5.csv`，之后离线复用。
+
+```powershell
+.\.venv\Scripts\python.exe scripts\t0_multi_review.py --end 2026-12-21 --out-dir experiments\xxx
+.\.venv\Scripts\python.exe scripts\t0_multi_review.py --codes 603799,601168 --out-dir experiments\xxx --skip-sensitivity
+```
+
+- 规则变体：`b1000`（反T 改 10:00 收盘确认）、`b1000A`（10:00 未跌破则改挂区间正T，定稿）、
+  `bdeadline`、`cvwap`、`strict`、`dual`、`aspace`、`bconf2`；参数场景见脚本顶部 `SCENARIOS`。
+- 输出：`all_days.csv`（定稿参数下逐票逐日）、`scenario_summary.csv`（场景 × 规则）、`summary.json`（全量，含按日型/按股票）。
+- 示例：`experiments/2026-12-21_t0-multistock-playbook/`（13 只重点股定稿策略）。
+
 ## 画图工具
 
 基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、

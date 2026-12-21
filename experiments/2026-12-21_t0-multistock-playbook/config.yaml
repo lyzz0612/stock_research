@@ -1,0 +1,57 @@
+# 13 只重点关注股 T0 定稿规则与参数
+# 运行（仓库根目录，先确保 13 份日线缓存存在）：
+#   .venv/bin/python scripts/t0_multi_review.py --end 2026-12-21 \
+#     --out-dir experiments/2026-12-21_t0-multistock-playbook
+# 单票复跑（含逐日明细表）：
+#   .venv/bin/python scripts/t0_intraday_review.py 603799 --end 2026-12-21 --sample-days 21 --days 5 \
+#     --m5-csv experiments/2026-12-21_t0-multistock-playbook/per_stock/603799/m5.csv \
+#     --out-dir experiments/2026-12-21_t0-multistock-playbook/per_stock/603799
+
+universe: state/t0_focus_watchlist.csv   # 13 只主板重点股，顺序即优先级
+end: "2026-12-21"
+sample_days: 21
+focus_window: ["2026-12-15", "2026-12-21"]
+
+data:
+  daily: data/a_<symbol>_daily_qfq_2025-09-01_2026-12-21.csv
+  intraday_5m: 新浪 CN_MarketDataService.getKLineData scale=5（快照 per_stock/<code>/m5.csv）
+  adjust: qfq（日线）；分时用当日未复权成交价
+
+levels:
+  support_pool: [前一日最低, 枢轴 S1, 20 日波段 23.6% 回撤, 下方整数关口]
+  resistance_pool: [前一日最高, 枢轴 R1, 上方整数关口, 再上一档整数关口]
+  support_px: prev_close 以下最近一档；resistance_px: prev_close 以上最近一档
+  buy_px: support_px - 0.03
+  sell_px: resistance_px - 0.03
+
+params:
+  gap_up: 0.005          # 高开阈值 +0.5%（0.3%~0.5% 结果一致，取 0.5%）
+  gap_down: -0.005       # 低开阈值 -0.5%
+  stop_atr: 0.35         # A/C 止损 = 入场 - 0.35 * ATR14
+  target_atr_fix: 0.6    # 低开修复目标 = 昨收 + 0.6 * ATR14（旧口径 0.5）
+  short_stop_pct: 0.01   # 反T 止损 = 卖出价 * 1.01
+  short_entry: "10:00 收盘仍低于开盘价才卖（确认回落，卖价取 10:00 收盘价）"
+  short_else: "10:00 仍在开盘价上方 -> 当日不反T，改挂区间正T（支撑买/阻力卖）"
+  vwap_k: 0.006          # D 规则 VWAP 偏离阈值（仅作对照，实盘不用）
+  round_step: 0.5        # 整数关口步长（元）
+  tick: 0.01
+  time_exit: "15:00 收盘价（T0 不留隔夜）"
+
+rules:
+  A_区间正T: 支撑限价买 -> 阻力限价卖；止损 0.35ATR；尾盘平
+  B_高开反T: 高开 >= +0.5% 且 10:00 收盘仍低于开盘价 -> 卖出 -> 回补到 支撑+0.02 / 尾盘回补；止损 +1%
+  C_低开修复: 低开 <= -0.5% 且 5 分钟收盘收回开盘价 -> 开盘价买 -> 昨收+0.6ATR；止损 早盘低点-0.05
+  D_VWAP偏离: 仅对照，扣费后为负，不进入定稿
+  final: 高开 -> 10:00 确认跌破则 B，仍在开盘上方则 A；低开 -> C；平开 -> A
+
+variants_tested:
+  - bdeadline: 反T 只在 10:00 前跌破时卖（+0.3pp，不改）
+  - b1000: 反T 改 10:00 收盘确认（+15.5pp，采纳为基础）
+  - b1000A: 10:00 未跌破则改挂区间正T（再 +3.2pp，定稿）
+  - cvwap: C 需站上 VWAP（-10pp，否决）
+  - strict: bdeadline + cvwap（-10pp，否决）
+  - dual: 低开 A/C 各半仓（-2.4pp，否决）
+  - aspace: 目标空间 <0.4ATR 顺延下一档阻力（+1.6pp 但胜率 -3.4pp，否决）
+  - bconf2: 反T 连续 2 根确认（基准分流下 +7.6pp，定稿规则下无增益，否决）
+
+cost: 双边约 0.10%~0.13%/笔（佣金万 1.5~万 3 + 印花税 0.05% + 过户费 0.001%）；统计中按 0.12% 折算净收益

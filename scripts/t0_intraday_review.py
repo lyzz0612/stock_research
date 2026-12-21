@@ -41,6 +41,9 @@ GAP_UP = 0.005           # 高开阈值 +0.5%
 GAP_DOWN = -0.005        # 低开阈值 -0.5%
 TARGET_ATR = 0.5         # 低开修复目标 = 昨收 + 0.5 * ATR
 ROUND_STEP = 0.5         # 整数关口步长（元）
+A_MIN_SPACE_ATR = 0.0    # 区间正T 最小目标空间（ATR 倍数），0 = 不限制；>0 时目标顺延到下一档阻力
+B_CONFIRM_BARS = 1       # 高开反T 跌破开盘价的确认根数（5 分钟）
+B_STOP_PCT = 0.01        # 高开反T 止损 = 卖出价 × (1 + 该比例)
 
 
 # ---------------------------------------------------------------- 数据
@@ -142,14 +145,17 @@ def sim_long_limit(d: pd.DataFrame, buy_px: float, sell_px: float, stop_atr: flo
     return out
 
 
-def sim_short_break(d: pd.DataFrame, open_px: float, cover_px: float, stop_pct: float = 0.01) -> dict:
-    """高开反T（右侧确认）：高开后跌破开盘价才卖出 -> 回补 / 止损 / 尾盘回补。"""
+def sim_short_break(d: pd.DataFrame, open_px: float, cover_px: float, stop_pct: float = 0.01,
+                    confirm_bars: int = 1) -> dict:
+    """高开反T（右侧确认）：高开后连续 confirm_bars 根 5 分钟收盘跌破开盘价才卖出 -> 回补 / 止损 / 尾盘回补。"""
     out = {"filled": False, "entry": None, "ret_pct": 0.0, "entry_time": None, "exit": None,
            "cover_px": cover_px}
+    below = 0
     for i in range(1, len(d)):
         row = d.iloc[i]
         if not out["filled"]:
-            if row["close"] < open_px:
+            below = below + 1 if row["close"] < open_px else 0
+            if below >= confirm_bars:
                 out["filled"] = True
                 out["entry"] = round(float(row["close"]), 2)
                 out["entry_time"] = row["hm"]
@@ -263,13 +269,19 @@ def review(code: str, end: str, sample_days: int, focus_n: int,
         rnd_up = (int(prev_close / ROUND_STEP) + 1) * ROUND_STEP
         rnd_down = int(prev_close / ROUND_STEP) * ROUND_STEP
         sup_pool = [v for v in (snap["low"], pivot["S1"], fib_236, rnd_down) if v]
-        res_pool = [v for v in (snap["high"], pivot["R1"], rnd_up) if v]
+        res_pool = [v for v in (snap["high"], pivot["R1"], rnd_up, rnd_up + ROUND_STEP) if v]
         below = [v for v in sup_pool if v <= prev_close * 1.0005]
         above = [v for v in res_pool if v >= prev_close * 0.9995]
         sup_px = max(below) if below else min(sup_pool)          # 最近的下方支撑
         res_px = min(above) if above else max(res_pool)          # 最近的上方阻力
         buy_px = round(sup_px - 0.03, 2)
         sell_px = round(res_px - 0.03, 2)
+        # 目标空间不足时顺延到下一档阻力（避免“目标打不到、尾盘平”）
+        if A_MIN_SPACE_ATR > 0:
+            wide = sorted(v for v in res_pool if v - buy_px >= A_MIN_SPACE_ATR * atr)
+            if wide:
+                res_px = wide[0]
+                sell_px = round(res_px - 0.03, 2)
 
         feat["gap_pct"] = round((feat["open"] / prev_close - 1) * 100, 2)
         feat["amplitude_pct"] = round((feat["high"] - feat["low"]) / prev_close * 100, 2)
@@ -284,7 +296,8 @@ def review(code: str, end: str, sample_days: int, focus_n: int,
                   "res_px": round(res_px, 2)})
         # 策略 B 高开反T（跌破开盘价确认后卖）
         if feat["gap_pct"] >= GAP_UP * 100:
-            b = sim_short_break(d, feat["open"], round(sup_px + 0.02, 2))
+            b = sim_short_break(d, feat["open"], round(sup_px + 0.02, 2), stop_pct=B_STOP_PCT,
+                               confirm_bars=B_CONFIRM_BARS)
         else:
             b = {"filled": False, "reason": "未高开", "ret_pct": 0.0}
         # 策略 C 低开修复正T
