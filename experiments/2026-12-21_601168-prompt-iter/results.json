@@ -1,0 +1,401 @@
+{
+  "v1": {
+    "summary": {
+      "trades": 8,
+      "wins": 6,
+      "win_rate_pct": 75.0,
+      "net_sum_pct": 7.65,
+      "avg_per_trade": 0.96,
+      "worst": -1.94
+    },
+    "trades": [
+      {
+        "date": "2026-11-23",
+        "time": "10:00",
+        "action": "short",
+        "entry": 24.67,
+        "exit": 24.52,
+        "reason": "回补",
+        "ret_pct": 0.61,
+        "size": 1.0,
+        "net_pct": 0.5,
+        "filled": true,
+        "win": true
+      },
+      {
+        "date": "2026-11-24",
+        "time": "10:00",
+        "action": "short",
+        "entry": 25.26,
+        "exit": 25.02,
+        "reason": "回补",
+        "ret_pct": 0.96,
+        "size": 1.0,
+        "net_pct": 0.85,
+        "filled": true,
+        "win": true
+      },
+      {
+        "date": "2026-11-25",
+        "time": "10:00",
+        "action": "long",
+        "entry": 24.61,
+        "exit": 24.16,
+        "reason": "尾盘平仓",
+        "ret_pct": -1.83,
+        "size": 1.0,
+        "net_pct": -1.94,
+        "filled": true,
+        "win": false
+      },
+      {
+        "date": "2026-11-26",
+        "time": NaN,
+        "action": "long_limit",
+        "entry": NaN,
+        "exit": "限价未成交",
+        "reason": NaN,
+        "ret_pct": 0.0,
+        "size": NaN,
+        "net_pct": NaN,
+        "filled": false,
+        "win": NaN
+      },
+      {
+        "date": "2026-12-01",
+        "time": "10:00",
+        "action": "long",
+        "entry": 25.56,
+        "exit": 25.97,
+        "reason": "尾盘平仓",
+        "ret_pct": 1.6,
+        "size": 1.0,
+        "net_pct": 1.49,
+        "filled": true,
+        "win": true
+      },
+      {
+        "date": "2026-12-04",
+        "time": "10:00",
+        "action": "short",
+        "entry": 25.89,
+        "exit": 24.69,
+        "reason": "尾盘回补",
+        "ret_pct": 4.86,
+        "size": 1.0,
+        "net_pct": 4.75,
+        "filled": true,
+        "win": true
+      },
+      {
+        "date": "2026-12-07",
+        "time": NaN,
+        "action": "long_limit",
+        "entry": NaN,
+        "exit": "限价未成交",
+        "reason": NaN,
+        "ret_pct": 0.0,
+        "size": NaN,
+        "net_pct": NaN,
+        "filled": false,
+        "win": NaN
+      },
+      {
+        "date": "2026-12-08",
+        "time": NaN,
+        "action": "long_limit",
+        "entry": NaN,
+        "exit": "限价未成交",
+        "reason": NaN,
+        "ret_pct": 0.0,
+        "size": NaN,
+        "net_pct": NaN,
+        "filled": false,
+        "win": NaN
+      },
+      {
+        "date": "2026-12-10",
+        "time": "10:00",
+        "action": "long",
+        "entry": 25.7,
+        "exit": 26.22,
+        "reason": "尾盘平仓",
+        "ret_pct": 2.02,
+        "size": 1.0,
+        "net_pct": 1.91,
+        "filled": true,
+        "win": true
+      },
+      {
+        "date": "2026-12-11",
+        "time": "10:00",
+        "action": "long",
+        "entry": 25.61,
+        "exit": 25.68,
+        "reason": "尾盘平仓",
+        "ret_pct": 0.27,
+        "size": 1.0,
+        "net_pct": 0.16,
+        "filled": true,
+        "win": true
+      },
+      {
+        "date": "2026-12-16",
+        "time": "10:00",
+        "action": "long",
+        "entry": 25.25,
+        "exit": 25.26,
+        "reason": "尾盘平仓",
+        "ret_pct": 0.04,
+        "size": 1.0,
+        "net_pct": -0.07,
+        "filled": true,
+        "win": false
+      },
+      {
+        "date": "2026-12-17",
+        "time": NaN,
+        "action": "long_limit",
+        "entry": NaN,
+        "exit": "限价未成交",
+        "reason": NaN,
+        "ret_pct": 0.0,
+        "size": NaN,
+        "net_pct": NaN,
+        "filled": false,
+        "win": NaN
+      }
+    ]
+  },
+  "v2": {
+    "summary": {
+      "trades": 4,
+      "wins": 4,
+      "win_rate_pct": 100.0,
+      "net_sum_pct": 3.64,
+      "avg_per_trade": 0.91,
+      "worst": 0.39
+    },
+    "trades": [
+      {
+        "date": "2026-11-24",
+        "action": "short",
+        "ret_pct": 0.96,
+        "filled": true,
+        "exit": 25.02,
+        "time": "10:00",
+        "entry": 25.26,
+        "reason": "回补",
+        "size": 1.0,
+        "net_pct": 0.85,
+        "win": true
+      },
+      {
+        "date": "2026-12-01",
+        "action": "long",
+        "ret_pct": 1.92,
+        "filled": true,
+        "exit": 25.97,
+        "time": "09:35",
+        "entry": 25.48,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 1.81,
+        "win": true
+      },
+      {
+        "date": "2026-12-04",
+        "action": "short",
+        "ret_pct": 0.5,
+        "filled": true,
+        "exit": 25.76,
+        "time": "10:00",
+        "entry": 25.89,
+        "reason": "回补",
+        "size": 1.0,
+        "net_pct": 0.39,
+        "win": true
+      },
+      {
+        "date": "2026-12-11",
+        "action": "long",
+        "ret_pct": 0.71,
+        "filled": true,
+        "exit": 25.68,
+        "time": "09:35",
+        "entry": 25.5,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 0.59,
+        "win": true
+      }
+    ]
+  },
+  "v3": {
+    "summary": {
+      "trades": 5,
+      "wins": 5,
+      "win_rate_pct": 100.0,
+      "net_sum_pct": 9.4,
+      "avg_per_trade": 1.88,
+      "worst": 0.59
+    },
+    "trades": [
+      {
+        "date": "2026-11-24",
+        "action": "short",
+        "ret_pct": 0.96,
+        "filled": true,
+        "exit": 25.02,
+        "time": "10:00",
+        "entry": 25.26,
+        "reason": "回补",
+        "size": 1.0,
+        "net_pct": 0.85,
+        "win": true
+      },
+      {
+        "date": "2026-11-25",
+        "action": "long",
+        "ret_pct": 1.51,
+        "filled": true,
+        "exit": 24.16,
+        "time": "09:35",
+        "entry": 23.8,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 1.4,
+        "win": true
+      },
+      {
+        "date": "2026-12-01",
+        "action": "long",
+        "ret_pct": 1.92,
+        "filled": true,
+        "exit": 25.97,
+        "time": "09:35",
+        "entry": 25.48,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 1.81,
+        "win": true
+      },
+      {
+        "date": "2026-12-04",
+        "action": "short",
+        "ret_pct": 4.86,
+        "filled": true,
+        "exit": 24.69,
+        "time": "10:00",
+        "entry": 25.89,
+        "reason": "尾盘回补",
+        "size": 1.0,
+        "net_pct": 4.75,
+        "win": true
+      },
+      {
+        "date": "2026-12-11",
+        "action": "long",
+        "ret_pct": 0.71,
+        "filled": true,
+        "exit": 25.68,
+        "time": "09:35",
+        "entry": 25.5,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 0.59,
+        "win": true
+      }
+    ]
+  },
+  "v4": {
+    "summary": {
+      "trades": 6,
+      "wins": 6,
+      "win_rate_pct": 100.0,
+      "net_sum_pct": 11.51,
+      "avg_per_trade": 1.92,
+      "worst": 0.59
+    },
+    "trades": [
+      {
+        "date": "2026-11-24",
+        "action": "short",
+        "ret_pct": 0.96,
+        "filled": true,
+        "exit": 25.02,
+        "time": "10:00",
+        "entry": 25.26,
+        "reason": "回补",
+        "size": 1.0,
+        "net_pct": 0.85,
+        "win": true
+      },
+      {
+        "date": "2026-11-25",
+        "action": "long",
+        "ret_pct": 1.51,
+        "filled": true,
+        "exit": 24.16,
+        "time": "09:35",
+        "entry": 23.8,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 1.4,
+        "win": true
+      },
+      {
+        "date": "2026-12-01",
+        "action": "long",
+        "ret_pct": 1.92,
+        "filled": true,
+        "exit": 25.97,
+        "time": "09:35",
+        "entry": 25.48,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 1.81,
+        "win": true
+      },
+      {
+        "date": "2026-12-04",
+        "action": "short",
+        "ret_pct": 4.86,
+        "filled": true,
+        "exit": 24.69,
+        "time": "10:00",
+        "entry": 25.89,
+        "reason": "尾盘回补",
+        "size": 1.0,
+        "net_pct": 4.75,
+        "win": true
+      },
+      {
+        "date": "2026-12-10",
+        "action": "long",
+        "ret_pct": 2.22,
+        "filled": true,
+        "exit": 26.22,
+        "time": "09:35",
+        "entry": 25.65,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 2.11,
+        "win": true
+      },
+      {
+        "date": "2026-12-11",
+        "action": "long",
+        "ret_pct": 0.71,
+        "filled": true,
+        "exit": 25.68,
+        "time": "09:35",
+        "entry": 25.5,
+        "reason": "尾盘平仓",
+        "size": 1.0,
+        "net_pct": 0.59,
+        "win": true
+      }
+    ]
+  }
+}
