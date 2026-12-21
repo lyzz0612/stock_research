@@ -178,7 +178,39 @@
 - 函数：`round_trip_cost_pct(notional, slippage_per_side=...)`、`breakdown(notional, ...)`（返回分项百分比）。
 - 改政策（如印花税调整）只改本文件一个常量，所有引用它的脚本与报告同步。
 
+## 市场上下文：market_context.py
+
+大盘 / 中证行业 / 主题指数 + 池内宽度的统一取数入口（缓存优先，腾讯 → 新浪自动回退）。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/market_context.py --pool            # 昨收后的市场状态
+.\.venv\Scripts\python.exe scripts/market_context.py --now             # 叠加实时快照，算今日各指数缺口
+.\.venv\Scripts\python.exe scripts/market_context.py --groups 宽基 --json
+```
+
+- 内置 20 个指数（宽基 6 / 中证行业 10 / 主题 4）与 `POOL_SECTOR`（13 只票 → 对应板块指数）。
+- 指标：前日涨跌、当日缺口、5/20 日动量、距 20 日高点回撤；`--pool` 附带 13 只的涨跌家数与宽度。
+- `alerts()` 输出纪律提示（如上证单日跌 ≤ −1.5% → 次日低开不做多T），规则来自
+  `experiments/2026-12-21_000969-diagnosis-and-market-filter/`。
+- 渠道可用性：腾讯 ifzq ✓、新浪 ✓、腾讯实时 ✓；中证官网、东财 `push2*`、akshare `*_em` 在本环境不可用（已写入模块注释）。
+
+## T0 条件单：t0_orders.py
+
+把定稿规则翻译成「今天照抄就能挂」的价格，并按每日笔数上限给出执行顺序（面向兼职操作）。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/t0_orders.py                       # 盘前：13 只的三档预案
+.\.venv\Scripts\python.exe scripts/t0_orders.py --now                 # 开盘后：按今日缺口直接给动作
+.\.venv\Scripts\python.exe scripts/t0_orders.py --now --max-orders 2  # 每天最多 2 笔
+```
+
+- 输出：优先级、昨收、ATR、支撑/阻力、平开买/卖、反T回补、低开修复目标、空间（ATR 倍数）、当日动作。
+- 内置 `EXCEPTIONS`（000969 只做高开反T）；`--max-orders` 按「低开修复 > 高开反T > 平开区间」排序截断。
+- 依赖 `data/` 日线缓存；缺数据会提示先跑 `scripts/fetch.py daily <code>`。
+- 频率取舍的实验见 `experiments/2026-12-21_t0-lowfreq-mode/`（每天 2 笔：胜率 70.6%、月 +25.7%）。
+
 ## 画图工具
+
 
 基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、
 `save_figure()`、`style_axes()`、`annotate_point()`；依赖 `matplotlib==3.10.9`（见 `../requirements.txt`）。
