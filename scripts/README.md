@@ -5,3 +5,137 @@
 - 从仓库根目录用项目 venv 运行：`.\.venv\Scripts\python.exe scripts\<name>.py`
 - 取数优先读 `data/` 缓存
 - 通用数据访问方式见 `../.agents/skills/stock-data/SKILL.md`
+
+## 常用信息获取脚本：fetch.py
+
+`fetch.py` 封装了常见免登录数据获取操作。以下示例省略前缀 `.\.venv\Scripts\python.exe scripts\fetch.py`（均从仓库根目录运行）：
+
+| 需求 | 命令示例 |
+|---|---|
+| 实时行情 + 五档（腾讯） | `quote 600519 000001`（指数带前缀：`quote sh000001`） |
+| 当日分钟 K 线（腾讯 mkline） | `mkline 600519 --period m1 --count 320` |
+| 多日分钟 K 线（约最近 1970 根） | `minute 600519 --period 5` |
+| A 股历史日线（自动缓存） | `daily 600519 --start 2026-01-01 --end 2026-12-21 --adjust qfq` |
+| 指数日线（自动缓存） | `index sh000001 --start 2026-01-01` |
+| 当日逐笔成交 | `ticks 600519` |
+| 交易日历 | `calendar --start 2026-12-01 --end 2026-12-31` |
+| 财务摘要 / 财务指标 | `financial 600519 --kind abstract` / `financial 600519 --kind indicator --start-year 2025` |
+| 龙虎榜明细 | `lhb --start 2026-12-15 --end 2026-12-19` |
+| 涨停股池 | `ztpool --date 2026-12-18` |
+| 个股新闻 | `news 600519` |
+| 公告（可按代码过滤） | `notice --date 2026-12-18 --code 600519` |
+| 美股 / 港股（yfinance） | `yf AAPL --period 5d` / `yf 0700.HK --period 5d` |
+
+通用约定：
+
+- 每个子命令都可加 `--json`（输出全部记录）或 `--all`（文本显示全部行）；默认文本只显示最后 10 行。
+- `daily` / `index` 自动先查 `data/` 缓存，命中覆盖区间就直接读；`--refresh` 强制重拉。缓存文件名为 `{market}_{symbol}_{freq}_{adjust}_{start}_{end}.csv`，同名 `.meta.json` 记录来源、区间、抓取时间等。
+- 看某个子命令的参数：`.\.venv\Scripts\python.exe scripts\fetch.py <子命令> -h`。
+
+## T0 选股工具
+
+> **选股范围规则（2026-12-21 定）**：只保留主板（沪市 60xxxx / 深市 00xxxx），
+> 剔除创业板、科创板、北交所；`screen_t0.py` 已强制该规则，后续其他选股需求也一律只针对主板。
+
+### t0_fetch.py：全市场快照（日线 + 基本面）
+
+按基准交易日抓取全市场 A 股日线（前复权 OHLCV、换手率、成交额）和最新已披露基本面，缓存到 `data/`：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\t0_fetch.py --date 2026-12-18
+```
+
+- 数据来源：腾讯日线 `newfqkline`（前复权）、baostock 股票池、akshare 东财业绩报表/资产负债表。
+- 产出三个缓存（`symbol=all`）：
+  - `data/a_all_universe_none_{as_of}_{as_of}.csv`：股票池、简称、交易状态
+  - `data/a_all_daily_qfq_{start}_{as_of}.csv`：全市场日线（默认回溯 200 个自然日，约 135 个交易日）
+  - `data/a_all_fundamental_none_{report_date}_{as_of}.csv`：基本面（含 TTM 净利润/营收、资产负债率、公告日期）
+- 自动选择 as_of 前披露完整的报告期（例如 12 月用当年三季报，TTM = 上年年报 + 本期 − 上年同期）；
+  基本面按 `公告日期 <= as_of` 过滤。
+- 常用参数：`--lookback-days 200`、`--workers 12`、`--refresh`。
+
+### screen_t0.py：按方案筛选 T0 候选池
+
+读取快照缓存（缺失时自动调用 `t0_fetch.py` 拉取），计算流动性/波动/趋势/估值/基本面指标，
+按方案过滤、打分、排序：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\screen_t0.py --date 2026-12-18 --top 20
+.\.venv\Scripts\python.exe scripts\screen_t0.py --date 2026-12-18 --schemes A,C --no-fetch
+.\.venv\Scripts\python.exe scripts\screen_t0.py --date 2026-12-18 --out-dir experiments\2026-12-21_t0-screening
+```
+
+- 默认方案文件为 `scripts/t0_schemes.yaml`，内置 4 套方案：
+  `A_高弹性活跃成长`、`B_稳健蓝筹底仓`、`C_趋势回踩波段`、`D_低估值价值修复`；
+  可用 `--schemes-path` 指向实验目录里改过阈值的 YAML。
+- 输出列含：行情/流动性（收盘、涨跌、成交额、20 日振幅/成交额/换手、均线偏离、20 日涨幅）、
+  估值（PE_TTM、PB、市值）、基础面（ROE_TTM、营收/净利同比、毛利率、负债率、EPS/BPS/每股经营现金流等）。
+- `--out-dir` 会写出各方案全部候选 CSV 和汇总 `results.json`（可直接作为实验目录）。
+- 口径说明见脚本顶部文档字符串；T0 指「底仓 + 日间做T」的选股观察池，本工具不做策略与回测。
+
+### t0_rescreen.py：二次筛选与 4 方案交集
+
+取较早基准日（如半年前）筛选出的股票池，用较新基准日的数据、同一套方案再筛一次，并计算 4 套方案交集：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\t0_rescreen.py --base-date 2026-06-18 --date 2026-12-18 --no-fetch --top 8
+.\.venv\Scripts\python.exe scripts\t0_rescreen.py --base-date 2026-06-18 --date 2026-12-18 --out-dir experiments\2026-12-21_t0-rescreen-halfyear
+```
+
+- 二次筛选池 = 较早基准日 4 方案候选的并集；池内在较新基准日重跑同一套方案（仍强制仅主板）。
+- 终端与 `results.json` 输出：两日各方案候选数、同方案留存数、交叉矩阵、交集明细与 Top 列表；
+  另含 `set_analysis` 集合分析：两时点任意方案交集（`both_dates_any_scheme`）、两时点相同方案交集
+  （`same_scheme_both_dates`）、差集（`cross_scheme_both_dates` = 任意方案交集 − 相同方案交集）、
+  单日/两时点同时通过 ≥2/≥3/4 套方案（`multi_scheme.*`）。
+- `--out-dir` 写出：`base_union_candidates.csv`、`base_*/rescreen_*` 各方案候选、
+  `rescreen_union_candidates.csv`、`base/rescreen/current_full_4way_intersection.csv`、
+  `both_dates_any_scheme.csv`、`same_scheme_both_dates.csv`、`cross_scheme_both_dates.csv`、
+  `multi_scheme_H_ge2.csv`、`multi_scheme_L_ge2.csv`、`multi_scheme_both_dates_ge2.csv`、`results.json`。
+- 未指定 `--no-fetch` 时，缺失的两个基准日快照会自动调用 `t0_fetch.py` 拉取。
+
+## 盘前技术面快照：tech_levels.py
+
+只读取 `--date` 及之前的日线（前复权，自动复用 `data/` 缓存），输出常用技术指标和关键价位，适合做盘前预案；
+不会读到该日之后的行情。
+
+```powershell
+.\.venv\Scripts\python.exe scripts\tech_levels.py 603799 --date 2026-12-18
+.\.venv\Scripts\python.exe scripts\tech_levels.py 603799 --date 2026-12-18 --json
+```
+
+- 输出：均线 MA5/10/20/30/60/120、MACD、RSI14、KDJ、BOLL、ATR14、量能比、枢轴 P/R1/R2/S1/S2、
+  20 日波段斐波那契回撤、近期高低点、收盘 ±0.5ATR / ±ATR 区间与信号摘要。
+- 盘前使用请把 `--date` 指定为上一交易日；可选 `--lookback-days 400`、`--refresh`。
+- 示例：`experiments/2026-12-21_603799-preopen-plan/`（603799 2026-12-21 盘前技术预案与事后对照）。
+
+## 画图工具
+
+基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、
+`save_figure()`、`style_axes()`、`annotate_point()`；依赖 `matplotlib==3.10.9`（见 `../requirements.txt`）。
+后续分时图 / K 线图 / 收益曲线等脚本均可复用。
+
+### plot_intraday.py：分时图 + T0 买卖点标记
+
+```powershell
+# 直接联网拉当日 m1 并出图（默认保存 scripts/tmp/<code>_<date>_intraday.png）
+.\.venv\Scripts\python.exe scripts\plot_intraday.py --code 603799 --date 2026-12-21
+
+# 从已保存的分钟线 CSV + 标注 JSON 出图
+.\.venv\Scripts\python.exe scripts\plot_intraday.py --code 603799 --name 华友钴业 --date 2026-12-21 `
+  --csv experiments\2026-12-21_603799-intraday-t0\603799_m1_2026-12-18_to_2026-12-21.csv `
+  --marks experiments\2026-12-21_603799-intraday-t0\marks.json `
+  --out experiments\2026-12-21_603799-intraday-t0\figures\603799_2026-12-21_intraday_t0.png
+```
+
+- 画：分时价（1 分钟收盘）、均价线 VWAP、昨收线、左侧价格 / 右侧涨跌幅、成交量柱（红涨绿跌）。
+- CSV 列：`time, open, high, low, close, volume`；`time` 支持 `YYYYMMDDHHMM` 或日期时间字符串；
+  昨收默认取同一份数据前一交易日最后一根收盘价，也可用 `--prev-close` 指定。
+- 标注 JSON（`--marks`）字段：
+  `marks`（`time` / `price` / `side`: buy|sell / `label` / `note` / `primary` / `offset` / `ha`）、
+  `bands`（持有窗口底色）、`levels`（水平参考线）、`volume_notes`（成交量柱文字）、`notes` / `footnote`。
+- 输出统计可用 `--json`；完整示例见 `experiments/2026-12-21_603799-intraday-t0/`。
+
+## 临时脚本
+
+一次性探索、调试用的脚本放 `scripts/tmp/`（该目录内容已被 `.gitignore` 忽略，不入库），可随时清理。
+需要长期保留的脚本移出 `tmp/`，按上面的正式脚本管理。

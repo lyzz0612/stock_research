@@ -1,0 +1,58 @@
+# 603799 开盘前技术位与 2026-12-21 实盘捕捉预案
+code: "603799"
+name: "华友钴业"
+analysis_date: "2026-12-18"   # 盘前视角的数据截止日
+target_date: "2026-12-21"
+
+data:
+  daily_file: "data/a_sh603799_daily_qfq_2025-11-13_2026-12-18.csv"
+  daily_source: "akshare.stock_zh_a_hist_tx（前复权，268 根，抓取时间 2026-12-21 18:31:26 +08:00）"
+  intraday_snapshot: "../2026-12-21_603799-intraday-t0/603799_m1_2026-12-18_to_2026-12-21.csv"
+  no_lookahead: "指标与关键位只用 <= 2026-12-18 的日线；2026-12-21 数据仅用于事后对照"
+  actual_2026_12_21:
+    prev_close: 33.50
+    open: 33.46
+    high: 34.09
+    low: 33.37
+    close: 33.84
+    volume_shares: 20422000
+    amount_yuan: 688428772
+
+indicators_asof_2026_12_18:
+  ma: {ma5: 33.98, ma10: 33.61, ma20: 32.91, ma30: 32.28, ma60: 32.70, ma120: 36.74}
+  macd: {dif: 0.5363, dea: 0.4105, hist: 0.2517}
+  rsi14: 53.03
+  kdj: {k: 68.60, d: 72.18, j: 61.44}
+  boll: {low: 30.22, mid: 32.91, up: 35.60}
+  atr14: 1.295
+  volume_vs_ma20: 0.58
+
+key_levels:
+  support_cluster: [33.32, 33.42]       # 12-18 低点 33.35 + 两个波段 23.6% 回撤 33.32/33.42
+  lower_supports: [33.01, 32.91, 32.52]  # 枢轴 S1 / MA20 / 38.2% 回撤
+  first_resistance_zone: [34.05, 34.10]  # 12-15 高点 34.07 + 整数 34.10（其下 MA5 33.98、枢轴 P 33.84）
+  second_resistance: [34.25, 34.32]      # 枢轴 R1 34.32 + 32.52→34.88 的 23.6% 回撤
+  higher_resistance: [34.66, 34.88]
+  expected_range_0_5atr: [32.85, 34.15]
+  expected_range_pivot: [33.01, 34.32]
+
+execution_plan:
+  style: "正T（底仓先买后卖）"
+  buy:
+    zone: [33.32, 33.42]
+    limit_orders: [33.38, 33.37]
+    stop: 33.25
+    stop_note: "跌破支撑区下沿 33.35；也可用 5 分钟收盘跌破 33.30 作为失效"
+  confirm_entry:
+    time: "10:48-10:49"
+    trigger: "收回 10:44-10:47 小高点 33.42，并放量站回 VWAP 33.53（10:49 收 33.56，量 1894 手）"
+    price_zone: [33.50, 33.56]
+  sell:
+    zone: [34.05, 34.10]
+    limit_orders: [34.08]
+    second_target_zone: [34.25, 34.32]
+    trailing_rule: "13:41 后若 1 分钟收盘跌破 34.00，剩余仓位离场（13:50 收 33.99）"
+    breakout_rule: "若放量突破 34.32 则上移目标至 34.66-34.88，不逆势全卖"
+  invalidation:
+    - "跌破 33.35 且 5 分钟内不能收回：取消低吸加仓，已有仓位按 33.25 止损"
+    - "跌破 33.35 后反抽不过 33.50：转做反T（高抛底仓）再看 33.01/32.91"
