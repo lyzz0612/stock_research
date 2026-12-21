@@ -1,0 +1,69 @@
+# 603799 华友钴业 2026-12-21 分时 T0 时机复盘（单日个案）
+code: "603799"
+name: "华友钴业"
+date: "2026-12-21"
+
+data:
+  source: "腾讯 mkline m1 + akshare stock_zh_a_tick_tx_js 逐笔成交"
+  snapshot_file: "603799_m1_2026-12-18_to_2026-12-21.csv"
+  span: "2026-12-18 13:42 → 2026-12-21 15:00"
+  bars: 320
+  today_bars: 241
+  fetched_at: "2026-12-21 16:51:04 +08:00"
+  note: "分钟数据不写入 data/ 通用缓存；实验目录保留快照"
+
+rules:
+  t0_definition: "A 股 T+1，做 T 需已持有底仓；正T=先买后卖，反T=先卖后买"
+  return_formula: "收益 = 卖价 / 买价 - 1，未计佣金、印花税、过户费、滑点"
+  timing_method: "1 分钟收盘价穷举 i<j 的最大正/反T价差，结合 VWAP 偏离、分钟量能、形态确认；逐笔核对极值时刻"
+  prev_close: 33.50
+  vwap: "累计成交额 / 累计成交量，每分钟成交均价用 (H+L+C)/3 近似，含 09:30 集合竞价"
+
+primary_plan:
+  type: "正T（先买后卖，需底仓）"
+  buy:
+    bar_time: "1044"
+    tick_time: "10:43:37"
+    price: 33.37
+    vwap_dev_pct: -0.49
+  confirm:
+    bar_time: "1049"
+    price: 33.56
+    vwap: 33.53
+  sell:
+    bar_time: "1341"
+    tick_time: "13:40:34"
+    price: 34.09
+    close: 34.06
+    vwap_dev_pct: 1.18
+  returns:
+    extreme_pct: 2.16
+    close_pct: 2.07
+    confirm_entry_to_close_pct: 1.49
+    per_100_shares_close_yuan: 69.0
+    per_100_shares_extreme_yuan: 72.0
+
+alternatives:
+  - type: "反T（早盘高抛 → 低吸回补）"
+    sell: {bar_time: "0949", price: 33.63}
+    buy: {bar_time: "1044", price: 33.37}
+    return_pct: 0.78
+  - type: "反T（午后高抛 → 尾盘回补）"
+    sell: {bar_time: "1341", price: 34.09}
+    buy: {bar_time: "1449", price: 33.83}
+    return_pct: 0.77
+
+key_evidence:
+  morning_high: 33.83
+  morning_high_time: "1127"
+  max_minute_volume: {bar_time: "1332", volume_lots: 7113, ratio_to_minute_avg: 8.4}
+  breakout: "13:30–13:32 放量突破早盘高点 33.83"
+  vwap_reclaim: "10:49 收 33.56，站回 VWAP 33.53"
+  after_high_fade: "13:41 高点后回落，14:49 低点 33.83，收 33.84"
+
+chart:
+  script: "scripts/plot_intraday.py"
+  marks_file: "marks.json"
+  out: "figures/603799_2026-12-21_intraday_t0.png"
+  dpi: 160
+  title: "华友钴业 603799 · 2026-12-21 分时图（T0 时机）"
