@@ -594,13 +594,23 @@ def main(argv=None) -> None:
     detail = df[["code", "name", "date", "day_type", "gap_pct", "px_ma20", "space_atr"]].copy()
     detail["ret"] = ret_b
     detail["fill"] = fill_b
-    by_stock = (detail[detail["fill"]].groupby(["code", "name"])
-                .agg(trades=("ret", "size"), win=("ret", lambda s: round(float((s > 0).mean() * 100), 1)),
-                     mean=("ret", "mean"), total=("ret", "sum")).reset_index())
+    # 净胜率 = 扣费后仍盈利（单笔 > 往返成本）的笔数占比；这是本仓库的默认胜率口径
+    filled = detail[detail["fill"]]
+    by_stock = filled.groupby(["code", "name"]).agg(
+        trades=("ret", "size"),
+        win=("ret", lambda s: round(float((s > 0).mean() * 100), 1)),
+        net_win=("ret", lambda s: round(float((s > FEE_PCT).mean() * 100), 1)),
+        loss=("ret", lambda s: int((s <= FEE_PCT).sum())),
+        mean=("ret", "mean"),
+        mean_net=("ret", lambda s: round(float(s.mean() - FEE_PCT), 2)),
+        total=("ret", "sum"),
+        total_net=("ret", lambda s: round(float(s.sum() - FEE_PCT * len(s)), 2)),
+    ).reset_index()
     by_stock["mean"] = by_stock["mean"].round(2)
     by_stock["total"] = by_stock["total"].round(2)
     if fund_ok is not None:   # 把 v2 分票结果并回基本面表，便于看「估值档 × 胜率」
-        fund_ok = fund_ok.merge(by_stock[["code", "trades", "win", "mean", "total"]], on="code", how="left")
+        fund_ok = fund_ok.merge(by_stock[["code", "trades", "win", "net_win", "mean_net", "total_net"]],
+                                on="code", how="left")
         fund_ok["pe_bucket"] = pd.cut(fund_ok["pe_ttm"], [0, 15, 20, 25, 100],
                                       labels=["<=15", "15~20", "20~25", ">25"])
         fund_ok.to_csv(out_dir / "fundamentals_snapshot.csv", index=False, encoding="utf-8")
@@ -662,13 +672,14 @@ def main(argv=None) -> None:
     print(key_c[["variant", "stocks", "trades", "sum_pct", "net_pct", "net_small_pct",
                  "net_slip_pct", "net_stress_pct", "per_stock_net_pct"]].to_string(index=False))
     print("\n=== v2 候选（区间正T 目标空间≥0.5ATR 才做）分票 ===")
-    print(by_stock.to_string(index=False))
+    print(by_stock[["code", "name", "trades", "net_win", "loss", "mean_net", "total_net"]]
+          .sort_values("net_win", ascending=False).to_string(index=False))
     print("\n=== v2 候选分日型 ===")
     print(by_type.to_string(index=False))
     if fund_ok is not None:
         print("\n=== 静态基本面（当前快照，非历史）===")
         print(fund_ok[["code", "name", "pe_ttm", "pb", "mktcap_yi", "pass_D低估值",
-                       "trades", "win", "mean"]].to_string(index=False))
+                       "trades", "net_win", "mean_net", "total_net"]].to_string(index=False))
     print(f"\n已写出: {out_dir}/(feature_scan.csv, variant_summary.csv, all_days_v2.csv, results.json)")
 
 
