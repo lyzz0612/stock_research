@@ -1,0 +1,12 @@
+{
+  "source": "sina.CN_MarketDataService.getKLineData",
+  "symbol": "sz002156",
+  "freq": "30min",
+  "adjust": "none",
+  "start": "2026-06-16",
+  "end": "2026-12-21",
+  "rows": 1023,
+  "trading_days": 128,
+  "note": "单次上限 1023 根，越粗的尺度覆盖越久",
+  "fetched_at": "2026-12-21T22:54:48+08:00"
+}

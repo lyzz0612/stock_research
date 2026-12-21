@@ -270,3 +270,18 @@ bash scripts/bootstrap_env.sh
   `ROOT = next(p for p in Path(__file__).resolve().parents if (p / "scripts").is_dir() and (p / "experiments").is_dir())`，
   之后从仓库根目录直接 `python experiments/<...>/scripts/<脚本>.py` 即可复现。
 - 需要长期保留、跨实验复用的脚本移出 `tmp/`，按上面的正式脚本管理。
+
+## fetch_intraday.py —— 多尺度分钟 K 线
+
+```bash
+.venv/bin/python scripts/fetch_intraday.py 601168 002156 --scales 15,30,60
+.venv/bin/python scripts/fetch_intraday.py 601168 --scales 5 --refresh   # 覆盖更新
+```
+
+- 源：新浪 `CN_MarketDataService.getKLineData`，单次上限 **1023 根**，所以尺度越粗覆盖越久：
+  5 分钟 ≈ 22 个交易日、15 分钟 ≈ 64、30 分钟 ≈ 128、60 分钟 ≈ 256（约一年）。
+- 30 分钟 K 的时间戳是结束时间，第一根 `10:00` 的收盘价 = 10:00 价，**可直接用于 T0 的 10:00 决策回测**。
+- 落盘 `data/a_<sym>_min<scale>_<start>_<end>.csv` + `.meta.json`（记录来源、区间、根数、抓取时间）。
+- 想要长窗口 5 分钟，只能每天 `--refresh` 滚动累积（过去的拿不回来）。
+- 其他渠道现状：腾讯 5 分钟最多 640 根（13 天）且不支持按日期回溯；同花顺分钟线只给最近 140 根；
+  东财/巨潮/网易/雪球在本环境不可达；yfinance 被限流。
