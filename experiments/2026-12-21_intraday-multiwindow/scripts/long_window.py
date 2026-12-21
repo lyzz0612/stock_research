@@ -28,7 +28,8 @@ STOCKS = {"601168": {"name": "西部矿业", "sector": "sh000819", "short_gap_mi
                      "long_deep": -5.0, "long_shallow": (-1.25, -0.5)},
           "002156": {"name": "通富微电", "sector": "sh000993", "short_gap_min": 1.2, "short_935": True,
                      "long_deep": -5.0, "long_shallow": (-1.25, -0.5)}}
-TARGET_ATR, STOP_ATR, GAP_MIN = 0.6, 0.994, 0.003
+TARGET_ATR, STOP_ATR, GAP_MIN = 0.6, 0.99, 0.003   # 低开修复：止损 开盘×0.99（-1%）
+STOP_SHORT, COVER_OFF = 1.03, 0.0                  # 反T：止损 卖出×1.03（+3%），回补价=支撑
 
 
 def daily(code: str) -> pd.DataFrame:
@@ -68,8 +69,8 @@ def sim_short(bar_all: pd.DataFrame, open_px: float, sup: float) -> dict:
     entry = float(b0["close"])
     if (open_px - entry) / open_px < GAP_MIN:
         return {"filled": False}
-    stop = entry * 1.01
-    target = sup + 0.02 if entry > sup else None
+    stop = entry * STOP_SHORT
+    target = sup + COVER_OFF if entry > sup else None
     for _, b in bar_all.iloc[1:].iterrows():
         if b["high"] >= stop:
             px = max(stop, float(b["open"]))
@@ -190,6 +191,44 @@ def run_short15(code: str, cfg: dict, gate: float | None) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def sweep_stop(code: str, cfg: dict, scale: int, stops: tuple[float, ...]) -> list[dict]:
+    """反T 止损单变量扫描（保持其它参数不变）。"""
+    d, bars, out = daily(code), m5(code, scale), []
+    for st in stops:
+        rr = []
+        for _, r in d.iterrows():
+            day = bars[bars["date"] == r["date"]]
+            if len(day) < 2 or pd.isna(r["prev_close"]):
+                continue
+            o = float(day["open"].iloc[0])
+            if (o / float(r["prev_close"]) - 1) * 100 < cfg["short_gap_min"]:
+                continue
+            b0 = day.iloc[0]
+            entry = float(b0["close"])
+            if (o - entry) / o < GAP_MIN:
+                continue
+            stop = entry * (1 + st)
+            tgt = float(r["sup"]) + COVER_OFF if entry > float(r["sup"]) else None
+            got = None
+            for _, b in day.iloc[1:].iterrows():
+                if b["high"] >= stop:
+                    got = (entry / max(stop, float(b["open"])) - 1) * 100
+                    break
+                if tgt is not None and b["low"] <= tgt:
+                    got = (entry / min(tgt, float(b["open"])) - 1) * 100
+                    break
+            if got is None:
+                got = (entry / float(day["close"].iloc[-1]) - 1) * 100
+            rr.append(got - fees.COST_BASE)
+        if rr:
+            a = np.array(rr)
+            out.append({"code": code, "scale": f"{scale}min", "stop_pct": round(st * 100, 1),
+                        "trades": len(a), "win_pct": round(float((a > 0).mean() * 100), 1),
+                        "mean_net": round(float(a.mean()), 2), "sum_net": round(float(a.sum()), 2),
+                        "worst": round(float(a.min()), 2)})
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rows, rounds, all_trades = [], [], []
@@ -229,6 +268,16 @@ def main() -> None:
             ab.append(stat(t, f"{code} {cfg['name']} 反T(15min) {tag}"))
     ab = pd.DataFrame(ab)
     ab.to_csv(OUT / "gate_ab.csv", index=False, encoding="utf-8-sig")
+    # 止损单变量扫描（跨尺度）
+    sw = []
+    for code, cfg in STOCKS.items():
+        for scale in (30, 15):
+            sw += sweep_stop(code, cfg, scale, (0.01, 0.02, 0.025, 0.03, 0.035, 0.04, 0.05))
+    sw = pd.DataFrame(sw)
+    sw.to_csv(OUT / "stop_sweep.csv", index=False, encoding="utf-8-sig")
+    print("\n== 反T 止损扫描 ==")
+    print(sw.to_string(index=False))
+
     print("\n== 09:45 位置门槛 A/B（15min，64 个交易日）==")
     print(ab.to_string(index=False))
 

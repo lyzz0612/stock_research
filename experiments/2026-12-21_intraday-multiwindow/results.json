@@ -13,85 +13,85 @@
     {
       "window": "601168 西部矿业 反T｜30min 全窗口",
       "trades": 14,
-      "wins": 7,
-      "win_pct": 50.0,
-      "mean_net": 0.26,
-      "sum_net": 3.63,
-      "worst": -1.1
+      "wins": 11,
+      "win_pct": 78.6,
+      "mean_net": 0.71,
+      "sum_net": 9.94,
+      "worst": -3.02
     },
     {
       "window": "601168 西部矿业 低开修复｜15min 全窗口",
       "trades": 5,
-      "wins": 3,
-      "win_pct": 60.0,
-      "mean_net": 1.52,
-      "sum_net": 7.59,
-      "worst": -0.71
+      "wins": 4,
+      "win_pct": 80.0,
+      "mean_net": 2.3,
+      "sum_net": 11.5,
+      "worst": -0.26
     },
     {
       "window": "002156 通富微电 反T｜30min 全窗口",
       "trades": 23,
-      "wins": 12,
-      "win_pct": 52.2,
-      "mean_net": 0.93,
-      "sum_net": 21.28,
-      "worst": -1.1
+      "wins": 18,
+      "win_pct": 78.3,
+      "mean_net": 1.42,
+      "sum_net": 32.77,
+      "worst": -3.02
     },
     {
       "window": "002156 通富微电 低开修复｜15min 全窗口",
       "trades": 4,
-      "wins": 3,
-      "win_pct": 75.0,
-      "mean_net": 3.92,
-      "sum_net": 15.69,
-      "worst": -0.71
+      "wins": 4,
+      "win_pct": 100.0,
+      "mean_net": 4.51,
+      "sum_net": 18.06,
+      "worst": 1.66
     }
   ],
   "rounds": [
     {
       "window": "601168 反T(30min) 第1轮 2026-07-10~2026-08-06",
       "trades": 3,
-      "wins": 1,
-      "win_pct": 33.3,
-      "mean_net": 0.46,
-      "sum_net": 1.39,
-      "worst": -1.1
+      "wins": 2,
+      "win_pct": 66.7,
+      "mean_net": 0.58,
+      "sum_net": 1.75,
+      "worst": -3.02
     },
     {
       "window": "601168 反T(30min) 第2轮 2026-08-24~2026-09-18",
       "trades": 4,
-      "wins": 2,
-      "win_pct": 50.0,
-      "mean_net": -0.09,
-      "sum_net": -0.36,
-      "worst": -1.1
+      "wins": 4,
+      "win_pct": 100.0,
+      "mean_net": 0.73,
+      "sum_net": 2.93,
+      "worst": 0.31
     },
     {
       "window": "601168 反T(30min) 第3轮 2026-09-23~2026-10-16",
       "trades": 3,
       "wins": 2,
       "win_pct": 66.7,
-      "mean_net": 0.41,
-      "sum_net": 1.22,
-      "worst": -1.1
+      "mean_net": -0.19,
+      "sum_net": -0.58,
+      "worst": -3.02
     },
     {
       "window": "601168 反T(30min) 第4轮 2026-11-03~2026-11-24",
       "trades": 4,
-      "wins": 2,
-      "win_pct": 50.0,
-      "mean_net": 0.34,
-      "sum_net": 1.38,
-      "worst": -1.1
+      "wins": 3,
+      "win_pct": 75.0,
+      "mean_net": 1.46,
+      "sum_net": 5.84,
+      "worst": -0.44
     },
     {
       "window": "601168 低开修复(15min) 第1轮 2026-09-29~2026-10-09",
       "trades": 2,
-      "wins": 1,
-      "win_pct": 50.0,
-      "mean_net": 1.16,
-      "sum_net": 2.31,
-      "worst": -0.71
+      "wins": 2,
+      "win_pct": 100.0,
+      "mean_net": 3.11,
+      "sum_net": 6.22,
+      "worst": 3.02
     },
     {
       "window": "601168 低开修复(15min) 第2轮 2026-10-13~2026-12-10",
@@ -105,38 +105,38 @@
     {
       "window": "002156 反T(30min) 第1轮 2026-07-09~2026-08-12",
       "trades": 5,
-      "wins": 1,
-      "win_pct": 20.0,
-      "mean_net": -0.34,
-      "sum_net": -1.71,
-      "worst": -1.1
+      "wins": 2,
+      "win_pct": 40.0,
+      "mean_net": 0.08,
+      "sum_net": 0.38,
+      "worst": -3.02
     },
     {
       "window": "002156 反T(30min) 第2轮 2026-08-13~2026-10-16",
       "trades": 6,
-      "wins": 4,
-      "win_pct": 66.7,
-      "mean_net": 0.64,
-      "sum_net": 3.83,
-      "worst": -1.1
+      "wins": 5,
+      "win_pct": 83.3,
+      "mean_net": 0.91,
+      "sum_net": 5.48,
+      "worst": -3.02
     },
     {
       "window": "002156 反T(30min) 第3轮 2026-10-27~2026-11-24",
       "trades": 6,
-      "wins": 3,
-      "win_pct": 50.0,
-      "mean_net": 1.95,
-      "sum_net": 11.7,
-      "worst": -1.1
+      "wins": 6,
+      "win_pct": 100.0,
+      "mean_net": 3.04,
+      "sum_net": 18.23,
+      "worst": 0.41
     },
     {
       "window": "002156 反T(30min) 第4轮 2026-11-26~2026-12-18",
       "trades": 6,
-      "wins": 4,
-      "win_pct": 66.7,
-      "mean_net": 1.24,
-      "sum_net": 7.46,
-      "worst": -1.1
+      "wins": 5,
+      "win_pct": 83.3,
+      "mean_net": 1.45,
+      "sum_net": 8.68,
+      "worst": -3.02
     },
     {
       "window": "002156 低开修复(15min) 第1轮 2026-09-15~2026-11-06",
@@ -150,11 +150,11 @@
     {
       "window": "002156 低开修复(15min) 第2轮 2026-11-23~2026-12-15",
       "trades": 2,
-      "wins": 1,
-      "win_pct": 50.0,
-      "mean_net": 4.04,
-      "sum_net": 8.07,
-      "worst": -0.71
+      "wins": 2,
+      "win_pct": 100.0,
+      "mean_net": 5.22,
+      "sum_net": 10.44,
+      "worst": 1.66
     }
   ]
 }
