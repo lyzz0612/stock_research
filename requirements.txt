@@ -4,3 +4,5 @@ akshare==1.18.88
 baostock==0.9.4
 yfinance==1.9.0
 mplfinance==0.12.10b0
+matplotlib==3.10.9
+pyyaml==6.0.5

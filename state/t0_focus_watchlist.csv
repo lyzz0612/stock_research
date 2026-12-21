@@ -1,0 +1,14 @@
+﻿priority,code,name,industry,schemes_H,schemes_L,same_scheme,pass_count_H,pass_count_L,base_date,date,source
+1,603799,华友钴业,能源金属,"A,B","A,B,C,D","A,B",2,4,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+2,601168,西部矿业,工业金属,"A,B,C","A,B","A,B",3,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+3,000960,锡业股份,小金属,"A,C","A,B",A,2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+4,000969,安泰科技,金属新材料,"A,C","A,C","A,C",2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+5,002156,通富微电,半导体,"A,C","A,B",A,2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+6,002241,歌尔股份,消费电子,"A,B","A,B","A,B",2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+7,002517,恺英网络,游戏Ⅱ,"A,B","A,B","A,B",2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+8,002532,天山铝业,工业金属,"A,B","B,D",B,2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+9,002558,巨人网络,游戏Ⅱ,"A,B","A,B","A,B",2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+10,600563,法拉电子,元件,"A,C","A,C","A,C",2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+11,600711,盛屯矿业,工业金属,"A,B","A,D",A,2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+12,600988,赤峰黄金,贵金属,"A,B","A,C",A,2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md
+13,601233,桐昆股份,化学纤维,"C,D","B,D",D,2,2,2026-06-18,2026-12-18,experiments/2026-12-21_t0-rescreen-halfyear/report.md

@@ -25,11 +25,40 @@ description: 项目内免登录股票数据获取工具。基于项目 .venv 中
   uv pip install --reinstall --python .\.venv\Scripts\python.exe mini-racer
   ```
 
+## 常用脚本（优先使用）
+
+`scripts/fetch.py` 封装了常见取数操作，以下示例均从项目根目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\fetch.py <子命令> [参数]
+```
+
+| 需求 | 子命令示例 |
+|---|---|
+| 实时行情 + 五档 | `quote 600519 000001`（指数要带前缀：`quote sh000001`） |
+| 当日分钟 K 线 | `mkline 600519 --period m1 --count 320` |
+| 多日分钟 K 线 | `minute 600519 --period 5` |
+| A 股历史日线（自动缓存） | `daily 600519 --start 2026-01-01 --end 2026-12-21 --adjust qfq` |
+| 指数日线（自动缓存） | `index sh000001 --start 2026-01-01` |
+| 当日逐笔成交 | `ticks 600519` |
+| 交易日历 | `calendar --start 2026-12-01 --end 2026-12-31` |
+| 财务摘要 / 财务指标 | `financial 600519 --kind abstract` / `financial 600519 --kind indicator --start-year 2025` |
+| 龙虎榜明细 | `lhb --start 2026-12-15 --end 2026-12-19` |
+| 涨停股池 | `ztpool --date 2026-12-18` |
+| 个股新闻 | `news 600519` |
+| 公告（可按代码过滤） | `notice --date 2026-12-18 --code 600519` |
+| 美股 / 港股 | `yf AAPL --period 5d` / `yf 0700.HK --period 5d` |
+
+- 通用输出参数（写在子命令之后）：`--json` 输出全部记录（机器可读）；`--all` 文本显示全部行；默认文本只显示最后 10 行。
+- `daily` / `index` 自动先查 `data/` 缓存（覆盖区间即复用，`--refresh` 强制重拉），并写同名 `.meta.json` 元数据；其它子命令不缓存。
+- 子命令参数看 `fetch.py <子命令> -h`；完整说明见 `scripts/README.md`。
+
 ## 目录约定
 
 ```
 项目根目录
-├─ scripts/       需要持久化的脚本（选股策略、抓取/分析脚本等）
+├─ scripts/       需要持久化的脚本（fetch.py 为常用取数入口）
+│  └─ tmp/        临时/一次性脚本（不入库）
 ├─ docs/          项目相关文档：工具介绍、仓库规范、设计/调研笔记（不放报告）
 ├─ experiments/   每次实验一个目录：假设、配置、结果、报告与图表
 ├─ data/          已获取的通用数据缓存（某只股票某时段的 K 线/财务等），取数优先从这里取
@@ -40,9 +69,9 @@ description: 项目内免登录股票数据获取工具。基于项目 .venv 中
 
 - **取数先查 `data/`**：命中覆盖所需区间的缓存就直接用；缺失或区间不全再联网拉取并落盘。
 - 缓存命名：`{market}_{symbol}_{freq}_{adjust}_{start}_{end}.csv`，例如
-  `a_600519_daily_qfq_2026-01-01_2026-12-21.csv`（`market` ∈ `a` / `us` / `hk`）。
+  `a_sh600519_daily_qfq_2026-01-01_2026-12-21.csv`（`market` ∈ `a` / `us` / `hk`，`symbol` 带市场前缀如 `sh600519` / `sz000001`）；同名 `.meta.json` 记录 `source`、区间、抓取时间等。
 - 分钟线和盘中实时行情**不缓存**（易过期）；收盘后拉到的完整日线/财务可缓存。
-- 选股/回测代码放 `scripts/`，报告/调研放 `docs/`，不要混放。
+- 选股/回测代码放 `scripts/`（临时脚本放 `scripts/tmp/`），回测报告放 `experiments/`，项目相关文档放 `docs/`。
 
 缓存读写模板：
 
@@ -84,6 +113,8 @@ def cached(path: Path, fetch):
 代码格式约定：腾讯/akshare 用 `sh600519`、`sz000001`、`sh000001`、`sz399001`；baostock 用 `sh.600519`。
 
 ## 常用操作（均在本机实测通过）
+
+以下为原始接口写法，供脚本复用和排障；日常取数优先用上面的 `scripts/fetch.py`。
 
 ### 1. 实时行情 + 五档（腾讯）
 

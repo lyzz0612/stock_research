@@ -1,0 +1,175 @@
+# T0 选股方案（默认参数）：screen_t0.py 读取本文件。
+# 可在实验目录复制一份修改后，用 `screen_t0.py --schemes <path>` 指定。
+#
+# 指标口径（详见 screen_t0.py 顶部说明）：
+#   avg_amp_20       近 20 日平均振幅（%），衡量日内波动空间
+#   avg_amount_20    近 20 日日均成交额（亿元），衡量流动性
+#   avg_turnover_20  近 20 日平均换手率（%），衡量活跃度
+#   mcap             总市值（亿元，按 净利润/每股收益 估算总股本）
+#   pe_ttm           总市值 / TTM 归母净利润（net_profit_ttm）
+#   pb               收盘价 / 每股净资产
+#   roe_ttm          TTM 净利润 / 净资产（近似年化 ROE，%）
+#   revenue_yoy      最新报告期营业总收入同比（%）
+#   net_profit_yoy   最新报告期净利润同比（%）
+#   gross_margin     最新报告期销售毛利率（%）
+#   debt_ratio       最新报告期资产负债率（%）
+#   ret_20 / ret_5   近 20 / 5 日涨跌幅（%）
+#   dev_ma20         收盘价相对 MA20 的偏离（%）
+#   dd_from_high_60  收盘价相对近 60 日最高价回撤（%）
+#   close_above_ma20 / close_above_ma60  收盘价站上对应均线
+#
+# 通用过滤开关：
+#   exclude_st / exclude_suspended / exclude_limit / exclude_new / min_bars / boards
+# 全局规则：选股范围只保留主板（screen_t0.py 强制），方案里的 boards 只能进一步收窄。
+
+schemes:
+
+  A_高弹性活跃成长:
+    title: 高弹性活跃成长
+    style: 进攻型 · 日内做T弹性池
+    description: >-
+      高波动、高换手、日均成交额不低的成长股；盈利为正且营收、净利同比双增，
+      估值有上限、毛利率不低于 10%，避免纯题材/亏损垃圾股。适合作为底仓做T 的进攻池。
+    filters:
+      exclude_st: true
+      exclude_suspended: true
+      exclude_limit: true
+      exclude_new: true
+      min_bars: 60
+      boards: [主板]
+      price_min: 3
+      price_max: 300
+      avg_amount_20_min: 3.0
+      avg_amp_20_min: 3.0
+      avg_turnover_20_min: 1.5
+      mcap_min: 50
+      mcap_max: 1500
+      pe_ttm_min: 0
+      pe_ttm_max: 80
+      pb_min: 0
+      pb_max: 10
+      roe_ttm_min: 5
+      revenue_yoy_min: 0
+      net_profit_yoy_min: 0
+      gross_margin_min: 10
+    score:
+      - {metric: avg_amp_20, weight: 0.30}
+      - {metric: avg_amount_20, weight: 0.25}
+      - {metric: avg_turnover_20, weight: 0.10}
+      - {metric: roe_ttm, weight: 0.15}
+      - {metric: net_profit_yoy, weight: 0.10}
+      - {metric: revenue_yoy, weight: 0.10}
+    top_n: 20
+
+  B_稳健蓝筹底仓:
+    title: 稳健蓝筹底仓
+    style: 稳健型 · 底仓做T
+    description: >-
+      市值 300 亿以上、日均成交额 5 亿以上、振幅适中的蓝筹；要求 ROE_TTM ≥ 8%、
+      营收与净利同比增长、PE ≤ 30、PB ≤ 5、资产负债率 ≤ 80%，追求底仓安全与流动性。
+    filters:
+      exclude_st: true
+      exclude_suspended: true
+      exclude_limit: true
+      exclude_new: true
+      min_bars: 120
+      boards: [主板]
+      price_min: 3
+      price_max: 300
+      avg_amount_20_min: 5.0
+      avg_amp_20_min: 1.8
+      avg_amp_20_max: 6.0
+      avg_turnover_20_min: 0.5
+      mcap_min: 300
+      pe_ttm_min: 0
+      pe_ttm_max: 30
+      pb_min: 0
+      pb_max: 5
+      roe_ttm_min: 8
+      revenue_yoy_min: 0
+      net_profit_yoy_min: 0
+      debt_ratio_max: 80
+    score:
+      - {metric: avg_amount_20, weight: 0.25}
+      - {metric: avg_amp_20, weight: 0.15}
+      - {metric: roe_ttm, weight: 0.25}
+      - {metric: net_profit_yoy, weight: 0.15}
+      - {metric: revenue_yoy, weight: 0.10}
+      - {metric: avg_turnover_20, weight: 0.10}
+    top_n: 20
+
+  C_趋势回踩波段:
+    title: 趋势回踩波段
+    style: 趋势型 · 强势股回踩做T
+    description: >-
+      站上 MA20/MA60、20 日涨幅 ≥ 5%、离 MA20 不超过 10%、距 60 日高点回撤不超过 15%
+      的强势股；同时要求日均成交额 ≥ 2 亿、20 日均振幅 ≥ 3% 且基本面正增长。
+    filters:
+      exclude_st: true
+      exclude_suspended: true
+      exclude_limit: true
+      exclude_new: true
+      min_bars: 120
+      boards: [主板]
+      price_min: 3
+      price_max: 300
+      avg_amount_20_min: 2.0
+      avg_amp_20_min: 3.0
+      avg_turnover_20_min: 1.5
+      mcap_min: 40
+      mcap_max: 1500
+      pe_ttm_min: 0
+      pe_ttm_max: 80
+      pb_min: 0
+      pb_max: 10
+      roe_ttm_min: 5
+      revenue_yoy_min: 0
+      net_profit_yoy_min: 0
+      close_above_ma20: true
+      close_above_ma60: true
+      ret_20_min: 5.0
+      dev_ma20_min: -3.0
+      dev_ma20_max: 10.0
+      dd_from_high_60_min: -15.0
+    score:
+      - {metric: ret_20, weight: 0.25}
+      - {metric: avg_amount_20, weight: 0.20}
+      - {metric: avg_amp_20, weight: 0.20}
+      - {metric: roe_ttm, weight: 0.15}
+      - {metric: net_profit_yoy, weight: 0.10}
+      - {metric: ret_5, weight: 0.10}
+    top_n: 20
+
+  D_低估值价值修复:
+    title: 低估值价值修复
+    style: 价值型 · 低估值底仓做T
+    description: >-
+      PE_TTM ≤ 15、PB ≤ 1.5、ROE_TTM ≥ 8%、市值 100 亿以上的低估值标的；
+      仍要求日均成交额 ≥ 1 亿、20 日均振幅 ≥ 2%（有做T空间）且净利同比转正/增长。
+    filters:
+      exclude_st: true
+      exclude_suspended: true
+      exclude_limit: true
+      exclude_new: true
+      min_bars: 120
+      boards: [主板]
+      price_min: 3
+      price_max: 300
+      avg_amount_20_min: 1.0
+      avg_amp_20_min: 2.0
+      avg_turnover_20_min: 0.5
+      mcap_min: 100
+      pe_ttm_min: 0
+      pe_ttm_max: 15
+      pb_min: 0
+      pb_max: 1.5
+      roe_ttm_min: 8
+      revenue_yoy_min: -5
+      net_profit_yoy_min: 0
+    score:
+      - {metric: pe_ttm, weight: 0.25, higher_is_better: false}
+      - {metric: pb, weight: 0.20, higher_is_better: false}
+      - {metric: roe_ttm, weight: 0.25}
+      - {metric: avg_amount_20, weight: 0.15}
+      - {metric: avg_amp_20, weight: 0.15}
+    top_n: 20
