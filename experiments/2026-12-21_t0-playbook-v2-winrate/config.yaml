@@ -1,0 +1,46 @@
+# T0 策略 v2（允许当日不操作 + 估值门槛）参数
+# 运行（仓库根目录；依赖上一轮 experiment 的 all_days.csv 与 per_stock/<code>/m5.csv）：
+#   .venv/bin/python scripts/t0_playbook_v2.py \
+#     --playbook-dir experiments/2026-12-21_t0-multistock-playbook \
+#     --out-dir experiments/2026-12-21_t0-playbook-v2-winrate --end 2026-12-21
+
+end: "2026-12-21"
+source_experiment: experiments/2026-12-21_t0-multistock-playbook
+universe: state/t0_focus_watchlist.csv       # 13 只主板重点股，顺序即优先级
+sample: {codes: 13, days: 21, stock_days: 273, window: ["2026-11-23", "2026-12-21"]}
+focus_window: ["2026-12-15", "2026-12-21"]   # 近 5 日，65 个股票日
+
+# 冻结的 v1 参数（本轮不改）
+params_v1:
+  gap_up: 0.005          # 高开阈值 +0.5%
+  gap_down: -0.005       # 低开阈值 -0.5%
+  stop_atr: 0.35         # A/C 止损 = 入场 - 0.35 * ATR14
+  target_atr_fix: 0.6    # 低开修复目标 = 昨收 + 0.6 * ATR14
+  short_stop_pct: 0.01   # 反T 止损 = 卖出价 * 1.01
+  short_entry: "10:00 收盘仍低于开盘价才卖（卖价取 10:00 收盘价）"
+  short_else: "10:00 仍在开盘价上方 -> 改挂区间正T"
+  time_exit: "15:00 收盘价（T0 不留隔夜）"
+  max_trades_per_stock_day: 1
+
+# 本轮新增的「允许不操作」门槛（均为盘前/开盘即可判定）
+gates_v2:
+  space_min_atr: 0.5     # 区间正T（平开日 + 高开续涨日）目标空间 < 0.5 ATR 当日不做
+  skip_short_after_fade: "前一日跌幅 > 2% 时，当日高开不做反T"
+  skip_c_on_drift: "全池前一日平均涨跌在 -0.5%~0 之间（阴跌）时，低开不做 C"
+  stock_gate_pe: 15      # 选股层：PE(TTM) <= 15 才做（静态估值，仅方向性）
+
+# 判定式
+space_atr: (sell_px - buy_px) / atr14
+buy_px: support_px - 0.03
+sell_px: resistance_px - 0.03
+
+cost:
+  fee_pct_per_trade: 0.12       # 双边成本折算（佣金 + 印花税 + 过户费），未计滑点
+  net_win_threshold_pct: 0.12   # 「净胜率」= 单笔收益 > 该值的占比
+
+files:
+  daily_source: experiments/2026-12-21_t0-multistock-playbook/all_days.csv
+  m5_source: experiments/2026-12-21_t0-multistock-playbook/per_stock/<code>/m5.csv
+  features: experiments/2026-12-21_t0-playbook-v2-winrate/all_days_v2.csv
+  trade_detail: experiments/2026-12-21_t0-playbook-v2-winrate/v2_trade_detail.csv
+  fundamentals: experiments/2026-12-21_t0-playbook-v2-winrate/fundamentals_snapshot.csv

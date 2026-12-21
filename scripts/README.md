@@ -142,6 +142,28 @@
 - 输出：`all_days.csv`（定稿参数下逐票逐日）、`scenario_summary.csv`（场景 × 规则）、`summary.json`（全量，含按日型/按股票）。
 - 示例：`experiments/2026-12-21_t0-multistock-playbook/`（13 只重点股定稿策略）。
 
+## T0 策略 v2（特征扫描 + 允许不操作）：t0_playbook_v2.py
+
+在 `t0_multi_review.py` 的产物（`all_days.csv` + `per_stock/<code>/m5.csv`）之上做二次分析，**不重跑分时模拟**，一次约 20 秒：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\t0_playbook_v2.py `
+  --playbook-dir experiments\2026-12-21_t0-multistock-playbook `
+  --out-dir experiments\2026-12-21_t0-playbook-v2-winrate --end 2026-12-21
+```
+
+- 特征：把「前一交易日」的日线状态（MA5/20/60 位置、5/10/20 日动量、ATR 分位、量能比、20 日区间位置、RSI、
+  池内平均涨跌与站上 MA20 比例）贴到每个股票日；另取腾讯快照的静态 PE/PB/市值（仅横截面，无历史序列）。
+- 单变量分档扫描（阈值先验给定，不按结果调）：低开 C / 平开 A / 高开 B 三个人群 × 16 个特征 → `feature_scan.csv`。
+- 规则变体：C 的 `exit10`（10:00 回落即平）、`conf10`（10:00 确认入场）、区间正T 空间门槛 0.3~0.8 ATR、
+  低开日 `ma20up` / `trend_ok` / `no_panic` / `gap_deep` / `pool_nomild`、高开日 `nofade`、C 目标 0.4/0.5/0.8 ATR、
+  以及按 PE ≤ 15 的子票池。
+- 指标口径：名义胜率 + **净胜率**（单笔 > 0.12% 成本的占比）+ 单票净收益（跨票池可比），并给亏损笔数、亏损合计、
+  最差单笔、最差单日、近 5 日窗口。
+- 输出：`variant_summary.csv`、`feature_scan.csv`、`all_days_v2.csv`、`v2_trade_detail.csv`、
+  `fundamentals_snapshot.csv`、`results.json`、`figures/`（4 张）。
+- 示例：`experiments/2026-12-21_t0-playbook-v2-winrate/`（胜率 64.3%→69.7%/77.1% 的两档方案）。
+
 ## 画图工具
 
 基础工具在 `plot_utils.py`：`setup_matplotlib()`（Agg 后端 + 中文字体）、`COLORS`（A 股红涨绿跌配色）、
