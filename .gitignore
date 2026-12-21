@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 .env
 scripts/tmp/
+
+# 全市场快照单份 30~50MB，默认不入库；需要离线复现时用
+#   .venv/bin/python scripts/t0_fetch.py --date <基准日>
+# 重建，或 git add -f 显式入库。体积策略见 data/README.md
+data/a_all_daily_*.csv
+data/a_all_daily_*.meta.json
+data/a_all_fundamental_*.csv
+data/a_all_fundamental_*.meta.json

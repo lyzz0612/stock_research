@@ -192,7 +192,12 @@
   `bands`（持有窗口底色）、`levels`（水平参考线）、`volume_notes`（成交量柱文字）、`notes` / `footnote`。
 - 输出统计可用 `--json`；完整示例见 `experiments/2026-12-21_603799-intraday-t0/`。
 
-## 临时脚本
+## 临时脚本与实验脚本
 
-一次性探索、调试用的脚本放 `scripts/tmp/`（该目录内容已被 `.gitignore` 忽略，不入库），可随时清理。
-需要长期保留的脚本移出 `tmp/`，按上面的正式脚本管理。
+- 一次性探索、调试用的脚本放 `scripts/tmp/`（该目录内容已被 `.gitignore` 忽略，不入库），可随时清理。
+- **实验专用、重跑后要能复现图表/结果的脚本放 `experiments/YYYY-MM-DD_xxx/scripts/` 并入库**
+  （例：`experiments/2026-12-21_t0-multistock-playbook/scripts/plot_t0_multi.py`）。
+  这类脚本的路径不能依赖 cwd，统一写成：
+  `ROOT = next(p for p in Path(__file__).resolve().parents if (p / "scripts").is_dir() and (p / "experiments").is_dir())`，
+  之后从仓库根目录直接 `python experiments/<...>/scripts/<脚本>.py` 即可复现。
+- 需要长期保留、跨实验复用的脚本移出 `tmp/`，按上面的正式脚本管理。

@@ -55,3 +55,4 @@
 - 明细表：`focus_days.csv`（5 日）、`per_day.csv`（21 日）
 - 图：`figures/603799_5d_t0_routed.png`（5 日分时 + 盘前支撑/阻力 + 日型分流买卖点）
 - 复用/新增脚本：`../../scripts/t0_intraday_review.py`（新增）、`../../scripts/tech_levels.py`、`../../scripts/plot_utils.py`
+- 本实验目录内脚本（入库，离线复现）：`scripts/plot_5d_t0.py`（画 5 日分时 + 买卖点），仓库根目录直接运行

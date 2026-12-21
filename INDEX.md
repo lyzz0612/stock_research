@@ -55,3 +55,4 @@
 | 2026-12-21 | 新增近 N 日分时 T0 复盘工具 `scripts/t0_intraday_review.py`；收录 603799 近 5 日 T0 复盘与日型分流方案实验报告（含 21 日扩展样本、`per_day.csv` / `focus_days.csv` / 5 日分时图）；日线缓存更新至 2026-12-21；`plot_utils.py` 中文字体补充 Linux Noto Sans CJK |
 | 2026-12-21 | 新增多股票 T0 汇总脚本 `scripts/t0_multi_review.py`（跨票汇总 + 规则变体 + 参数敏感性）；收录 13 只重点股 T0 定稿策略实验报告（含 `all_days.csv` / `scenario_summary.csv` / 4 张图 / 12-22 盘前三档位）；补齐 12 只重点股日线缓存（2025-09-01～2026-12-21） |
 | 2026-12-21 | 新增 T0 策略 v2 脚本 `scripts/t0_playbook_v2.py`（日线状态特征扫描 + 估值门槛 + 「允许不操作」变体）；收录 v2 实验报告（胜率 64.3%→69.7%/77.1%，含 `variant_summary.csv` / `feature_scan.csv` / `fundamentals_snapshot.csv` / 4 张图 / 12-22 空间检查表）；`scripts/README.md` 补该脚本用法 |
+| 2026-12-21 | 离线复现约定：`data/` 缓存默认入库（个股日线+5分钟线，全市场快照仍忽略，见 `data/README.md`）；实验专用复现脚本改放 `experiments/<实验>/scripts/` 并入库（`plot_t0_multi.py`、`build_results.py`、`plot_5d_t0.py` 已迁入）；同步更新 `AGENTS.md`、`scripts/README.md`、两份 spec 的产出说明 |

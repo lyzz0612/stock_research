@@ -72,3 +72,5 @@
 - 图：`figures/fig1_stock_return.png`、`fig2_daytype_heatmap.png`、`fig3_sensitivity.png`、`fig4_cum_path.png`
 - 脚本：新增 `../../scripts/t0_multi_review.py`；复用 `../../scripts/t0_intraday_review.py`、
   `../../scripts/tech_levels.py`、`../../scripts/plot_utils.py`
+- 本实验目录内脚本（入库，离线复现）：`scripts/plot_t0_multi.py`（生成 fig1~fig4）、
+  `scripts/build_results.py`（`summary.json` + `all_days.csv` → `results.json`），仓库根目录直接运行
