@@ -1,0 +1,877 @@
+{
+  "meta": {
+    "code": "000969",
+    "days": 21,
+    "fee_pct": 0.112,
+    "window": [
+      "2026-11-23",
+      "2026-12-21"
+    ]
+  },
+  "liquidity_000969": {
+    "avg_amount_yi": 3.2,
+    "avg_turnover_pct": 2.1,
+    "avg_amp_pct": 4.44
+  },
+  "liquidity_pool": [
+    {
+      "code": "000960",
+      "avg_amount_yi": 8.22,
+      "avg_turnover_pct": 2.38,
+      "avg_amp_pct": 4.82,
+      "group": "有色/金属"
+    },
+    {
+      "code": "000969",
+      "avg_amount_yi": 3.2,
+      "avg_turnover_pct": 2.1,
+      "avg_amp_pct": 4.44,
+      "group": "有色/金属"
+    },
+    {
+      "code": "002156",
+      "avg_amount_yi": 30.07,
+      "avg_turnover_pct": 4.69,
+      "avg_amp_pct": 5.01,
+      "group": "电子"
+    },
+    {
+      "code": "002241",
+      "avg_amount_yi": 19.31,
+      "avg_turnover_pct": 2.74,
+      "avg_amp_pct": 4.73,
+      "group": "电子"
+    },
+    {
+      "code": "002517",
+      "avg_amount_yi": 5.08,
+      "avg_turnover_pct": 1.88,
+      "avg_amp_pct": 3.57,
+      "group": "传媒"
+    },
+    {
+      "code": "002532",
+      "avg_amount_yi": 5.81,
+      "avg_turnover_pct": 1.4,
+      "avg_amp_pct": 2.95,
+      "group": "有色/金属"
+    },
+    {
+      "code": "002558",
+      "avg_amount_yi": 7.64,
+      "avg_turnover_pct": 2.14,
+      "avg_amp_pct": 3.64,
+      "group": "传媒"
+    },
+    {
+      "code": "600563",
+      "avg_amount_yi": 3.68,
+      "avg_turnover_pct": 1.46,
+      "avg_amp_pct": 3.34,
+      "group": "电子"
+    },
+    {
+      "code": "600711",
+      "avg_amount_yi": 5.55,
+      "avg_turnover_pct": 2.34,
+      "avg_amp_pct": 3.83,
+      "group": "有色/金属"
+    },
+    {
+      "code": "600988",
+      "avg_amount_yi": 18.04,
+      "avg_turnover_pct": 2.89,
+      "avg_amp_pct": 5.65,
+      "group": "有色/金属"
+    },
+    {
+      "code": "601168",
+      "avg_amount_yi": 10.7,
+      "avg_turnover_pct": 1.76,
+      "avg_amp_pct": 3.75,
+      "group": "有色/金属"
+    },
+    {
+      "code": "601233",
+      "avg_amount_yi": 5.81,
+      "avg_turnover_pct": 1.24,
+      "avg_amp_pct": 4.35,
+      "group": "化工"
+    },
+    {
+      "code": "603799",
+      "avg_amount_yi": 16.92,
+      "avg_turnover_pct": 2.74,
+      "avg_amp_pct": 4.05,
+      "group": "有色/金属"
+    }
+  ],
+  "per_rule": {
+    "A 区间正T": {
+      "trades": 11,
+      "win_pct": 54.5,
+      "net_win_pct": 54.5,
+      "mean_pct": 0.28,
+      "sum_pct": 3.03
+    },
+    "B 10:00确认反T": {
+      "trades": 5,
+      "win_pct": 60.0,
+      "net_win_pct": 60.0,
+      "mean_pct": 0.43,
+      "sum_pct": 2.17
+    },
+    "C 低开修复": {
+      "trades": 6,
+      "win_pct": 33.3,
+      "net_win_pct": 33.3,
+      "mean_pct": 0.21,
+      "sum_pct": 1.23
+    },
+    "D VWAP偏离": {
+      "trades": 19,
+      "win_pct": 57.9,
+      "net_win_pct": 57.9,
+      "mean_pct": 0.12,
+      "sum_pct": 2.37
+    },
+    "v1 定稿": {
+      "trades": 14,
+      "win_pct": 42.9,
+      "net_win_pct": 42.9,
+      "mean_pct": 0.08,
+      "sum_pct": 1.12
+    }
+  },
+  "candidates": [
+    {
+      "variant": "S0 v1 定稿",
+      "trades": 14,
+      "win_pct": 42.9,
+      "net_win_pct": 42.9,
+      "mean_pct": 0.08,
+      "net_sum_pct": -0.45
+    },
+    {
+      "variant": "S1 只做高开反T",
+      "trades": 5,
+      "win_pct": 60.0,
+      "net_win_pct": 60.0,
+      "mean_pct": 0.43,
+      "net_sum_pct": 1.61
+    },
+    {
+      "variant": "S2 低开改做区间A",
+      "trades": 14,
+      "win_pct": 50.0,
+      "net_win_pct": 50.0,
+      "mean_pct": 0.19,
+      "net_sum_pct": 1.14
+    },
+    {
+      "variant": "S3 低开C需站上VWAP",
+      "trades": 14,
+      "win_pct": 42.9,
+      "net_win_pct": 42.9,
+      "mean_pct": 0.08,
+      "net_sum_pct": -0.45
+    },
+    {
+      "variant": "S4 只在|缺口|>=1.5%做",
+      "trades": 3,
+      "win_pct": 66.7,
+      "net_win_pct": 66.7,
+      "mean_pct": 1.16,
+      "net_sum_pct": 3.13
+    },
+    {
+      "variant": "S5 v2-A（现行）",
+      "trades": 9,
+      "win_pct": 33.3,
+      "net_win_pct": 33.3,
+      "mean_pct": 0.32,
+      "net_sum_pct": 1.83
+    },
+    {
+      "variant": "S6 剔除该票",
+      "trades": 0,
+      "win_pct": null,
+      "net_win_pct": null,
+      "mean_pct": null,
+      "net_sum_pct": 0.0
+    }
+  ],
+  "pool_intraday": [
+    {
+      "code": "000960",
+      "name": "锡业股份",
+      "vwap_above_pct": 57.1,
+      "open30_vol_pct": 27.1,
+      "tail30_ret": 0.06,
+      "close_vs_open_pct": 0.24
+    },
+    {
+      "code": "000969",
+      "name": "安泰科技",
+      "vwap_above_pct": 57.0,
+      "open30_vol_pct": 28.8,
+      "tail30_ret": -0.04,
+      "close_vs_open_pct": 0.57
+    },
+    {
+      "code": "002156",
+      "name": "通富微电",
+      "vwap_above_pct": 54.5,
+      "open30_vol_pct": 28.5,
+      "tail30_ret": -0.29,
+      "close_vs_open_pct": 0.33
+    },
+    {
+      "code": "002241",
+      "name": "歌尔股份",
+      "vwap_above_pct": 61.2,
+      "open30_vol_pct": 26.8,
+      "tail30_ret": -0.02,
+      "close_vs_open_pct": 0.78
+    },
+    {
+      "code": "002517",
+      "name": "恺英网络",
+      "vwap_above_pct": 56.5,
+      "open30_vol_pct": 24.5,
+      "tail30_ret": 0.1,
+      "close_vs_open_pct": 0.98
+    },
+    {
+      "code": "002532",
+      "name": "天山铝业",
+      "vwap_above_pct": 59.2,
+      "open30_vol_pct": 23.0,
+      "tail30_ret": 0.05,
+      "close_vs_open_pct": 0.44
+    },
+    {
+      "code": "002558",
+      "name": "巨人网络",
+      "vwap_above_pct": 52.2,
+      "open30_vol_pct": 25.3,
+      "tail30_ret": 0.04,
+      "close_vs_open_pct": 0.6
+    },
+    {
+      "code": "600563",
+      "name": "法拉电子",
+      "vwap_above_pct": 52.2,
+      "open30_vol_pct": 21.1,
+      "tail30_ret": -0.08,
+      "close_vs_open_pct": 0.6
+    },
+    {
+      "code": "600711",
+      "name": "盛屯矿业",
+      "vwap_above_pct": 58.5,
+      "open30_vol_pct": 25.8,
+      "tail30_ret": -0.05,
+      "close_vs_open_pct": 0.71
+    },
+    {
+      "code": "600988",
+      "name": "赤峰黄金",
+      "vwap_above_pct": 65.1,
+      "open30_vol_pct": 30.9,
+      "tail30_ret": -0.08,
+      "close_vs_open_pct": 0.1
+    },
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "vwap_above_pct": 61.1,
+      "open30_vol_pct": 25.7,
+      "tail30_ret": 0.16,
+      "close_vs_open_pct": 0.57
+    },
+    {
+      "code": "601233",
+      "name": "桐昆股份",
+      "vwap_above_pct": 56.0,
+      "open30_vol_pct": 26.0,
+      "tail30_ret": -0.12,
+      "close_vs_open_pct": -0.02
+    },
+    {
+      "code": "603799",
+      "name": "华友钴业",
+      "vwap_above_pct": 54.9,
+      "open30_vol_pct": 29.6,
+      "tail30_ret": 0.04,
+      "close_vs_open_pct": 0.62
+    }
+  ],
+  "c_stop_profile": [
+    {
+      "code": "000960",
+      "name": "锡业股份",
+      "c_trades": 6,
+      "stop_dist_pct": 0.78,
+      "atr_pct": 5.75,
+      "stop_over_atr": 0.135
+    },
+    {
+      "code": "000969",
+      "name": "安泰科技",
+      "c_trades": 6,
+      "stop_dist_pct": 0.91,
+      "atr_pct": 4.34,
+      "stop_over_atr": 0.21
+    },
+    {
+      "code": "002156",
+      "name": "通富微电",
+      "c_trades": 8,
+      "stop_dist_pct": 0.59,
+      "atr_pct": 6.59,
+      "stop_over_atr": 0.09
+    },
+    {
+      "code": "002241",
+      "name": "歌尔股份",
+      "c_trades": 11,
+      "stop_dist_pct": 0.73,
+      "atr_pct": 5.01,
+      "stop_over_atr": 0.145
+    },
+    {
+      "code": "002517",
+      "name": "恺英网络",
+      "c_trades": 8,
+      "stop_dist_pct": 0.73,
+      "atr_pct": 4.45,
+      "stop_over_atr": 0.163
+    },
+    {
+      "code": "002532",
+      "name": "天山铝业",
+      "c_trades": 7,
+      "stop_dist_pct": 0.88,
+      "atr_pct": 3.64,
+      "stop_over_atr": 0.243
+    },
+    {
+      "code": "002558",
+      "name": "巨人网络",
+      "c_trades": 6,
+      "stop_dist_pct": 0.42,
+      "atr_pct": 4.46,
+      "stop_over_atr": 0.094
+    },
+    {
+      "code": "600563",
+      "name": "法拉电子",
+      "c_trades": 5,
+      "stop_dist_pct": 0.49,
+      "atr_pct": 3.95,
+      "stop_over_atr": 0.124
+    },
+    {
+      "code": "600711",
+      "name": "盛屯矿业",
+      "c_trades": 7,
+      "stop_dist_pct": 1.18,
+      "atr_pct": 4.7,
+      "stop_over_atr": 0.251
+    },
+    {
+      "code": "600988",
+      "name": "赤峰黄金",
+      "c_trades": 7,
+      "stop_dist_pct": 1.44,
+      "atr_pct": 6.25,
+      "stop_over_atr": 0.23
+    },
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "c_trades": 8,
+      "stop_dist_pct": 1.08,
+      "atr_pct": 4.96,
+      "stop_over_atr": 0.217
+    },
+    {
+      "code": "601233",
+      "name": "桐昆股份",
+      "c_trades": 5,
+      "stop_dist_pct": 1.01,
+      "atr_pct": 4.99,
+      "stop_over_atr": 0.202
+    },
+    {
+      "code": "603799",
+      "name": "华友钴业",
+      "c_trades": 6,
+      "stop_dist_pct": 0.91,
+      "atr_pct": 4.37,
+      "stop_over_atr": 0.208
+    }
+  ],
+  "c_second_dip": {
+    "trades": 6,
+    "mae_gt_stop_and_mfe_gt_1pct": 1,
+    "stop_pct": 1.53
+  },
+  "pool_base": {
+    "trades": 119,
+    "net_win_pct": 68.1,
+    "net_sum_pct": 119.5
+  },
+  "market_bins": {
+    "idx_gap": [
+      {
+        "bin": "[-99,-1.0)",
+        "trades": 0,
+        "net_win_pct": null,
+        "mean_pct": null,
+        "sum_pct": null
+      },
+      {
+        "bin": "[-1.0,-0.5)",
+        "trades": 46,
+        "net_win_pct": 63.0,
+        "mean_pct": 1.34,
+        "sum_pct": 61.48
+      },
+      {
+        "bin": "[-0.5,0.0)",
+        "trades": 31,
+        "net_win_pct": 71.0,
+        "mean_pct": 1.18,
+        "sum_pct": 36.47
+      },
+      {
+        "bin": "[0.0,0.5)",
+        "trades": 25,
+        "net_win_pct": 68.0,
+        "mean_pct": 0.6,
+        "sum_pct": 15.04
+      },
+      {
+        "bin": "[0.5,1.0)",
+        "trades": 17,
+        "net_win_pct": 76.5,
+        "mean_pct": 1.17,
+        "sum_pct": 19.84
+      },
+      {
+        "bin": "[1.0,99)",
+        "trades": 0,
+        "net_win_pct": null,
+        "mean_pct": null,
+        "sum_pct": null
+      }
+    ],
+    "idx_ret1": [
+      {
+        "bin": "[-99,-1.5)",
+        "trades": 11,
+        "net_win_pct": 27.3,
+        "mean_pct": -0.19,
+        "sum_pct": -2.13
+      },
+      {
+        "bin": "[-1.5,-0.5)",
+        "trades": 31,
+        "net_win_pct": 74.2,
+        "mean_pct": 1.15,
+        "sum_pct": 35.63
+      },
+      {
+        "bin": "[-0.5,0.5)",
+        "trades": 70,
+        "net_win_pct": 72.9,
+        "mean_pct": 1.35,
+        "sum_pct": 94.79
+      },
+      {
+        "bin": "[0.5,1.5)",
+        "trades": 0,
+        "net_win_pct": null,
+        "mean_pct": null,
+        "sum_pct": null
+      },
+      {
+        "bin": "[1.5,99)",
+        "trades": 7,
+        "net_win_pct": 57.1,
+        "mean_pct": 0.65,
+        "sum_pct": 4.54
+      }
+    ],
+    "idx_mom5": [
+      {
+        "bin": "[-99,-2.0)",
+        "trades": 20,
+        "net_win_pct": 45.0,
+        "mean_pct": 0.64,
+        "sum_pct": 12.7
+      },
+      {
+        "bin": "[-2.0,0.0)",
+        "trades": 57,
+        "net_win_pct": 75.4,
+        "mean_pct": 1.32,
+        "sum_pct": 74.99
+      },
+      {
+        "bin": "[0.0,2.0)",
+        "trades": 21,
+        "net_win_pct": 76.2,
+        "mean_pct": 1.04,
+        "sum_pct": 21.9
+      },
+      {
+        "bin": "[2.0,99)",
+        "trades": 21,
+        "net_win_pct": 61.9,
+        "mean_pct": 1.11,
+        "sum_pct": 23.24
+      }
+    ],
+    "sec_gap(有色)": [
+      {
+        "bin": "[-99,-1.0)",
+        "trades": 19,
+        "net_win_pct": 68.4,
+        "mean_pct": 1.07,
+        "sum_pct": 20.41
+      },
+      {
+        "bin": "[-1.0,-0.5)",
+        "trades": 9,
+        "net_win_pct": 88.9,
+        "mean_pct": 0.77,
+        "sum_pct": 6.97
+      },
+      {
+        "bin": "[-0.5,0.0)",
+        "trades": 0,
+        "net_win_pct": null,
+        "mean_pct": null,
+        "sum_pct": null
+      },
+      {
+        "bin": "[0.0,0.5)",
+        "trades": 16,
+        "net_win_pct": 56.2,
+        "mean_pct": 0.63,
+        "sum_pct": 10.1
+      },
+      {
+        "bin": "[0.5,1.0)",
+        "trades": 10,
+        "net_win_pct": 90.0,
+        "mean_pct": 1.18,
+        "sum_pct": 11.84
+      },
+      {
+        "bin": "[1.0,99)",
+        "trades": 6,
+        "net_win_pct": 66.7,
+        "mean_pct": 1.24,
+        "sum_pct": 7.44
+      }
+    ],
+    "sec_mom5(有色)": [
+      {
+        "bin": "[-99,-3.0)",
+        "trades": 17,
+        "net_win_pct": 52.9,
+        "mean_pct": 0.68,
+        "sum_pct": 11.56
+      },
+      {
+        "bin": "[-3.0,0.0)",
+        "trades": 19,
+        "net_win_pct": 84.2,
+        "mean_pct": 0.96,
+        "sum_pct": 18.23
+      },
+      {
+        "bin": "[0.0,3.0)",
+        "trades": 12,
+        "net_win_pct": 75.0,
+        "mean_pct": 0.7,
+        "sum_pct": 8.37
+      },
+      {
+        "bin": "[3.0,99)",
+        "trades": 12,
+        "net_win_pct": 75.0,
+        "mean_pct": 1.55,
+        "sum_pct": 18.6
+      }
+    ],
+    "rel20(有色)": [
+      {
+        "bin": "[-99,-8.0)",
+        "trades": 6,
+        "net_win_pct": 83.3,
+        "mean_pct": 1.54,
+        "sum_pct": 9.26
+      },
+      {
+        "bin": "[-8.0,-3.0)",
+        "trades": 9,
+        "net_win_pct": 77.8,
+        "mean_pct": 1.52,
+        "sum_pct": 13.64
+      },
+      {
+        "bin": "[-3.0,3.0)",
+        "trades": 19,
+        "net_win_pct": 68.4,
+        "mean_pct": 0.54,
+        "sum_pct": 10.2
+      },
+      {
+        "bin": "[3.0,8.0)",
+        "trades": 9,
+        "net_win_pct": 66.7,
+        "mean_pct": 0.81,
+        "sum_pct": 7.31
+      },
+      {
+        "bin": "[8.0,99)",
+        "trades": 17,
+        "net_win_pct": 70.6,
+        "mean_pct": 0.96,
+        "sum_pct": 16.35
+      }
+    ]
+  },
+  "market_filters": [
+    {
+      "variant": "F0 无过滤（v2-A）",
+      "trades": 119,
+      "net_win_pct": 68.1,
+      "mean_pct": 1.12,
+      "net_sum_pct": 119.5
+    },
+    {
+      "variant": "F1 大盘缺口<=-0.5% 不做低开C",
+      "trades": 77,
+      "net_win_pct": 71.4,
+      "mean_pct": 0.98,
+      "net_sum_pct": 66.54
+    },
+    {
+      "variant": "F2 大盘前日跌<=-1% 不做低开C",
+      "trades": 107,
+      "net_win_pct": 72.9,
+      "mean_pct": 1.26,
+      "net_sum_pct": 123.33
+    },
+    {
+      "variant": "F3 大盘5日动量<=-2% 不做低开C",
+      "trades": 100,
+      "net_win_pct": 72.0,
+      "mean_pct": 1.2,
+      "net_sum_pct": 108.99
+    },
+    {
+      "variant": "F4 板块缺口<=-0.5% 不做低开C(有色)",
+      "trades": 91,
+      "net_win_pct": 65.9,
+      "mean_pct": 1.16,
+      "net_sum_pct": 95.26
+    },
+    {
+      "variant": "F5 板块5日动量<=-3% 不做低开C(有色)",
+      "trades": 111,
+      "net_win_pct": 70.3,
+      "mean_pct": 1.19,
+      "net_sum_pct": 119.29
+    }
+  ],
+  "integration": [
+    {
+      "variant": "整合A：不加例外（v2-A）",
+      "trades": 119,
+      "net_win_pct": 68.1,
+      "mean_pct": 1.12,
+      "net_sum_pct": 119.5,
+      "per_stock_net_pct": 9.19
+    },
+    {
+      "variant": "整合B：000969 只做高开反T",
+      "trades": 115,
+      "net_win_pct": 70.4,
+      "mean_pct": 1.15,
+      "net_sum_pct": 119.28,
+      "per_stock_net_pct": 9.18
+    },
+    {
+      "variant": "整合C：000969 剔除",
+      "trades": 110,
+      "net_win_pct": 70.9,
+      "mean_pct": 1.18,
+      "net_sum_pct": 117.67,
+      "per_stock_net_pct": 9.05
+    }
+  ],
+  "combos": [
+    {
+      "variant": "G0 v2-A",
+      "trades": 119,
+      "net_win_pct": 68.1,
+      "mean_pct": 1.12,
+      "net_sum_pct": 119.5,
+      "per_stock_net_pct": 9.19,
+      "worst_day_pct": -2.13
+    },
+    {
+      "variant": "G1 = 000969 只做高开反T",
+      "trades": 115,
+      "net_win_pct": 70.4,
+      "mean_pct": 1.15,
+      "net_sum_pct": 119.28,
+      "per_stock_net_pct": 9.18,
+      "worst_day_pct": -1.17
+    },
+    {
+      "variant": "G2 = G1 + 大盘前日跌≤-1% 不做低开C",
+      "trades": 104,
+      "net_win_pct": 75.0,
+      "mean_pct": 1.29,
+      "net_sum_pct": 122.03,
+      "per_stock_net_pct": 9.39,
+      "worst_day_pct": -0.04
+    },
+    {
+      "variant": "G3 = G1 + 板块5日动量≤-3% 不做低开C",
+      "trades": 109,
+      "net_win_pct": 71.6,
+      "mean_pct": 1.19,
+      "net_sum_pct": 117.43,
+      "per_stock_net_pct": 9.03,
+      "worst_day_pct": -4.0
+    },
+    {
+      "variant": "G4 = G1 + F2 + F5",
+      "trades": 103,
+      "net_win_pct": 75.7,
+      "mean_pct": 1.3,
+      "net_sum_pct": 122.45,
+      "per_stock_net_pct": 9.42,
+      "worst_day_pct": -0.04
+    }
+  ],
+  "dropped_by_f2": [
+    {
+      "code": "603799",
+      "name": "华友钴业",
+      "date": "2026-11-25",
+      "gap_pct": -1.9,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -1.29
+    },
+    {
+      "code": "601168",
+      "name": "西部矿业",
+      "date": "2026-11-25",
+      "gap_pct": -3.76,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": 1.51
+    },
+    {
+      "code": "000960",
+      "name": "锡业股份",
+      "date": "2026-11-25",
+      "gap_pct": -3.6,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -0.79
+    },
+    {
+      "code": "000969",
+      "name": "安泰科技",
+      "date": "2026-11-25",
+      "gap_pct": -1.1,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -0.96
+    },
+    {
+      "code": "002156",
+      "name": "通富微电",
+      "date": "2026-11-25",
+      "gap_pct": -3.33,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -0.6
+    },
+    {
+      "code": "002241",
+      "name": "歌尔股份",
+      "date": "2026-11-25",
+      "gap_pct": -0.96,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -1.15
+    },
+    {
+      "code": "002517",
+      "name": "恺英网络",
+      "date": "2026-11-25",
+      "gap_pct": -0.67,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -0.9
+    },
+    {
+      "code": "002517",
+      "name": "恺英网络",
+      "date": "2026-12-04",
+      "gap_pct": -0.62,
+      "idx_ret1": -1.24,
+      "sec_ret1": -4.13,
+      "ret": -0.35
+    },
+    {
+      "code": "002558",
+      "name": "巨人网络",
+      "date": "2026-11-25",
+      "gap_pct": -1.33,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -0.34
+    },
+    {
+      "code": "600711",
+      "name": "盛屯矿业",
+      "date": "2026-11-25",
+      "gap_pct": -2.51,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": 1.0
+    },
+    {
+      "code": "600988",
+      "name": "赤峰黄金",
+      "date": "2026-11-25",
+      "gap_pct": -2.17,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": 2.4
+    },
+    {
+      "code": "601233",
+      "name": "桐昆股份",
+      "date": "2026-11-25",
+      "gap_pct": -1.05,
+      "idx_ret1": -2.03,
+      "sec_ret1": -2.59,
+      "ret": -1.01
+    }
+  ]
+}
