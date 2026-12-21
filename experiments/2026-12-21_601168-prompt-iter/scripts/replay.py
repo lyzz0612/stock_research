@@ -232,11 +232,15 @@ def simulate(decisions_path: Path) -> dict:
 
 
 def main() -> None:
+    global CODE, M5
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["briefs", "simulate"])
     ap.add_argument("--out", default="/tmp/601168_briefs")
     ap.add_argument("--decisions", default="")
+    ap.add_argument("--code", default=CODE, help="标的代码，如 002156（跨票迁移回放）")
     a = ap.parse_args()
+    CODE = str(a.code).zfill(6)
+    M5 = ROOT / "experiments/2026-12-21_t0-multistock-playbook/per_stock" / CODE / "m5.csv"
     if a.cmd == "briefs":
         make_briefs(Path(a.out))
     else:
