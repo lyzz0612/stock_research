@@ -285,3 +285,17 @@ bash scripts/bootstrap_env.sh
 - 想要长窗口 5 分钟，只能每天 `--refresh` 滚动累积（过去的拿不回来）。
 - 其他渠道现状：腾讯 5 分钟最多 640 根（13 天）且不支持按日期回溯；同花顺分钟线只给最近 140 根；
   东财/巨潮/网易/雪球在本环境不可达；yfinance 被限流。
+
+## t0_forecast.py｜盘前 / 收盘后的概率预测
+
+给定条件查历史频率，回答「值不值得为某个机会提前建仓」「今天午后还会不会延续」。
+
+```bash
+python scripts/t0_forecast.py                    # 盘前：用昨日收盘预测今日缺口
+python scripts/t0_forecast.py --date 2026-12-23  # 盘中/收盘后：实时价预测尾盘+明日缺口
+python scripts/t0_forecast.py --no-live          # 无网络
+```
+
+- 次日缺口：单票 1 年日线，条件 = 今日涨幅档（±1%/±3%），输出高开 ≥1.2%、低开 ≤−1.25% 的概率。
+- 当日尾盘：21 天 × 13 只 5 分钟（273 股票日），条件 = 10:00 相对开盘位置档，输出之后到收盘的均值与涨跌概率。
+- 输出 `experiments/2026-12-22_forecast-tool/forecast_<date>.csv`；方法与非单调规律见 `docs/premarket-probability-forecast.md`。
