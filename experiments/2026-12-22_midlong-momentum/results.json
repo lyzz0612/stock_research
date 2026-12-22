@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "window": [
+      "2022-09-14",
+      "2026-12-22"
+    ],
+    "stocks": 297,
+    "freq": "M",
+    "top": 20,
+    "fee_pct": 0.11199999999999999,
+    "stop_ma120": false
+  },
+  "benchmark": {
+    "name": "池内等权",
+    "total_return_pct": 50.93,
+    "annual_pct": 10.12,
+    "max_drawdown_pct": -28.77
+  },
+  "results": [
+    {
+      "factor": "REV20",
+      "freq": "M",
+      "top": 20,
+      "stop_ma120": false,
+      "total_return_pct": 84.97,
+      "annual_pct": 17.97,
+      "max_drawdown_pct": -31.9,
+      "sharpe": 0.72,
+      "periods": 45,
+      "win_rate_pct": 51.1,
+      "worst_period_pct": -16.57,
+      "best_period_pct": 32.05,
+      "avg_turnover": 0.924,
+      "yearly_pct": {
+        "2023": 2.41,
+        "2024": 1.01,
+        "2025": 41.77,
+        "2026": 26.13
+      },
+      "days": 903
+    },
+    {
+      "factor": "M20",
+      "freq": "M",
+      "top": 20,
+      "stop_ma120": false,
+      "total_return_pct": -46.26,
+      "annual_pct": -15.37,
+      "max_drawdown_pct": -64.41,
+      "sharpe": -0.35,
+      "periods": 45,
+      "win_rate_pct": 53.3,
+      "worst_period_pct": -46.83,
+      "best_period_pct": 27.52,
+      "avg_turnover": 0.874,
+      "yearly_pct": {
+        "2023": 1.52,
+        "2024": -32.63,
+        "2025": 30.7,
+        "2026": -39.87
+      },
+      "days": 903
+    },
+    {
+      "factor": "LV",
+      "freq": "M",
+      "top": 20,
+      "stop_ma120": false,
+      "total_return_pct": 13.92,
+      "annual_pct": 3.57,
+      "max_drawdown_pct": -18.28,
+      "sharpe": 0.31,
+      "periods": 45,
+      "win_rate_pct": 51.1,
+      "worst_period_pct": -10.25,
+      "best_period_pct": 18.21,
+      "avg_turnover": 0.289,
+      "yearly_pct": {
+        "2023": 0.97,
+        "2024": 7.35,
+        "2025": 5.39,
+        "2026": -0.27
+      },
+      "days": 903
+    },
+    {
+      "factor": "T60",
+      "freq": "M",
+      "top": 20,
+      "stop_ma120": false,
+      "total_return_pct": -7.55,
+      "annual_pct": -2.09,
+      "max_drawdown_pct": -47.47,
+      "sharpe": 0.1,
+      "periods": 45,
+      "win_rate_pct": 51.1,
+      "worst_period_pct": -45.3,
+      "best_period_pct": 27.51,
+      "avg_turnover": 0.585,
+      "yearly_pct": {
+        "2023": -2.05,
+        "2024": -25.14,
+        "2025": 36.72,
+        "2026": -7.78
+      },
+      "days": 903
+    }
+  ]
+}

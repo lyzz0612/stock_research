@@ -1,0 +1,10 @@
+{
+  "source": "tencent fqkline",
+  "symbol": "sz000425",
+  "freq": "daily",
+  "adjust": "qfq",
+  "start": "2024-05-07",
+  "end": "2026-12-21",
+  "rows": 640,
+  "fetched_at": "2026-12-22 19:30:25"
+}

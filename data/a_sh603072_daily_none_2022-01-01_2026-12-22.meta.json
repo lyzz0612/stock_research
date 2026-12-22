@@ -1,0 +1,10 @@
+{
+  "source": "sina getKLineData scale=240",
+  "symbol": "sh603072",
+  "freq": "daily",
+  "adjust": "none",
+  "start": "2025-01-03",
+  "end": "2026-12-22",
+  "rows": 477,
+  "fetched_at": "2026-12-22 19:35:37"
+}
