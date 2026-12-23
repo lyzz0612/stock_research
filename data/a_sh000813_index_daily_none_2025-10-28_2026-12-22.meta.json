@@ -1,0 +1,19 @@
+{
+  "source": "腾讯 ifzq / 新浪 K线",
+  "market": "a",
+  "symbol": "sh000813",
+  "freq": "index_daily",
+  "adjust": "none",
+  "start": "2025-10-28",
+  "end": "2026-12-22",
+  "rows": 320,
+  "columns": [
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "fetched_at": "2026-12-23T09:22:00+08:00"
+}

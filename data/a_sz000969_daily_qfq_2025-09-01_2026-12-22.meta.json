@@ -1,0 +1,21 @@
+{
+  "source": "akshare.stock_zh_a_hist_tx",
+  "market": "a",
+  "symbol": "sz000969",
+  "freq": "daily",
+  "adjust": "qfq",
+  "start": "2025-09-01",
+  "end": "2026-12-22",
+  "rows": 317,
+  "columns": [
+    "date",
+    "open",
+    "close",
+    "high",
+    "low",
+    "volume",
+    "turnover",
+    "amount"
+  ],
+  "fetched_at": "2026-12-23T09:21:29+08:00"
+}

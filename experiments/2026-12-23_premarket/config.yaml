@@ -1,0 +1,34 @@
+trade_date: 2026-12-23
+data_end: 2026-12-22
+opening_snapshot: 2026-12-23 09:25
+watchlist: state/t0_focus_watchlist.csv
+positions: state/positions.csv
+daily_adjust: qfq
+max_orders: 2
+fee_pct: 0.112
+slippage: false
+rules:
+  flat_gap_abs_pct: 0.5
+  flat_min_space_atr: 0.5
+  low_gap_pct: [-3.0, -1.25]
+  low_gap_pct_002156: [-3.0, -1.5]
+  low_target_atr: 0.6
+  high_gap_pct: [0.8, 2.5]
+  high_confirm_drop_pct: 0.3
+  high_stop_pct: 3.0
+  low_confirm: 09:35~10:00 五分钟收盘收回开盘价
+  no_intraday_gap_reclassification: true
+opening_0925:
+  603799: 33.69
+  601168: 25.70
+  000960: 20.90
+  000969: 15.70
+  002156: 40.25
+  002241: 23.28
+  002517: 15.79
+  002532: 10.33
+  002558: 18.87
+  600563: 112.50
+  600711: 7.89
+  600988: 34.92
+  601233: 19.88
