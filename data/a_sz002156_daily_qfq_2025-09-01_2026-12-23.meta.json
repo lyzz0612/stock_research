@@ -1,0 +1,24 @@
+{
+  "market": "a",
+  "symbol": "sz002156",
+  "freq": "daily",
+  "adjust": "qfq",
+  "start": "2025-09-01",
+  "end": "2026-12-23",
+  "rows": 318,
+  "source": "tencent.ifzq.gtimg.cn/appstock/app/fqkline/get (day, qfq)",
+  "columns": [
+    "date",
+    "open",
+    "close",
+    "high",
+    "low",
+    "volume",
+    "turnover",
+    "amount"
+  ],
+  "fetched_at": "2026-12-24T09:30:09+08:00",
+  "note": "volume 已由手换算为股；turnover/amount 腾讯日线不提供，留空",
+  "last_date": "2026-12-23",
+  "last_close": 38.74
+}

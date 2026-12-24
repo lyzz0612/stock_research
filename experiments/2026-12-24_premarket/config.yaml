@@ -1,0 +1,20 @@
+trade_date: 2026-12-24
+data_end: 2026-12-23
+snapshot: 2026-12-24 09:30:45
+watchlist: state/t0_focus_watchlist.csv
+positions: state/positions.csv
+daily_adjust: qfq
+daily_source: tencent fqkline day qfq 320
+max_orders: 1
+fee_pct: 0.112
+slippage: false
+rules:
+  gap_pct: 0.5
+  min_space_atr: 0.5
+  stop_atr: 0.35
+  low_open_target_atr: 0.6
+  high_open_confirm_drop_pct: 0.3
+  per_stock_max_trades: 1
+  close_before: "15:00"
+  exceptions:
+    "000969": 只做高开反T（低开 C 胜率仅 33%）
