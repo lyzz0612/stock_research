@@ -1,0 +1,29 @@
+{
+  "asof": "2026-12-24T13:44:05+08:00",
+  "source_updated": "2026-12-24T13:43:28+08:00",
+  "market": "all",
+  "stock_count": 5578,
+  "advance": 2752,
+  "decline": 2587,
+  "flat": 234,
+  "breadth_pct": 49.4,
+  "up": 2758,
+  "down": 2568,
+  "flat_quote": 252,
+  "limit_up": 58,
+  "limit_down": 22,
+  "advance_pct_quote": 49.4,
+  "turnover_yi": 9219.0,
+  "turnover_prev_yi": 13190.0,
+  "turnover_chg_pct": -30.1,
+  "top10pct_turnover_share_pct": 59.9,
+  "median_day_pct": 0,
+  "equal_weight_pct": 0.35,
+  "index_pct": {
+    "all": 0.14,
+    "sse": -0.13,
+    "szse": 0.37,
+    "hs300": -0.29
+  },
+  "cap_vs_equal_gap": -0.21
+}

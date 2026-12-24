@@ -194,6 +194,27 @@
   `experiments/2026-12-21_000969-diagnosis-and-market-filter/`。
 - 渠道可用性：腾讯 ifzq ✓、新浪 ✓、腾讯实时 ✓；中证官网、东财 `push2*`、akshare `*_em` 在本环境不可用（已写入模块注释）。
 
+## 全市场宽度：market_breadth.py
+
+用 dpyt.org（大盘云图，原始数据来自东方财富/腾讯）的公开 API 取全市场 5,500+ 只的涨跌幅与成交额，
+替代原来「13 只池内宽度」的小样本口径。
+
+```powershell
+python3 scripts/market_breadth.py            # 文本摘要
+python3 scripts/market_breadth.py --save     # 另存 data/breadth_YYYY-MM-DD_HHMM.json
+python3 scripts/market_breadth.py --json     # 机器可读
+```
+
+- 接口：`/api/heatmap/overview?period=day`（指数与分布）、`...&section=distribution`（涨跌家数）、
+  `...&section=turnover`（成交额与环比）、`/api/heatmap/quotes?period=day&market=all`（全市场逐票）。
+- 输出：宽度、涨停/跌停家数、中位涨跌、等权涨跌、成交额与环比、前 10% 股票成交额占比、
+  市值加权与等权之差（大小盘分化）。
+- **只有涨跌幅和成交额，没有主力/大单净流入**；"资金流"只能用成交额与涨跌方向做代理，
+  不能替代龙虎榜或主力净额。`period` 仅 `day` / `year` 可用，接口不提供行业字段
+  （申万分组只在前端渲染）。
+- 用途：盘前/盘中/收盘三点采样，与 `market_context.py` 的池内宽度互相校验；
+  今天（12-24 13:44）全市场宽度 49.4%，而 13 只重点股开盘宽度 92.3%，小样本失真明显。
+
 ## T0 条件单：t0_orders.py
 
 把定稿规则翻译成「今天照抄就能挂」的价格，并按每日笔数上限给出执行顺序（面向兼职操作）。
