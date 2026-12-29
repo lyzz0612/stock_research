@@ -1,0 +1,19 @@
+{
+  "source": "新浪内盘期货",
+  "market": "fut",
+  "symbol": "CU0",
+  "freq": "daily",
+  "adjust": "none",
+  "start": "2026-10-11",
+  "end": "2026-12-30",
+  "rows": 5349,
+  "columns": [
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "fetched_at": "2026-12-30T07:08:38+08:00"
+}
