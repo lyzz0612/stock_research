@@ -1,0 +1,24 @@
+{
+  "source": "tencent.proxy.finance.qq.com ifzqgtimg newfqkline (qfq)",
+  "market": "a",
+  "symbol": "pool13",
+  "freq": "daily",
+  "adjust": "qfq",
+  "start": "2025-09-01",
+  "end": "2026-12-29",
+  "note": "13 只 T0 重点关注股合并快照",
+  "rows": 4184,
+  "columns": [
+    "symbol",
+    "code",
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "turnover",
+    "amount"
+  ],
+  "fetched_at": "2026-12-30T07:10:42+08:00"
+}
