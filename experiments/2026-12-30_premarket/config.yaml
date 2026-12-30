@@ -1,6 +1,6 @@
 trade_date: 2026-12-30
 data_end: 2026-12-29
-snapshot: null            # 盘前 07:10，无当日开盘快照
+snapshot: 2026-12-30 09:37:39     # 盘前 07:10 出档位，09:37 实时复核
 watchlist: state/t0_focus_watchlist.csv
 positions: state/positions.csv      # 12-23 收盘口径，滚动到 12-29 重算
 daily_adjust: qfq
