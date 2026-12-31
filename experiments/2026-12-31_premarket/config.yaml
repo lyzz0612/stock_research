@@ -1,0 +1,30 @@
+trade_date: 2026-12-31
+data_end: 2026-12-30
+snapshot: 2026-12-31 09:38:12
+watchlist: state/t0_focus_watchlist.csv
+positions: state/positions.csv      # 12-29 口径，12-30 预案未记账
+daily_adjust: qfq
+daily_source: tencent newfqkline day qfq
+max_orders: 2
+fee_pct: 0.112
+slippage: false
+rules:
+  gap_pct: 0.5
+  min_space_atr: 0.5
+  stop_atr: 0.35
+  low_open_target_atr: 0.6
+  high_open_confirm_drop_pct: 0.3
+  per_stock_max_trades: 1
+  close_before: "15:00"
+  require_base_position: true
+  exceptions:
+    "000969": 只做高开反T
+    "600563": 缺口门槛 0.9%
+    "002156": C 只做 −3%~−1.5%；收盘 <37.44 减仓，跌破 37.00 清仓
+    "000960": 商品锚下跌期不做低开修复
+positions:
+  "601168": {shares: 1800, cost: 25.95, hard_stop: 23.36}
+  "000960": {shares: 1700, cost: 21.20, hard_stop: 19.08}   # 若 12-30 已减 500 股则剩 1200
+  "002156": {shares: 800, cost: 41.60, hard_stop: 37.44}
+  "600711": {shares: 2000, cost: 7.913, hard_stop: 7.12}
+cash: 58869.07      # 若 12-30 预案已执行则约 69386
