@@ -1,0 +1,23 @@
+{
+  "source": "tencent.proxy.finance.qq.com ifzqgtimg newfqkline (qfq)",
+  "market": "a",
+  "symbol": "sh601233",
+  "freq": "daily",
+  "adjust": "qfq",
+  "start": "2025-09-01",
+  "end": "2026-12-31",
+  "rows": 324,
+  "columns": [
+    "symbol",
+    "code",
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "turnover",
+    "amount"
+  ],
+  "fetched_at": "2027-01-01T09:37:14+08:00"
+}
