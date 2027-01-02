@@ -1,0 +1,19 @@
+{
+  "source": "新浪内盘期货",
+  "market": "fut",
+  "symbol": "SN0",
+  "freq": "daily",
+  "adjust": "none",
+  "start": "2026-11-13",
+  "end": "2027-01-02",
+  "rows": 2863,
+  "columns": [
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "fetched_at": "2027-01-02T09:37:07+08:00"
+}
